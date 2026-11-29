@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -22,8 +22,10 @@ import { useSettings } from '@/lib/settings-context';
 export default function SignInScreen() {
   const { t, setGuestMode } = useSettings();
   const { session, configured } = useAuth();
+  // `/auth/callback` sends the user back here when it could not finish the exchange.
+  const { google } = useLocalSearchParams<{ google?: string }>();
   const [googleBusy, setGoogleBusy] = useState(false);
-  const [error, setError] = useState<TKey | null>(null);
+  const [error, setError] = useState<TKey | null>(google === 'failed' ? 'auth.googleFailed' : null);
 
   // A restored session can land here if the gate ran before auth finished initialising.
   useEffect(() => {

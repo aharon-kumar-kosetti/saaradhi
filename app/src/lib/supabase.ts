@@ -45,6 +45,9 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
         persistSession: true,
         // No browser URL to read a session from on a phone.
         detectSessionInUrl: false,
+        // The Google browser flow comes back with a `code`; supabase-js can only exchange it if it
+        // kept the PKCE verifier for the request.
+        flowType: 'pkce',
       },
     })
   : null;
