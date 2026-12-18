@@ -49,7 +49,7 @@ export interface ExtractionFields {
 export type FieldConfidence = Record<ExtractionFieldName, number>;
 
 export interface ExtractionResult {
-  source: 'gemini' | 'text' | 'demo';
+  source: 'gemini' | 'text';
   model: string | null;
   fields: ExtractionFields;
   confidence: FieldConfidence;

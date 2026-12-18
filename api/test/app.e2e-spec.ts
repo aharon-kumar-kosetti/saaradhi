@@ -26,20 +26,11 @@ describe('API (e2e)', () => {
 
   it('GET /extract/status says whether photo reading is configured', async () => {
     const response = await request(app.getHttpServer()).get('/extract/status').expect(200);
-    expect(response.body).toMatchObject({ configured: expect.any(Boolean), demoIds: expect.any(Array) });
-    expect(response.headers['cache-control']).toBe('no-store');
-  });
-
-  it('POST /extract/demo/bill returns sample fields', async () => {
-    const response = await request(app.getHttpServer()).post('/extract/demo/bill').expect(200);
     expect(response.body).toMatchObject({
-      source: 'demo',
-      fields: { department: 'APSPDCL', amount: 1850, category: 'financial_utility' },
+      configured: expect.any(Boolean),
+      model: expect.anything(),
     });
-  });
-
-  it('POST /extract/demo/unknown is a 404', () => {
-    return request(app.getHttpServer()).post('/extract/demo/unknown').expect(404);
+    expect(response.headers['cache-control']).toBe('no-store');
   });
 
   it('POST /extract reads plain text without any key', async () => {

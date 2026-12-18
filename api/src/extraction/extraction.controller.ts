@@ -6,8 +6,6 @@ import {
   Get,
   Header,
   HttpCode,
-  NotFoundException,
-  Param,
   PayloadTooLargeException,
   Post,
   ServiceUnavailableException,
@@ -28,25 +26,6 @@ export class ExtractionController {
   @Header('cache-control', 'no-store')
   status() {
     return this.extraction.status();
-  }
-
-  @Get('demo')
-  @Header('cache-control', 'no-store')
-  demoList() {
-    const { demoIds } = this.extraction.status();
-    return {
-      items: demoIds.map((id) => ({ id, result: this.extraction.extractDemo(id) })),
-    };
-  }
-
-  @Post('demo/:id')
-  @HttpCode(200)
-  @Header('cache-control', 'no-store')
-  demo(@Param('id') id: string) {
-    if (!this.extraction.status().demoIds.includes(id)) {
-      throw new NotFoundException({ code: 'unknown_demo', message: 'No such sample notice.' });
-    }
-    return this.extraction.extractDemo(id);
   }
 
   @Post()

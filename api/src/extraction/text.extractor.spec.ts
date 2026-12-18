@@ -12,18 +12,19 @@ describe('TextNoticeExtractor', () => {
     expect(result.fields.reference_number).toBeNull();
     expect(result.fields.urls).toEqual([]);
     expect(result.warnings).toContain('nothing_found');
+    expect(result.warnings).toContain('amount_missing');
   });
 
   it('flags shortened links and urgency without deciding the final label', () => {
     const result = extractor.extract('Pay today only: https://bit.ly/xyz');
     expect(result.fields.category).toBe('scam_fraud');
-    expect(result.warnings).toEqual(['suspicious_link', 'urgent_language']);
+    expect(result.warnings).toEqual(['amount_missing', 'suspicious_link', 'urgent_language']);
     expect(result.confidence.amount).toBe(0);
   });
 
   it('reads a bare domain as a link when no scheme is printed', () => {
     const result = extractor.extract('Check apspdcl.in for details');
-    expect(result.fields.urls).toEqual(['apspdcl.in']);
+    expect(result.fields.urls).toEqual(['https://apspdcl.in']);
     expect(result.warnings).not.toContain('suspicious_link');
   });
 

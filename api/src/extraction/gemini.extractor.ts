@@ -28,11 +28,15 @@ when a value is not clearly visible. Copy amounts and dates exactly; do not conv
 - category: one of health_insurance, financial_utility, community_service, scam_fraud, other.
 - notice_type: a short snake_case description of what the notice asks for.
 - language: te, hi or en — the language most of the text is printed in.
-- amount: total payable in rupees as a number, else null.
+- amount: total payable in rupees as a number, else null. Do not guess an amount that is not printed.
 - due_date: YYYY-MM-DD, else null.
 - reference_number: service/consumer/reference number exactly as printed, else null.
-- urls: every link or domain printed on the notice.
-- required_documents: documents the notice asks the reader to bring.
+- urls: every website address, link or domain printed on the notice, exactly as printed. Include
+  addresses without http:// or www (for example apspdcl.in or www.example.com). Look in small print,
+  footers and text next to QR codes. Do not invent links.
+- required_documents: every document, proof or item the notice asks the reader to bring or submit,
+  one item per array entry, in simple English even if the notice is in Telugu or Hindi. Include all
+  items from lists, checklists and small print. Use [] only when no document is asked for.
 - confidence: 0 to 1 per field, based on how legible it was. Use 0 when null.
 - risk_signals: printed facts only. urgent_language = the notice uses threats or a deadline to force
   immediate payment. qr_payment_request = a QR code is shown together with a payment request.
@@ -133,6 +137,7 @@ export class GeminiExtractor {
     }
 
     const warnings = lowConfidenceWarnings(confidence);
+    if (fields.amount === null) warnings.push('amount_missing');
     const risk = record.risk_signals;
     const riskRecord = risk && typeof risk === 'object' ? (risk as Record<string, unknown>) : {};
     if (riskRecord.urgent_language === true) warnings.push('urgent_language');

@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 
-import { buildDemoResult, demoNoticeIds } from './demo-notices.js';
 import { ExtractionError, type ExtractionResult } from './extraction.types.js';
 import { GeminiExtractor } from './gemini.extractor.js';
 import { TextNoticeExtractor } from './text.extractor.js';
@@ -17,23 +16,21 @@ const SUPPORTED_FILE_TYPES = new Set([
 ]);
 
 export interface ExtractorStatus {
-  /** True only when a Gemini key is present; the app uses this to explain demo mode. */
+  /** True only when a Gemini key is present. */
   configured: boolean;
   model: string | null;
-  demoIds: string[];
 }
 
 @Injectable()
 export class ExtractionService {
   private readonly text = new TextNoticeExtractor();
   private readonly apiKey = (process.env.GEMINI_API_KEY ?? '').trim();
-  private readonly model = (process.env.GEMINI_MODEL ?? '').trim() || 'gemini-2.5-flash';
+  private readonly model = (process.env.GEMINI_MODEL ?? '').trim() || 'gemini-3.5-flash-lite';
 
   status(): ExtractorStatus {
     return {
       configured: this.apiKey.length > 0,
       model: this.apiKey ? this.model : null,
-      demoIds: demoNoticeIds(),
     };
   }
 
@@ -54,11 +51,5 @@ export class ExtractionService {
     if (!this.apiKey) throw new ExtractionError('not_configured');
 
     return new GeminiExtractor(this.apiKey, this.model).extract(input.data, input.mimeType);
-  }
-
-  extractDemo(id: string): ExtractionResult {
-    const result = buildDemoResult(id);
-    if (!result) throw new ExtractionError('unreadable');
-    return result;
   }
 }
