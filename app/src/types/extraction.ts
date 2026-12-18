@@ -30,7 +30,7 @@ export interface ExtractionFields {
 
 export type FieldConfidence = Record<ExtractionFieldName, number>;
 
-export type ExtractionSource = 'gemini' | 'text' | 'demo';
+export type ExtractionSource = 'gemini' | 'text';
 
 export interface ExtractionResult {
   source: ExtractionSource;
@@ -45,5 +45,4 @@ export interface ExtractionResult {
 export interface ExtractorStatus {
   configured: boolean;
   model: string | null;
-  demoIds: string[];
 }

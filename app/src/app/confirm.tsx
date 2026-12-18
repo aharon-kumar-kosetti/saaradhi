@@ -19,6 +19,7 @@ import type { TKey } from '@/i18n/translations';
 import { defaultChecklist } from '@/lib/checklist';
 import { parseDateInput, toDateInput } from '@/lib/date-input';
 import { newNoticeId, saveLocalNotice } from '@/lib/local-notices';
+import { checkOnline, toStoredOnline } from '@/lib/online';
 import { takePendingExtraction } from '@/lib/pending-extraction';
 import { checkScam, toStoredScam } from '@/lib/scam';
 import { useSettings } from '@/lib/settings-context';
@@ -34,15 +35,15 @@ const CATEGORIES: NoticeCategory[] = [
 ];
 
 const WARNING_KEYS: Record<string, TKey> = {
-  demo: 'warning.demo',
   suspicious_link: 'warning.suspicious_link',
   urgent_language: 'warning.urgent_language',
   nothing_found: 'warning.nothing_found',
+  amount_missing: 'warning.amount_missing',
 };
 
 /** The user's own check on what we read. Only what they confirm here gets saved. */
 export default function ConfirmScreen() {
-  const { t } = useSettings();
+  const { t, language } = useSettings();
   // Taken once: leaving this screen discards the extraction rather than resurrecting it.
   const [pending] = useState(() => takePendingExtraction());
 
@@ -97,7 +98,10 @@ export default function ConfirmScreen() {
 
     setSaving(true);
     // A failed check is not a reason to lose the notice: it is saved as "not checked".
-    const verdict = await checkScam({ fields: confirmed, warnings: result.warnings });
+    const [verdict, online] = await Promise.all([
+      checkScam({ fields: confirmed, warnings: result.warnings }),
+      checkOnline(confirmed, language),
+    ]);
 
     try {
       await saveLocalNotice({
@@ -108,6 +112,7 @@ export default function ConfirmScreen() {
         confidence: result.confidence,
         warnings: result.warnings,
         scam: verdict ? toStoredScam(verdict) : null,
+        online: online ? toStoredOnline(online) : null,
         fields: confirmed,
         checklist: defaultChecklist(confirmed.required_documents),
         reminderIds: [],
@@ -135,13 +140,6 @@ export default function ConfirmScreen() {
 
         <Text style={styles.title}>{t('confirm.title')}</Text>
         <Text style={styles.body}>{t('confirm.body')}</Text>
-
-        {result.source === 'demo' ? (
-          <View style={styles.banner}>
-            <Ionicons name="information-circle-outline" size={22} color={Colors.muted} />
-            <Text style={styles.bannerText}>{t('confirm.demoNote')}</Text>
-          </View>
-        ) : null}
 
         {result.missing.length > 0 ? (
           <Text style={styles.hint}>{t('confirm.unreadNote')}</Text>

@@ -42,20 +42,29 @@ describe('normalizeDate', () => {
 });
 
 describe('normalizeUrls', () => {
-  it('keeps http(s) links only and removes duplicates', () => {
+  it('keeps http(s) links and bare domains, and removes duplicates', () => {
     expect(
       normalizeUrls([
         'https://apspdcl.in/pay',
         'https://apspdcl.in/pay',
         'apspdcl.in',
+        'www.example.com/pay',
         'javascript:alert(1)',
+        'not a link',
         42,
       ]),
-    ).toEqual(['https://apspdcl.in/pay']);
+    ).toEqual(['https://apspdcl.in/pay', 'https://apspdcl.in', 'https://www.example.com/pay']);
   });
 
   it('strips trailing punctuation picked up by OCR', () => {
     expect(normalizeUrls(['https://bit.ly/abc).'])).toEqual(['https://bit.ly/abc']);
+  });
+
+  it('accepts a single string with several links', () => {
+    expect(normalizeUrls('apspdcl.in, https://example.com/pay')).toEqual([
+      'https://apspdcl.in',
+      'https://example.com/pay',
+    ]);
   });
 });
 
@@ -71,6 +80,14 @@ describe('normalizeDocuments and confidence', () => {
     expect(normalizeDocuments('last paid receipt, ownership proof, last paid receipt')).toEqual([
       'last paid receipt',
       'ownership proof',
+    ]);
+  });
+
+  it('splits numbered and bulleted lists from one string', () => {
+    expect(normalizeDocuments('1. Aadhaar card\n2. Ration card; bank passbook')).toEqual([
+      'Aadhaar card',
+      'Ration card',
+      'bank passbook',
     ]);
   });
 

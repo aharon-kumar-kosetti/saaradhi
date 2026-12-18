@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
-import { ApiError, extractDemo, extractFile, mimeTypeFor, type ApiErrorCode } from '@/lib/api';
+import { ApiError, extractFile, type ApiErrorCode } from '@/lib/api';
+import { peekPendingFile } from '@/lib/pending-file';
 import { setPendingExtraction } from '@/lib/pending-extraction';
 import { useSettings } from '@/lib/settings-context';
 
@@ -21,17 +22,13 @@ const ERROR_KEYS: Record<ApiErrorCode, Parameters<ReturnType<typeof useSettings>
   server_error: 'error.upstream_unavailable',
 };
 
-type State = { status: 'reading' } | { status: 'failed'; code: ApiErrorCode | 'no_file' };
+type State =
+  | { status: 'reading' }
+  | { status: 'failed'; code: ApiErrorCode | 'no_file'; detail?: string };
 
 /** Uploads one notice, then hands the result to the confirm screen. Never stores the file. */
 export default function ReadingScreen() {
   const { t } = useSettings();
-  const { uri, name, mimeType, demo } = useLocalSearchParams<{
-    uri?: string;
-    name?: string;
-    mimeType?: string;
-    demo?: string;
-  }>();
 
   const [state, setState] = useState<State>({ status: 'reading' });
 
@@ -40,28 +37,25 @@ export default function ReadingScreen() {
 
     const run = async () => {
       try {
-        if (demo) {
-          const result = await extractDemo(demo);
-          if (!active) return;
-          setPendingExtraction({ fileName: `sample-${demo}`, result });
-        } else if (uri) {
-          const fileName = name ?? 'notice';
-          const result = await extractFile({
-            uri,
-            name: fileName,
-            mimeType: mimeType ?? mimeTypeFor(fileName),
-          });
-          if (!active) return;
-          setPendingExtraction({ fileName, result });
-        } else {
+        const file = peekPendingFile();
+        if (!file) {
           if (active) setState({ status: 'failed', code: 'no_file' });
           return;
         }
 
+        const fileName = file.name || 'notice';
+        const result = await extractFile(file);
+        if (!active) return;
+        setPendingExtraction({ fileName, result });
+
         if (active) router.replace('/confirm');
       } catch (error) {
         if (!active) return;
-        setState({ status: 'failed', code: error instanceof ApiError ? error.code : 'offline' });
+        setState({
+          status: 'failed',
+          code: error instanceof ApiError ? error.code : 'offline',
+          detail: error instanceof ApiError ? error.detail : (error as Error)?.message,
+        });
       }
     };
 
@@ -69,7 +63,7 @@ export default function ReadingScreen() {
     return () => {
       active = false;
     };
-  }, [demo, uri, name, mimeType]);
+  }, []);
 
   if (state.status === 'reading') {
     return (
@@ -93,14 +87,9 @@ export default function ReadingScreen() {
         <Ionicons name="alert-circle" size={48} color={Colors.muted} />
         <Text style={styles.title}>{t('reading.failedTitle')}</Text>
         <Text style={styles.body}>{message}</Text>
+        {__DEV__ && state.detail ? <Text style={styles.detail}>dev: {state.detail}</Text> : null}
 
         <View style={styles.actions}>
-          <PrimaryButton
-            label={t('reading.trySample')}
-            icon="document-text-outline"
-            variant="secondary"
-            onPress={() => router.replace({ pathname: '/reading', params: { demo: 'bill' } })}
-          />
           <PrimaryButton label={t('common.back')} icon="arrow-back" onPress={() => router.replace('/home')} />
         </View>
       </View>
@@ -130,6 +119,11 @@ const styles = StyleSheet.create({
   body: {
     fontSize: Type.body,
     lineHeight: Type.bodyLineHeight,
+    color: Colors.muted,
+    textAlign: 'center',
+  },
+  detail: {
+    fontSize: 12,
     color: Colors.muted,
     textAlign: 'center',
   },

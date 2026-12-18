@@ -87,27 +87,60 @@ export function normalizeLanguage(value: unknown): Language | null {
   return isLanguage(value) ? value : null;
 }
 
-/** Only http(s) links; drops fragments and trailing punctuation the OCR tends to pick up. */
+/**
+ * Accepts http(s) links and bare domains printed on notices ("apspdcl.in", "www.example.com/pay").
+ * Bare domains get https:// so the app and scam checker can use them. Drops other schemes and
+ * trailing punctuation the OCR tends to pick up.
+ */
 export function normalizeUrls(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
+  const list = Array.isArray(value)
+    ? value
+    : typeof value === 'string'
+      ? value.split(/[\s,;]+/)
+      : [];
   const seen = new Set<string>();
-  for (const entry of value) {
+  for (const entry of list) {
     if (typeof entry !== 'string') continue;
-    const url = entry.trim().replace(/[.,;:)"'\]>]+$/, '');
-    if (!/^https?:\/\/[^\s]+$/i.test(url)) continue;
-    seen.add(url);
+    const url = normalizeUrl(entry);
+    if (url) seen.add(url);
   }
   return [...seen].slice(0, 10);
 }
 
-export function normalizeDocuments(value: unknown): string[] {
-  const list = Array.isArray(value) ? value : typeof value === 'string' ? value.split(',') : [];
-  const seen = new Set<string>();
-  for (const entry of list) {
-    const text = cleanText(entry, 80);
-    if (text) seen.add(text);
+function normalizeUrl(entry: string): string | null {
+  let text = entry.trim().replace(/[.,;:)"'\]>]+$/, '');
+  if (!text || /\s/.test(text)) return null;
+
+  if (/^[a-z][a-z0-9+.-]*:/i.test(text)) {
+    if (!/^https?:\/\//i.test(text)) return null;
+  } else {
+    text = `https://${text.replace(/^\/+/, '')}`;
   }
-  return [...seen].slice(0, 12);
+
+  try {
+    const parsed = new URL(text);
+    // A bare word like "apspdcl" is not a host; a real host has a dot.
+    if (!parsed.hostname.includes('.')) return null;
+    return text;
+  } catch {
+    return null;
+  }
+}
+
+export function normalizeDocuments(value: unknown): string[] {
+  const list = Array.isArray(value) ? value : typeof value === 'string' ? [value] : [];
+  const seen = new Map<string, string>();
+  for (const entry of list) {
+    if (typeof entry !== 'string') continue;
+    for (const part of entry.split(/[,;\n\u2022\u00b7&]/)) {
+      const cleaned = part.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s*/, '');
+      const text = cleanText(cleaned, 80);
+      if (!text) continue;
+      const key = text.toLowerCase();
+      if (!seen.has(key)) seen.set(key, text);
+    }
+  }
+  return [...seen.values()].slice(0, 12);
 }
 
 export function clampConfidence(value: unknown, fallback: number): number {

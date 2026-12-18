@@ -11,6 +11,7 @@ import {
   normalizeDate,
   normalizeDocuments,
   normalizeReference,
+  normalizeUrls,
 } from './normalize.js';
 
 interface DepartmentRule {
@@ -76,7 +77,7 @@ export class TextNoticeExtractor {
     const source = text.slice(0, 20_000);
     // Links carry words like "ayushman" that are not the issuing department; match on the body.
     const body = source.replace(URL_PATTERN, ' ');
-    const urls = extractUrls(source);
+    const urls = normalizeUrls(extractUrls(source));
     const amount = normalizeAmount(firstMatch(source, CURRENCY_AMOUNT, 1));
     const dueDate =
       normalizeDate(firstMatch(source, DATE_LABEL, 1)) ??
@@ -113,6 +114,7 @@ export class TextNoticeExtractor {
     };
 
     const warnings: string[] = [];
+    if (amount === null) warnings.push('amount_missing');
     if (hasSuspiciousLink(urls)) warnings.push('suspicious_link');
     if (URGENCY.test(body)) warnings.push('urgent_language');
     if (QR_PAYMENT.test(body)) warnings.push('qr_payment_request');

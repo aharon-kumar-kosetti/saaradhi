@@ -16,20 +16,41 @@ import {
   saveLocalNotice,
   type LocalNotice,
 } from '@/lib/local-notices';
+import { checkOnline, toStoredOnline } from '@/lib/online';
 import { checkScam, toStoredScam } from '@/lib/scam';
 import { cancelReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
 import { isScamReason, type ScamReasonCode } from '@/types/scam';
 
 const WARNING_KEYS: Record<string, TKey> = {
-  demo: 'warning.demo',
   suspicious_link: 'warning.suspicious_link',
   urgent_language: 'warning.urgent_language',
   nothing_found: 'warning.nothing_found',
+  amount_missing: 'warning.amount_missing',
+};
+
+const DUE_STATUS_KEYS: Record<string, TKey> = {
+  expired: 'online.due_expired',
+  due_soon: 'online.due_due_soon',
+  active: 'online.due_active',
+  unknown: 'online.due_unknown',
+};
+
+const AGE_KEYS: Record<string, TKey> = {
+  new: 'online.age_new',
+  old: 'online.age_old',
+  unknown: 'online.age_unknown',
+};
+
+const LEGITIMACY_KEYS: Record<string, TKey> = {
+  legit: 'online.legit_legit',
+  suspicious: 'online.legit_suspicious',
+  fraud: 'online.legit_fraud',
+  unknown: 'online.legit_unknown',
 };
 
 export default function MyNoticeScreen() {
-  const { t } = useSettings();
+  const { t, language } = useSettings();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [notice, setNotice] = useState<LocalNotice | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,13 +75,20 @@ export default function MyNoticeScreen() {
   const recheck = async () => {
     if (!notice) return;
     setChecking(true);
-    const verdict = await checkScam({ fields: notice.fields, warnings: notice.warnings });
-    if (!verdict) {
+    const [verdict, online] = await Promise.all([
+      checkScam({ fields: notice.fields, warnings: notice.warnings }),
+      checkOnline(notice.fields, language),
+    ]);
+    if (!verdict && !online) {
       setChecking(false);
       Alert.alert(t('scam.checkFailed'));
       return;
     }
-    const updated: LocalNotice = { ...notice, scam: toStoredScam(verdict) };
+    const updated: LocalNotice = {
+      ...notice,
+      scam: verdict ? toStoredScam(verdict) : notice.scam,
+      online: online ? toStoredOnline(online) : notice.online,
+    };
     setNotice(updated);
     await saveLocalNotice(updated);
     setChecking(false);
@@ -140,8 +168,7 @@ export default function MyNoticeScreen() {
         <View style={styles.banner}>
           <Ionicons name="phone-portrait-outline" size={22} color={Colors.muted} />
           <Text style={styles.bannerText}>
-            {notice.source === 'demo' ? t('myNotice.sourceDemo') : t('myNotice.sourceRead')} ·{' '}
-            {t('myNotice.saved')}
+            {t('myNotice.sourceRead')} · {t('myNotice.saved')}
           </Text>
         </View>
 
@@ -174,6 +201,52 @@ export default function MyNoticeScreen() {
                 <Text style={styles.rowValue}>{row.value}</Text>
               </View>
             ))
+          )}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t('online.title')}</Text>
+          {notice.online ? (
+            <>
+              {notice.online.checked ? (
+                <>
+                  <View style={styles.reasonRow}>
+                    <Ionicons name="calendar-outline" size={18} color={Colors.muted} />
+                    <Text style={styles.body}>
+                      {t('online.due')}: {t(DUE_STATUS_KEYS[notice.online.due_status] ?? 'online.due_unknown')}
+                    </Text>
+                  </View>
+                  <View style={styles.reasonRow}>
+                    <Ionicons name="time-outline" size={18} color={Colors.muted} />
+                    <Text style={styles.body}>
+                      {t('online.age')}: {t(AGE_KEYS[notice.online.age] ?? 'online.age_unknown')}
+                    </Text>
+                  </View>
+                  <View style={styles.reasonRow}>
+                    <Ionicons name="shield-outline" size={18} color={Colors.muted} />
+                    <Text style={styles.body}>
+                      {t('online.legitimacy')}:{' '}
+                      {t(LEGITIMACY_KEYS[notice.online.legitimacy] ?? 'online.legit_unknown')}
+                    </Text>
+                  </View>
+                  {notice.online.summary ? <Text style={styles.body}>{notice.online.summary}</Text> : null}
+                  {notice.online.sources.length > 0 ? (
+                    <>
+                      <Text style={styles.hint}>{t('online.sources')}</Text>
+                      {notice.online.sources.map((source) => (
+                        <Text key={source.url} style={styles.hint}>
+                          • {source.title}
+                        </Text>
+                      ))}
+                    </>
+                  ) : null}
+                </>
+              ) : (
+                <Text style={styles.hint}>{t('online.failed')}</Text>
+              )}
+            </>
+          ) : (
+            <Text style={styles.hint}>{t('online.notChecked')}</Text>
           )}
         </View>
 
