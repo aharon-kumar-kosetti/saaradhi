@@ -1,4 +1,3 @@
-import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 /** Days before the due date, largest first, so the screen reads in time order. */
@@ -9,8 +8,35 @@ export const REMINDER_HOUR = 9;
 
 const CHANNEL_ID = 'due-reminders';
 
+type NotificationsModule = typeof import('expo-notifications');
+
+let modulePromise: Promise<NotificationsModule> | null = null;
+
+/**
+ * Expo Go on Android warns about push support as soon as expo-notifications is imported.
+ * Saaradhi only schedules local reminders, so load the module on first use instead of at start.
+ */
+function notifications(): Promise<NotificationsModule> {
+  if (!modulePromise) {
+    modulePromise = import('expo-notifications').then((mod) => {
+      // Without a handler a due-date reminder is silently dropped while the app is open.
+      mod.setNotificationHandler({
+        handleNotification: async () => ({
+          shouldShowBanner: true,
+          shouldShowList: true,
+          shouldPlaySound: false,
+          shouldSetBadge: false,
+        }),
+      });
+      return mod;
+    });
+  }
+  return modulePromise;
+}
+
 async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
+  const Notifications = await notifications();
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
     name: 'Due dates',
     importance: Notifications.AndroidImportance.HIGH,
@@ -21,6 +47,7 @@ async function ensureChannel(): Promise<void> {
 export async function askReminderPermission(): Promise<boolean> {
   try {
     await ensureChannel();
+    const Notifications = await notifications();
     const current = await Notifications.getPermissionsAsync();
     if (current.granted) return true;
     const asked = await Notifications.requestPermissionsAsync();
@@ -31,20 +58,27 @@ export async function askReminderPermission(): Promise<boolean> {
 }
 
 export async function cancelReminders(ids: string[]): Promise<void> {
-  await Promise.all(
-    ids.map(async (id) => {
-      try {
-        await Notifications.cancelScheduledNotificationAsync(id);
-      } catch {
-        // Already fired or gone; nothing left to cancel.
-      }
-    }),
-  );
+  if (ids.length === 0) return;
+  try {
+    const Notifications = await notifications();
+    await Promise.all(
+      ids.map(async (id) => {
+        try {
+          await Notifications.cancelScheduledNotificationAsync(id);
+        } catch {
+          // Already fired or gone; nothing left to cancel.
+        }
+      }),
+    );
+  } catch {
+    // Notification module unavailable; nothing to cancel.
+  }
 }
 
 /** Guest privacy promise: deleting all data must also stop every future reminder. */
 export async function cancelAllReminders(): Promise<void> {
   try {
+    const Notifications = await notifications();
     await Notifications.cancelAllScheduledNotificationsAsync();
   } catch {
     // No notification module available (for example on web); nothing to cancel.
@@ -97,6 +131,13 @@ export async function syncReminders(input: SyncRemindersInput): Promise<Reminder
   if (!granted) return null;
 
   await cancelReminders(input.previousIds);
+
+  let Notifications: NotificationsModule;
+  try {
+    Notifications = await notifications();
+  } catch {
+    return null;
+  }
 
   const ids: string[] = [];
   const offsets: number[] = [];

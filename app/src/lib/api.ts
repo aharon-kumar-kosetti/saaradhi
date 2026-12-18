@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import { File } from 'expo-file-system';
 import { readAsStringAsync } from 'expo-file-system/legacy';
 
 import type { ExtractionResult, ExtractorStatus } from '@/types/extraction';
@@ -14,7 +15,11 @@ export type ApiErrorCode =
   | 'server_error';
 
 export class ApiError extends Error {
-  constructor(readonly code: ApiErrorCode) {
+  constructor(
+    readonly code: ApiErrorCode,
+    /** Technical reason, shown only in dev builds to help debugging. */
+    readonly detail?: string,
+  ) {
     super(code);
     this.name = 'ApiError';
   }
@@ -24,10 +29,13 @@ export interface PickedFile {
   uri: string;
   name: string;
   mimeType: string;
+  /** Set when the picker already returned base64, so the file does not need a second read. */
+  base64?: string;
 }
 
 const DEFAULT_BASE_URL = 'http://localhost:3000';
-const REQUEST_TIMEOUT_MS = 60_000;
+// A phone photo is a few MB and may upload slowly; Gemini needs time after that.
+const REQUEST_TIMEOUT_MS = 120_000;
 
 /**
  * In Expo Go the API runs on the same computer as the bundler, so a phone must reach it by the
@@ -49,8 +57,9 @@ function withReachableHost(url: string): string {
 }
 
 function baseUrl(): string {
+  const fromEnv = (process.env.EXPO_PUBLIC_API_URL ?? '').trim();
   const configured = Constants.expoConfig?.extra?.apiUrl;
-  const value = typeof configured === 'string' ? configured.trim() : '';
+  const value = fromEnv || (typeof configured === 'string' ? configured.trim() : '');
   return withReachableHost((value.length > 0 ? value : DEFAULT_BASE_URL).replace(/\/+$/, ''));
 }
 
@@ -106,8 +115,10 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
     return payload as T;
   } catch (error) {
     if (error instanceof ApiError) throw error;
+    const reason = (error as Error)?.message ?? String(error);
+    if (__DEV__) console.warn(`[api] request failed: ${path}`, reason);
     // Aborts, DNS failures and offline all look the same to a user: the service was unreachable.
-    throw new ApiError('offline');
+    throw new ApiError('offline', reason);
   } finally {
     clearTimeout(timer);
   }
@@ -117,12 +128,25 @@ export function fetchExtractorStatus(): Promise<ExtractorStatus> {
   return apiRequest<ExtractorStatus>('/extract/status');
 }
 
-export function extractDemo(id: string): Promise<ExtractionResult> {
-  return apiRequest<ExtractionResult>(`/extract/demo/${encodeURIComponent(id)}`, { method: 'POST' });
+/** Reads the picked photo or PDF as base64. Tries the current Expo file API first, then the legacy one. */
+async function readAsBase64(uri: string): Promise<string> {
+  try {
+    return await new File(uri).base64();
+  } catch (first) {
+    const firstReason = (first as Error)?.message ?? String(first);
+    if (__DEV__) console.warn('[api] File.base64 failed, trying legacy reader', firstReason);
+    try {
+      return await readAsStringAsync(uri, { encoding: 'base64' });
+    } catch (second) {
+      const reason = (second as Error)?.message ?? String(second);
+      if (__DEV__) console.warn('[api] could not read picked file', reason);
+      throw new ApiError('unreadable', `${firstReason} | ${reason}`);
+    }
+  }
 }
 
 export async function extractFile(file: PickedFile): Promise<ExtractionResult> {
-  const dataBase64 = await readAsStringAsync(file.uri, { encoding: 'base64' });
+  const dataBase64 = file.base64 || (await readAsBase64(file.uri));
   return apiRequest<ExtractionResult>('/extract', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

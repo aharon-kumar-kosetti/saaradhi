@@ -7,19 +7,17 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LocalNoticeCard } from '@/components/local-notice-card';
-import { NoticeCard } from '@/components/notice-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
-import { MOCK_NOTICES } from '@/data/mock-notices';
-import { SCAM_LABEL_KEY } from '@/i18n/translations';
 import { mimeTypeFor, type PickedFile } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 import { loadLocalNotices, type LocalNotice } from '@/lib/local-notices';
+import { setPendingFile } from '@/lib/pending-file';
 import { useSettings } from '@/lib/settings-context';
 import { CURRENT_CONSENT_VERSION } from '@/lib/storage';
 
 export default function HomeScreen() {
-  const { t, language, settings } = useSettings();
+  const { t, settings } = useSettings();
   const consented = settings.consentVersion >= CURRENT_CONSENT_VERSION;
   const [notices, setNotices] = useState<LocalNotice[]>([]);
 
@@ -37,10 +35,8 @@ export default function HomeScreen() {
   );
 
   const goToReading = (file: PickedFile) => {
-    router.push({
-      pathname: '/reading',
-      params: { uri: file.uri, name: file.name, mimeType: file.mimeType },
-    });
+    setPendingFile(file);
+    router.push('/reading');
   };
 
   const pickPhoto = async (fromCamera: boolean) => {
@@ -57,15 +53,20 @@ export default function HomeScreen() {
       }
     }
 
+    // base64 comes from the picker itself, so the app does not need to re-read the image file.
+    const options = { quality: 0.7, mediaTypes: ['images' as const], base64: true };
     const result = fromCamera
-      ? await ImagePicker.launchCameraAsync({ quality: 0.7, mediaTypes: ['images'] })
-      : await ImagePicker.launchImageLibraryAsync({ quality: 0.7, mediaTypes: ['images'] });
+      ? await ImagePicker.launchCameraAsync(options)
+      : await ImagePicker.launchImageLibraryAsync(options);
 
     if (result.canceled) return;
     const asset = result.assets[0];
     if (!asset) return;
     const name = asset.fileName ?? 'photo.jpg';
-    goToReading({ uri: asset.uri, name, mimeType: asset.mimeType ?? mimeTypeFor(name) });
+    const base64 = asset.base64 ?? undefined;
+    // The picker encodes the processed image as JPEG when base64 is asked for.
+    const mimeType = base64 ? 'image/jpeg' : (asset.mimeType ?? mimeTypeFor(name));
+    goToReading({ uri: asset.uri, name, mimeType, base64 });
   };
 
   const pickPdf = async () => {
@@ -128,15 +129,6 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('home.sample')}
-            onPress={() => router.push({ pathname: '/reading', params: { demo: 'bill' } })}
-            style={({ pressed }) => [styles.sampleButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.sampleLabel}>{t('home.sample')}</Text>
-            <Ionicons name="chevron-forward" size={20} color={Colors.primary} />
-          </Pressable>
         </View>
 
         <View style={styles.recent}>
@@ -156,7 +148,7 @@ export default function HomeScreen() {
                   t(notice.fields.category ? `category.${notice.fields.category}` : 'category.other')
                 }
                 meta={notice.fields.category ? t(`category.${notice.fields.category}`) : t('category.other')}
-                sourceText={t(notice.source === 'demo' ? 'home.demo' : 'myNotice.sourceRead')}
+                sourceText={t('myNotice.sourceRead')}
                 dueLabel={t('notice.dueDate')}
                 dueText={notice.fields.due_date ? formatDate(notice.fields.due_date) : null}
                 onPress={() =>
@@ -167,24 +159,6 @@ export default function HomeScreen() {
           )}
         </View>
 
-        <View style={styles.recent}>
-          <View style={styles.recentHeader}>
-            <Text style={styles.sectionTitle}>{t('home.samples')}</Text>
-            <Text style={styles.demoChip}>{t('home.demo')}</Text>
-          </View>
-
-          {MOCK_NOTICES.map((notice) => (
-            <NoticeCard
-              key={notice.id}
-              notice={notice}
-              language={language}
-              badgeText={t(SCAM_LABEL_KEY[notice.scam.label])}
-              dueLabel={t('notice.dueDate')}
-              categoryText={t(`category.${notice.category}`)}
-              onPress={() => router.push({ pathname: '/notice/[id]', params: { id: notice.id } })}
-            />
-          ))}
-        </View>
       </ScrollView>
 
       <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
@@ -238,18 +212,6 @@ const styles = StyleSheet.create({
   secondaryItem: {
     flex: 1,
   },
-  sampleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: Type.touchTarget,
-    paddingHorizontal: Spacing.md,
-  },
-  sampleLabel: {
-    fontSize: Type.small,
-    fontWeight: '700',
-    color: Colors.primary,
-  },
   noticeBanner: {
     fontSize: Type.small,
     color: '#D32F2F',
@@ -270,14 +232,6 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: Type.small,
     color: Colors.muted,
-  },
-  demoChip: {
-    fontSize: 14,
-    color: Colors.muted,
-    backgroundColor: Colors.card,
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.xs,
-    borderRadius: Radius.md,
   },
   disclaimer: {
     fontSize: Type.small,

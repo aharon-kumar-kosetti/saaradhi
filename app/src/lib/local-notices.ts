@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { defaultChecklist, isChecklistItem, type ChecklistItem } from '@/lib/checklist';
+import type { StoredOnline } from '@/lib/online';
 import type { StoredScam } from '@/lib/scam';
 import type { ExtractionFields, ExtractionSource, FieldConfidence } from '@/types/extraction';
 
@@ -20,6 +21,8 @@ export interface LocalNotice {
   warnings: string[];
   /** Null means "not checked", which the screen must say out loud. */
   scam: StoredScam | null;
+  /** Null means the online search did not run or failed. */
+  online?: StoredOnline | null;
   /** Documents to take, editable by the user. */
   checklist: ChecklistItem[];
   /** Scheduled notification ids, so a change replaces them instead of stacking duplicates. */
@@ -67,6 +70,7 @@ export async function loadLocalNotices(): Promise<LocalNotice[]> {
   const all = parsed.filter(isLocalNotice).map((notice) => ({
     ...notice,
     scam: notice.scam ?? null,
+    online: notice.online ?? null,
     checklist: Array.isArray(notice.checklist) && notice.checklist.every(isChecklistItem)
       ? notice.checklist
       : defaultChecklist(notice.fields.required_documents),
