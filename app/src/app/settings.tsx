@@ -71,19 +71,40 @@ export default function SettingsScreen() {
 
         <Text style={styles.title}>{t('settings.title')}</Text>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.account')}
-          onPress={() => router.push('/login')}
-          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-        >
-          <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
-          <View style={styles.rowText}>
-            <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
+        {session ? (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>{t('settings.account')}</Text>
+            {user?.displayName ? <Text style={styles.rowLabel}>{user.displayName}</Text> : null}
+            <Text style={styles.rowValue}>
+              {user?.phoneNumber
+                ? maskPhone(user.phoneNumber)
+                : (displayAccountIdentifier(user?.email) ?? t('settings.account'))}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('settings.signOut')}
+              onPress={confirmSignOut}
+              style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}
+            >
+              <Ionicons name="log-out-outline" size={22} color={Colors.primary} />
+              <Text style={styles.signOutLabel}>{t('settings.signOut')}</Text>
+            </Pressable>
           </View>
-          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
-        </Pressable>
+        ) : configured ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('settings.signIn')}
+            onPress={() => router.push('/sign-in')}
+            style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+          >
+            <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
+            <View style={styles.rowText}>
+              <Text style={styles.rowLabel}>{t('settings.signIn')}</Text>
+              <Text style={styles.rowValue}>{t('settings.guest')}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+          </Pressable>
+        ) : null}
 
         <Pressable
           accessibilityRole="button"
@@ -113,39 +134,19 @@ export default function SettingsScreen() {
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>
 
-        {session ? (
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>
-              {user?.phoneNumber
-                ? maskPhone(user.phoneNumber)
-                : (user?.displayName || displayAccountIdentifier(user?.email) || t('settings.account'))}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('settings.signOut')}
-              onPress={confirmSignOut}
-              style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}
-            >
-              <Ionicons name="log-out-outline" size={22} color={Colors.primary} />
-              <Text style={styles.signOutLabel}>{t('settings.signOut')}</Text>
-            </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('account.role')}
+          onPress={() => router.push('/login')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="shield-checkmark-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('account.role')}</Text>
+            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
           </View>
-        ) : configured ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('settings.signIn')}
-            onPress={() => router.push('/sign-in')}
-            style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-          >
-            <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
-            <View style={styles.rowText}>
-              <Text style={styles.rowLabel}>{t('settings.signIn')}</Text>
-              <Text style={styles.rowValue}>{t('settings.guest')}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
-          </Pressable>
-        ) : null}
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{t('settings.privacy')}</Text>
