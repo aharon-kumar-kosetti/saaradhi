@@ -41,7 +41,11 @@
           "iosUrlScheme": "com.googleusercontent.apps.REPLACE_WITH_IOS_CLIENT_ID"
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-sharing",
+      "expo-image-picker",
+      "expo-notifications",
+      "expo-asset"
     ],
     "extra": {
       "apiUrl": "http://localhost:3000"

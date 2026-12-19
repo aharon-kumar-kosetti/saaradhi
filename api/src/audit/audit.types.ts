@@ -9,6 +9,8 @@ export const AUDIT_ACTIONS = [
   'helper.viewed',
   'admin.users_viewed',
   'admin.review_viewed',
+  'share.created',
+  'share.viewed',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

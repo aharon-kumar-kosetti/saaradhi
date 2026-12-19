@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LocalNoticeCard } from '@/components/local-notice-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
-import { mimeTypeFor, type PickedFile } from '@/lib/api';
+import { currentApiBaseUrl, mimeTypeFor, testApiUrl, type PickedFile } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 import { loadLocalNotices, type LocalNotice } from '@/lib/local-notices';
 import { setPendingFile } from '@/lib/pending-file';
@@ -20,6 +20,7 @@ export default function HomeScreen() {
   const { t, settings } = useSettings();
   const consented = settings.consentVersion >= CURRENT_CONSENT_VERSION;
   const [notices, setNotices] = useState<LocalNotice[]>([]);
+  const [serverReachable, setServerReachable] = useState<boolean | null>(null);
 
   // Reload on focus so a notice saved or deleted on another screen shows up immediately.
   useFocusEffect(
@@ -27,6 +28,19 @@ export default function HomeScreen() {
       let active = true;
       loadLocalNotices().then((loaded) => {
         if (active) setNotices(loaded);
+      });
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
+
+  // A compiled APK may start with an unreachable server address; show a clear way to fix it.
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      testApiUrl(currentApiBaseUrl()).then((ok) => {
+        if (active) setServerReachable(ok);
       });
       return () => {
         active = false;
@@ -129,7 +143,26 @@ export default function HomeScreen() {
             </View>
           </View>
 
+          <PrimaryButton
+            label={t('home.voiceForm')}
+            icon="mic-outline"
+            variant="secondary"
+            onPress={() => router.push('/forms')}
+          />
+
         </View>
+
+        {serverReachable === false ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('home.serverOffline')}
+            onPress={() => router.push('/server')}
+            style={({ pressed }) => [styles.serverBanner, pressed && styles.pressed]}
+          >
+            <Ionicons name="cloud-offline-outline" size={24} color="#D32F2F" />
+            <Text style={styles.serverBannerText}>{t('home.serverOffline')}</Text>
+          </Pressable>
+        ) : null}
 
         <View style={styles.recent}>
           <View style={styles.recentHeader}>
@@ -214,6 +247,23 @@ const styles = StyleSheet.create({
   },
   noticeBanner: {
     fontSize: Type.small,
+    color: '#D32F2F',
+  },
+  serverBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.md,
+    minHeight: Type.touchTarget,
+    backgroundColor: '#FDECEA',
+    borderRadius: Radius.lg,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+  },
+  serverBannerText: {
+    flex: 1,
+    fontSize: Type.small,
+    lineHeight: 22,
+    fontWeight: '600',
     color: '#D32F2F',
   },
   recent: {

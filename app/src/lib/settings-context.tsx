@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { translate, type TKey } from '@/i18n/translations';
+import { loadStoredApiUrl } from '@/lib/api-config';
 import {
   clearAllLocalData,
   CURRENT_CONSENT_VERSION,
@@ -38,7 +39,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    loadSettings().then((loaded) => {
+    Promise.all([loadSettings(), loadStoredApiUrl()]).then(([loaded]) => {
       if (!active) return;
       setSettings(loaded);
       setLoading(false);

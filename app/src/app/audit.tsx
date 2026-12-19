@@ -21,6 +21,8 @@ const ACTION_KEYS: Record<string, TKey> = {
   'helper.viewed': 'audit.action.helper.viewed',
   'admin.users_viewed': 'audit.action.admin.users_viewed',
   'admin.review_viewed': 'audit.action.admin.review_viewed',
+  'share.created': 'audit.action.share.created',
+  'share.viewed': 'audit.action.share.viewed',
 };
 
 const ROLE_KEYS: Record<string, TKey> = {
