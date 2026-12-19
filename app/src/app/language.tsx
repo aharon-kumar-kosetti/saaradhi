@@ -1,8 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnimatedPressable } from '@/components/motion';
+import { CHECKMARK_ENTER, STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { useEntryRoute } from '@/lib/auth-context';
 import { useSettings } from '@/lib/settings-context';
@@ -39,27 +42,29 @@ export default function LanguageScreen() {
         </View>
 
         <View style={styles.options}>
-          {OPTIONS.map((option) => {
+          {OPTIONS.map((option, index) => {
             const selected = option.code === language;
             return (
-              <Pressable
-                key={option.code}
-                accessibilityRole="button"
-                accessibilityLabel={`${option.native}, ${option.english}`}
-                accessibilityState={{ selected }}
-                onPress={() => void choose(option.code)}
-                style={({ pressed }) => [
-                  styles.option,
-                  selected && styles.optionSelected,
-                  pressed && styles.pressed,
-                ]}
-              >
-                <View style={styles.optionText}>
-                  <Text style={styles.optionNative}>{option.native}</Text>
-                  <Text style={styles.optionEnglish}>{option.english}</Text>
-                </View>
-                {selected ? <Ionicons name="checkmark-circle" size={26} color={Colors.primary} /> : null}
-              </Pressable>
+              <Animated.View key={option.code} entering={STAGGER_ENTER(index)}>
+                <AnimatedPressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${option.native}, ${option.english}`}
+                  accessibilityState={{ selected }}
+                  scaleTo={0.98}
+                  onPress={() => void choose(option.code)}
+                  style={[styles.option, selected && styles.optionSelected]}
+                >
+                  <View style={styles.optionText}>
+                    <Text style={styles.optionNative}>{option.native}</Text>
+                    <Text style={styles.optionEnglish}>{option.english}</Text>
+                  </View>
+                  {selected ? (
+                    <Animated.View entering={CHECKMARK_ENTER}>
+                      <Ionicons name="checkmark-circle" size={26} color={Colors.primary} />
+                    </Animated.View>
+                  ) : null}
+                </AnimatedPressable>
+              </Animated.View>
             );
           })}
         </View>

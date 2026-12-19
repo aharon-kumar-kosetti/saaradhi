@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomNavBar } from '@/components/bottom-nav-bar';
-import { TactilePressable } from '@/components/tactile-pressable';
+import { AnimatedPressable } from '@/components/motion';
+import { STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { FORM_LIST } from '@/lib/forms/templates';
 import { localized, type FormCode } from '@/lib/forms/types';
@@ -36,26 +38,28 @@ export default function FormsScreen() {
         <Text style={styles.body}>{t('forms.subtitle')}</Text>
 
         <View style={styles.list}>
-          {FORM_LIST.map((template) => (
-            <TactilePressable
-              key={template.code}
-              accessibilityRole="button"
-              accessibilityLabel={`${localized(template.title, language)}. ${localized(template.subtitle, language)}`}
-              onPress={() =>
-                router.push({ pathname: '/forms/[code]', params: { code: template.code } })
-              }
-              style={styles.card}
-            >
-              <View style={styles.iconBox}>
-                <Ionicons name={ICONS[template.code]} size={28} color={Colors.primary} />
-              </View>
-              <View style={styles.cardText}>
-                <Text style={styles.cardTitle}>{localized(template.title, language)}</Text>
-                <Text style={styles.cardSubtitle}>{localized(template.subtitle, language)}</Text>
-                <Text style={styles.startLabel}>{t('forms.start')}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={24} color={Colors.muted} />
-            </TactilePressable>
+          {FORM_LIST.map((template, index) => (
+            <Animated.View key={template.code} entering={STAGGER_ENTER(index)}>
+              <AnimatedPressable
+                accessibilityRole="button"
+                accessibilityLabel={`${localized(template.title, language)}. ${localized(template.subtitle, language)}`}
+                scaleTo={0.98}
+                onPress={() =>
+                  router.push({ pathname: '/forms/[code]', params: { code: template.code } })
+                }
+                style={styles.card}
+              >
+                <View style={styles.iconBox}>
+                  <Ionicons name={ICONS[template.code]} size={28} color={Colors.primary} />
+                </View>
+                <View style={styles.cardText}>
+                  <Text style={styles.cardTitle}>{localized(template.title, language)}</Text>
+                  <Text style={styles.cardSubtitle}>{localized(template.subtitle, language)}</Text>
+                  <Text style={styles.startLabel}>{t('forms.start')}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={24} color={Colors.muted} />
+              </AnimatedPressable>
+            </Animated.View>
           ))}
         </View>
 

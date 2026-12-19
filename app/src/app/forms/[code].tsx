@@ -19,9 +19,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
+import { GENTLE_FADE_OUT, SMOOTH_LAYOUT, STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { ApiError } from '@/lib/api';
@@ -395,7 +397,15 @@ export default function FormFillScreen() {
               />
             </View>
 
-            {errorKey ? <Text style={styles.error}>{t(errorKey)}</Text> : null}
+            {errorKey ? (
+              <Animated.View
+                entering={STAGGER_ENTER(0)}
+                exiting={GENTLE_FADE_OUT}
+                layout={SMOOTH_LAYOUT}
+              >
+                <Text style={styles.error}>{t(errorKey)}</Text>
+              </Animated.View>
+            ) : null}
 
             <PrimaryButton
               label={index === total - 1 ? t('formFlow.finish') : t('formFlow.next')}
@@ -440,7 +450,15 @@ export default function FormFillScreen() {
               ))}
             </View>
 
-            {errorKey ? <Text style={styles.error}>{t(errorKey)}</Text> : null}
+            {errorKey ? (
+              <Animated.View
+                entering={STAGGER_ENTER(0)}
+                exiting={GENTLE_FADE_OUT}
+                layout={SMOOTH_LAYOUT}
+              >
+                <Text style={styles.error}>{t(errorKey)}</Text>
+              </Animated.View>
+            ) : null}
 
             <PrimaryButton
               label={busy === 'creatingPdf' ? t('formFlow.creatingPdf') : t('formFlow.exportPdf')}
@@ -471,7 +489,15 @@ export default function FormFillScreen() {
               <Text style={styles.body}>{t('formFlow.prepareOnly')}</Text>
             </View>
 
-            {errorKey ? <Text style={styles.error}>{t(errorKey)}</Text> : null}
+            {errorKey ? (
+              <Animated.View
+                entering={STAGGER_ENTER(0)}
+                exiting={GENTLE_FADE_OUT}
+                layout={SMOOTH_LAYOUT}
+              >
+                <Text style={styles.error}>{t(errorKey)}</Text>
+              </Animated.View>
+            ) : null}
 
             <PrimaryButton
               label={t('formFlow.sharePdf')}

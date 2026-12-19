@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
-import { TactilePressable } from '@/components/tactile-pressable';
+import { AnimatedPressable } from '@/components/motion/AnimatedPressable';
 import { Colors, Radius, Type } from '@/constants/tokens';
 
 interface Props {
@@ -28,12 +28,13 @@ export function PrimaryButton({
   const tint = isPrimary ? Colors.background : Colors.primary;
 
   return (
-    <TactilePressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
       disabled={disabled || busy}
+      scaleTo={0.96}
       onPress={onPress}
       style={[
         styles.button,
@@ -49,7 +50,7 @@ export function PrimaryButton({
         ) : null}
         <Text style={[styles.label, { color: tint }]}>{label}</Text>
       </View>
-    </TactilePressable>
+    </AnimatedPressable>
   );
 }
 

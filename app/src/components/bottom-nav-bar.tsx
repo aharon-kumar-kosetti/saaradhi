@@ -10,7 +10,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { TactilePressable } from '@/components/tactile-pressable';
+import { AnimatedPressable } from '@/components/motion/AnimatedPressable';
+import { SWITCH_SPRING } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { useAuth } from '@/lib/api-auth-context';
 import { useSettings } from '@/lib/settings-context';
@@ -105,8 +106,8 @@ export function BottomNavBar({ active }: BottomNavBarProps) {
     }
 
     indicatorOpacity.value = 1;
-    indicatorX.value = withSpring(target.x, SPRING_CONFIG);
-    indicatorWidth.value = withSpring(target.width, SPRING_CONFIG);
+    indicatorX.value = withSpring(target.x, SWITCH_SPRING);
+    indicatorWidth.value = withSpring(target.width, SWITCH_SPRING);
   }, [active, indicatorOpacity, indicatorWidth, indicatorX, layouts, reducedMotion]);
 
   const indicatorStyle = useAnimatedStyle(() => ({
@@ -137,10 +138,11 @@ export function BottomNavBar({ active }: BottomNavBarProps) {
           const isActive = tab.key === active;
           return (
             <View key={tab.key} style={styles.tabSlot} onLayout={handleTabLayout(tab.key)}>
-              <TactilePressable
+              <AnimatedPressable
                 accessibilityRole="tab"
                 accessibilityLabel={tab.label}
                 accessibilityState={{ selected: isActive }}
+                scaleTo={0.96}
                 onPress={() => {
                   if (!isActive) {
                     router.replace(tab.path);
@@ -159,7 +161,7 @@ export function BottomNavBar({ active }: BottomNavBarProps) {
                 >
                   {tab.label}
                 </Text>
-              </TactilePressable>
+              </AnimatedPressable>
             </View>
           );
         })}

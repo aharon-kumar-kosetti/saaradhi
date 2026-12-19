@@ -1,16 +1,6 @@
-import { useEffect } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, {
-  Easing,
-  ReduceMotion,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from 'react-native-reanimated';
 
+import { SkeletonBlock } from '@/components/motion/SkeletonBlock';
 import { Colors, Radius, Spacing } from '@/constants/tokens';
 
 export type SkeletonVariant = 'notice' | 'detail' | 'audit';
@@ -21,48 +11,14 @@ interface SkeletonCardProps {
   accessibilityLabel?: string;
 }
 
-const PULSE_DURATION_MS = 900;
-
 /**
- * Calm pulsing skeleton placeholder using existing surface and muted tones from tokens.ts.
- * Stays static when system reduced-motion is enabled.
+ * Calm pulsing skeleton card using SkeletonBlock and existing surface/muted tones from tokens.ts.
  */
 export function SkeletonCard({
   variant = 'notice',
   style,
   accessibilityLabel,
 }: SkeletonCardProps) {
-  const reducedMotion = useReducedMotion();
-  const pulse = useSharedValue(reducedMotion ? 0.7 : 0.45);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      pulse.value = 0.7;
-      return;
-    }
-
-    pulse.value = withRepeat(
-      withSequence(
-        withTiming(0.95, {
-          duration: PULSE_DURATION_MS,
-          easing: Easing.inOut(Easing.ease),
-          reduceMotion: ReduceMotion.System,
-        }),
-        withTiming(0.45, {
-          duration: PULSE_DURATION_MS,
-          easing: Easing.inOut(Easing.ease),
-          reduceMotion: ReduceMotion.System,
-        }),
-      ),
-      -1,
-      false,
-    );
-  }, [pulse, reducedMotion]);
-
-  const boneStyle = useAnimatedStyle(() => ({
-    opacity: pulse.value,
-  }));
-
   if (variant === 'detail') {
     return (
       <View
@@ -70,12 +26,12 @@ export function SkeletonCard({
         accessibilityLabel={accessibilityLabel}
         style={[styles.card, style]}
       >
-        <Animated.View style={[styles.bone, styles.pill, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.headingLine, boneStyle]} />
+        <SkeletonBlock width={112} height={26} borderRadius={13} />
+        <SkeletonBlock width="72%" height={22} />
         <View style={styles.divider} />
-        <Animated.View style={[styles.bone, styles.bodyLineWide, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.bodyLineMid, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.bodyLineShort, boneStyle]} />
+        <SkeletonBlock width="92%" height={16} />
+        <SkeletonBlock width="76%" height={16} />
+        <SkeletonBlock width="52%" height={16} />
       </View>
     );
   }
@@ -87,9 +43,9 @@ export function SkeletonCard({
         accessibilityLabel={accessibilityLabel}
         style={[styles.card, style]}
       >
-        <Animated.View style={[styles.bone, styles.titleLine, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.metaLine, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.bodyLineShort, boneStyle]} />
+        <SkeletonBlock width="58%" height={20} />
+        <SkeletonBlock width="44%" height={16} />
+        <SkeletonBlock width="52%" height={16} />
       </View>
     );
   }
@@ -101,11 +57,11 @@ export function SkeletonCard({
       style={[styles.card, style]}
     >
       <View style={styles.rowBetween}>
-        <Animated.View style={[styles.bone, styles.titleLine, boneStyle]} />
-        <Animated.View style={[styles.bone, styles.chip, boneStyle]} />
+        <SkeletonBlock width="58%" height={20} />
+        <SkeletonBlock width={78} height={20} borderRadius={10} />
       </View>
-      <Animated.View style={[styles.bone, styles.metaLine, boneStyle]} />
-      <Animated.View style={[styles.bone, styles.bodyLineShort, boneStyle]} />
+      <SkeletonBlock width="44%" height={16} />
+      <SkeletonBlock width="52%" height={16} />
     </View>
   );
 }
@@ -148,44 +104,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: Spacing.md,
-  },
-  bone: {
-    backgroundColor: 'rgba(95, 107, 122, 0.16)',
-    borderRadius: Radius.md,
-  },
-  pill: {
-    width: 112,
-    height: 26,
-    borderRadius: 13,
-  },
-  headingLine: {
-    width: '72%',
-    height: 22,
-  },
-  titleLine: {
-    width: '58%',
-    height: 20,
-  },
-  chip: {
-    width: 78,
-    height: 20,
-    borderRadius: 10,
-  },
-  metaLine: {
-    width: '44%',
-    height: 16,
-  },
-  bodyLineWide: {
-    width: '92%',
-    height: 16,
-  },
-  bodyLineMid: {
-    width: '76%',
-    height: 16,
-  },
-  bodyLineShort: {
-    width: '52%',
-    height: 16,
   },
   divider: {
     height: 1,
