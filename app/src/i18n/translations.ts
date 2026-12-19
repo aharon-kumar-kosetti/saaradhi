@@ -275,6 +275,10 @@ const en = {
     'Saved, but the server did not answer. Check that the API is running and on the same Wi-Fi.',
   'server.invalid': 'Enter a full address starting with http:// or https://.',
   'server.keepOpen': 'Keep the API running while using the app. Family links use this address too.',
+  'server.find': 'Find the computer on this Wi-Fi',
+  'server.finding': 'Searching the Wi-Fi…',
+  'server.notFound':
+    'No computer found. Make sure it is switched on and both are on the same Wi-Fi, then type its address.',
 
   'disclaimer': 'Document comprehension, not legal advice.',
 
@@ -715,6 +719,10 @@ const te: Record<TKey, string> = {
     'సేవ్ అయింది కానీ సర్వర్ సమాధానం ఇవ్వలేదు. API నడుస్తోందా, అదే Wi-Fi లో ఉందా చూడండి.',
   'server.invalid': 'http:// లేదా https:// తో మొదలయ్యే పూర్తి చిరునామా రాయండి.',
   'server.keepOpen': 'యాప్ వాడేటప్పుడు API నడుస్తూనే ఉండాలి. కుటుంబ లింక్‌లు కూడా ఈ చిరునామానే వాడతాయి.',
+  'server.find': 'ఈ Wi-Fi లో కంప్యూటర్‌ను కనుగొనండి',
+  'server.finding': 'Wi-Fi లో వెతుకుతోంది…',
+  'server.notFound':
+    'కంప్యూటర్ దొరకలేదు. అది ఆన్‌లో ఉందో, రెండూ ఒకే Wi-Fi లో ఉన్నాయో చూసి దాని చిరునామా రాయండి.',
 
   'disclaimer': 'పత్రం అర్థం చేసుకోవడం కోసం మాత్రమే, చట్టపరమైన సలహా కాదు.',
 
@@ -1086,6 +1094,10 @@ const hi: Record<TKey, string> = {
     'सेव हो गया, पर सर्वर ने जवाब नहीं दिया। देखें कि API चल रहा है और उसी Wi-Fi पर है।',
   'server.invalid': 'http:// या https:// से शुरू होने वाला पूरा पता लिखें।',
   'server.keepOpen': 'ऐप इस्तेमाल करते समय API चलता रहे। परिवार के लिंक भी यही पता इस्तेमाल करते हैं।',
+  'server.find': 'इस Wi-Fi पर कंप्यूटर खोजें',
+  'server.finding': 'Wi-Fi में खोजा जा रहा है…',
+  'server.notFound':
+    'कंप्यूटर नहीं मिला। देखें कि वह चालू है और दोनों एक ही Wi-Fi पर हैं, फिर उसका पता लिखें।',
 
   'disclaimer': 'दस्तावेज़ समझने के लिए, कानूनी सलाह नहीं।',
 

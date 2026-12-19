@@ -16,21 +16,45 @@ import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { currentApiBaseUrl, testApiUrl } from '@/lib/api';
 import { normalizeApiUrl, saveStoredApiUrl } from '@/lib/api-config';
+import { discoverApiUrl } from '@/lib/lan-discovery';
 import { useSettings } from '@/lib/settings-context';
 
-type Status = 'idle' | 'invalid' | 'ok' | 'failed';
+type Status = 'idle' | 'invalid' | 'ok' | 'failed' | 'notfound';
 
 const STATUS_KEYS: Record<Exclude<Status, 'idle'>, TKey> = {
   invalid: 'server.invalid',
   ok: 'server.ok',
   failed: 'server.failed',
+  notfound: 'server.notFound',
 };
 
 export default function ServerScreen() {
   const { t } = useSettings();
   const [url, setUrl] = useState(() => currentApiBaseUrl());
   const [busy, setBusy] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
+
+  const discover = async () => {
+    if (busy || scanning) return;
+    setScanning(true);
+    setStatus('idle');
+    try {
+      const found = await discoverApiUrl();
+      if (found) {
+        setUrl(found);
+        await saveStoredApiUrl(found);
+        const ok = await testApiUrl(found);
+        setStatus(ok ? 'ok' : 'failed');
+      } else {
+        setStatus('notfound');
+      }
+    } catch {
+      setStatus('notfound');
+    } finally {
+      setScanning(false);
+    }
+  };
 
   const save = async () => {
     if (busy) return;
@@ -107,6 +131,14 @@ export default function ServerScreen() {
           busy={busy}
           disabled={busy}
         />
+        <PrimaryButton
+          label={t('server.find')}
+          icon="wifi-outline"
+          variant="secondary"
+          onPress={() => void discover()}
+          disabled={busy || scanning}
+        />
+        {scanning ? <Text style={styles.checking}>{t('server.finding')}</Text> : null}
         <Text style={styles.note}>{t('server.keepOpen')}</Text>
       </ScrollView>
       <Text style={styles.disclaimer}>{t('disclaimer')}</Text>

@@ -229,7 +229,7 @@ When a notice with a due date is saved, reminders are scheduled automatically on
 #### APK build and server address
 
 - Set `EXPO_PUBLIC_API_URL` in `app/.env` to the computer's LAN address (for example `http://192.168.1.5:3000`) or a deployed HTTPS API URL before building the APK.
-- The APK can also change the server at runtime: **Settings → Server address → Save and test**. This is stored on the phone and survives app restarts. Home shows a red banner with a shortcut to this screen when the API cannot be reached, so an APK still works when the laptop IP changes.
+- The APK can also change the server at runtime: **Settings → Server address → Save and test**, and a **Find the computer on this Wi-Fi** button scans the local network for the laptop automatically (no typing the IP). The address is stored on the phone and survives app restarts. Home shows a red banner with a shortcut to this screen when the API cannot be reached, so an APK still works when the laptop IP changes.
 - The Android project allows HTTP (cleartext) traffic for LAN development and declares camera, microphone, photo and notification permissions. `expo-print`, `expo-sharing`, `expo-audio` and `expo-speech` are native modules, so an existing APK must be rebuilt after pulling this code.
 - Family links use the same API address: if the phone uses `http://192.168.x.x:3000`, the family member opens that URL on the same Wi-Fi; for anywhere access, deploy the API over HTTPS and set its URL as the server address (and `PUBLIC_API_URL` in `api/.env` if needed).
 

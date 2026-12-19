@@ -24,7 +24,7 @@ exactly what to fill and bring. Full spec: `/docs/PRD.md`. If this file and the 
 
 ## Stack
 - App: Expo (Expo Go for now), TypeScript, expo-router, expo-notifications (local scheduled reminders),
-  expo-camera, expo-image-picker, expo-document-picker, expo-speech / Sarvam audio playback
+  expo-camera, expo-image-picker, expo-document-picker, expo-network (LAN server discovery), expo-speech / Sarvam audio playback
 - API: NestJS (TypeScript), job queue for OCR/LLM calls
 - DB/Auth/Storage: Supabase (Postgres, pgvector, RLS, private bucket)
 - AI: Gemini (vision + LLM, structured JSON output), Sarvam AI (Telugu/Hindi STT/TTS), Google TTS fallback
