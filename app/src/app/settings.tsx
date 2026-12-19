@@ -6,11 +6,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES } from '@/i18n/translations';
+import { useAuth } from '@/lib/auth-context';
 import { cancelAllReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
 
 export default function SettingsScreen() {
   const { t, language, deleteAllData } = useSettings();
+  const { user } = useAuth();
   const version = Constants.expoConfig?.version ?? '—';
 
   const confirmDelete = () => {
@@ -40,6 +42,20 @@ export default function SettingsScreen() {
         </Pressable>
 
         <Text style={styles.title}>{t('settings.title')}</Text>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('settings.account')}
+          onPress={() => router.push('/login')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('settings.account')}</Text>
+            <Text style={styles.rowValue}>{user ? user.name : t('account.signedOut')}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
 
         <Pressable
           accessibilityRole="button"

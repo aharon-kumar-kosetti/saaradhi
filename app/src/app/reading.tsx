@@ -22,6 +22,11 @@ const ERROR_KEYS: Record<ApiErrorCode, Parameters<ReturnType<typeof useSettings>
   invalid_response: 'error.invalid_response',
   offline: 'error.offline',
   server_error: 'error.upstream_unavailable',
+  unauthorized: 'error.upstream_unavailable',
+  forbidden: 'error.upstream_unavailable',
+  rate_limited: 'error.upstream_unavailable',
+  invalid_credentials: 'error.upstream_unavailable',
+  auth_not_configured: 'error.upstream_unavailable',
 };
 
 type State =
