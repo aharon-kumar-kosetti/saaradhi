@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (matches Firebase Auth UID)
+// Fields:
+//   - uid: string (required, immutable, must equal request.auth.uid and {userId})
+//   - language: string (required, one of 'te', 'hi', 'en')
+//   - username: string (optional, 3-30 chars [a-zA-Z0-9_], immutable once set)
+//   - createdAt: timestamp (required, equals request.time on create, immutable)
+//   - updatedAt: timestamp (required, equals request.time on create and update)
+//
+// Collection: usernames
+// Document ID: {usernameLower} (lowercase username reservation lock)
+// Fields:
+//   - uid: string (required, immutable, must equal request.auth.uid)
+//   - username: string (required, 3-30 chars [a-zA-Z0-9_], lower() == {usernameLower})
+//   - createdAt: timestamp (required, equals request.time on create)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged(userId) {
+      return request.resource.data.uid == request.auth.uid
+        && request.resource.data.uid == userId;
+    }
+
+    function uidNotModified() {
+      return request.resource.data.uid == resource.data.uid;
+    }
+
+    function isValidLanguage(lang) {
+      return lang is string && lang in ['te', 'hi', 'en'];
+    }
+
+    function isValidUsername(name) {
+      return name is string
+        && name.size() >= 3
+        && name.size() <= 30
+        && name.matches('^[a-zA-Z0-9_]{3,30}$');
+    }
+
+    function isValidUser(userId) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['uid', 'language', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'language', 'username', 'createdAt', 'updatedAt'])
+        && uidUnchanged(userId)
+        && isValidLanguage(data.language)
+        && (!('username' in data) || isValidUsername(data.username))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function usernameUnchangedOrBackfilled() {
+      return !('username' in resource.data)
+        || (('username' in request.resource.data)
+            && request.resource.data.username == resource.data.username);
+    }
+
+    function isValidUsernameReservation(usernameLower) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['uid', 'username', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'username', 'createdAt'])
+        && data.uid == request.auth.uid
+        && isValidUsername(data.username)
+        && data.username.lower() == usernameLower
+        && data.createdAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUser(userId)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUser(userId)
+        && uidNotModified()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && usernameUnchangedOrBackfilled();
+      allow delete: if false;
+    }
+
+    match /usernames/{usernameLower} {
+      allow get: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow list: if false;
+      allow create: if isAuthenticated()
+        && usernameLower.size() >= 3
+        && usernameLower.size() <= 30
+        && isValidUsernameReservation(usernameLower);
+      allow update, delete: if false;
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

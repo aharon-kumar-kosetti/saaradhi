@@ -23,32 +23,34 @@ export function PrimaryButton({
   disabled = false,
   busy = false,
 }: Props) {
-  const isBusy = busy;
   const isPrimary = variant === 'primary';
   const tint = isPrimary ? Colors.background : Colors.primary;
+  const isDisabled = disabled || busy;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled }}
-      disabled={disabled || busy}
+      accessibilityState={{ disabled: isDisabled, busy }}
+      disabled={isDisabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         isPrimary ? styles.primary : styles.secondary,
-        disabled && styles.disabled,
+        isDisabled && styles.disabled,
         pressed && styles.pressed,
       ]}
     >
       <View style={styles.content}>
         {busy ? (
           <ActivityIndicator color={tint} />
-        ) : icon ? (
-          <Ionicons name={icon} size={26} color={tint} />
-        ) : null}
-        <Text style={[styles.label, { color: tint }]}>{label}</Text>
+        ) : (
+          <>
+            {icon ? <Ionicons name={icon} size={26} color={tint} /> : null}
+            <Text style={[styles.label, { color: tint }]}>{label}</Text>
+          </>
+        )}
       </View>
     </Pressable>
   );
