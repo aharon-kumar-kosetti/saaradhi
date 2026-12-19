@@ -1,17 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
-import * as Speech from 'expo-speech';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { useSettings } from '@/lib/settings-context';
 import { fetchExplanation, requestReview } from '@/lib/explain';
+import { speakAloud, stopSpeaking } from '@/lib/read-aloud';
 import type { TKey } from '@/i18n/translations';
 import type { ExtractionFields } from '@/types/extraction';
 import { isAdviceCode, type Explanation } from '@/types/explain';
-import type { Language } from '@/types/notice';
-
-const SPEECH_LANGUAGE: Record<Language, string> = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
 
 type State = { status: 'loading' } | { status: 'error' } | { status: 'ready'; data: Explanation };
 
@@ -41,7 +38,7 @@ export function ExplanationCard({ fields }: Props) {
 
     return () => {
       active = false;
-      void Speech.stop();
+      stopSpeaking();
       setSpeaking(false);
     };
   }, [fields, language]);
@@ -56,11 +53,8 @@ export function ExplanationCard({ fields }: Props) {
       state.data.placeholders_only ? t('explain.notVerified') : '',
     ].filter(Boolean);
 
-    Speech.stop();
-    Speech.speak(parts.join('. '), {
-      language: SPEECH_LANGUAGE[language],
+    speakAloud(parts.join('. '), language, {
       onDone: () => setSpeaking(false),
-      onStopped: () => setSpeaking(false),
       onError: () => setSpeaking(false),
     });
     setSpeaking(true);
@@ -158,7 +152,7 @@ export function ExplanationCard({ fields }: Props) {
               accessibilityLabel={speaking ? t('explain.stopReading') : t('explain.readAloud')}
               onPress={() => {
                 if (speaking) {
-                  Speech.stop();
+                  stopSpeaking();
                   setSpeaking(false);
                   return;
                 }

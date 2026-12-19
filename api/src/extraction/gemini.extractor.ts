@@ -1,6 +1,7 @@
 import {
   EMPTY_CONFIDENCE,
   EMPTY_FIELDS,
+  EXTRACTION_FIELDS,
   ExtractionError,
   type ExtractionFields,
   type ExtractionResult,
@@ -12,7 +13,9 @@ import {
   normalizeAmount,
   normalizeCategory,
   normalizeDate,
+  normalizeDocumentType,
   normalizeDocuments,
+  normalizeFormFields,
   normalizeLanguage,
   normalizeReference,
   normalizeUrls,
@@ -21,9 +24,20 @@ import {
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 45_000;
 
-const PROMPT = `You read Indian government and utility notices for elderly Telugu/Hindi readers.
+const PROMPT = `You read Indian government and utility notices and forms for elderly Telugu/Hindi readers.
 Return only facts printed on the document. Never guess, never complete a partial number, and use null
 when a value is not clearly visible. Copy amounts and dates exactly; do not convert currencies.
+- document_type: "notice" for a letter, bill, demand or order that asks you to do or pay something;
+  "form" for an application or request form with boxes or blank lines to fill in.
+- form_fields: for a form, every box or blank line the reader must fill in, in the order printed.
+  label = the box heading as printed.
+  hint, hint_te, hint_hi = one short line in simple English, simple Telugu and simple Hindi,
+  in everyday words an elderly reader knows, that tells the reader what to write or attach in
+  that box. Base it on the box heading and what the form itself says (for example, a "Name" box:
+  "Write your full name"). Use the same meaning in all three languages. If the box asks for a
+  number or date, say which one (for example, "Write the number printed on your bill"). If the
+  box is truly unclear, leave the three hints empty. Never invent fees, dates, penalties or rules.
+  Use [] for a notice.
 - department: the issuing body as printed (null if none).
 - category: one of health_insurance, financial_utility, community_service, scam_fraud, other.
 - notice_type: a short snake_case description of what the notice asks for.
@@ -114,6 +128,8 @@ export class GeminiExtractor {
     const record = raw as Record<string, unknown>;
     const fields: ExtractionFields = {
       ...EMPTY_FIELDS,
+      document_type: normalizeDocumentType(record.document_type),
+      form_fields: normalizeFormFields(record.form_fields),
       department: cleanText(record.department, 80),
       category: normalizeCategory(record.category),
       notice_type: cleanText(record.notice_type, 60),
@@ -167,7 +183,7 @@ function stripCodeFence(text: string): string {
 }
 
 function missingNames(fields: ExtractionFields): ExtractionResult['missing'] {
-  return (Object.keys(fields) as (keyof ExtractionFields)[]).filter((name) => {
+  return EXTRACTION_FIELDS.filter((name) => {
     const value = fields[name];
     return value === null || (Array.isArray(value) && value.length === 0);
   });
@@ -185,6 +201,20 @@ function responseSchema(): Record<string, unknown> {
   return {
     type: 'OBJECT',
     properties: {
+      document_type: { type: 'STRING', enum: ['notice', 'form'], nullable: true },
+      form_fields: {
+        type: 'ARRAY',
+        items: {
+          type: 'OBJECT',
+          properties: {
+            label: { type: 'STRING' },
+            hint: { type: 'STRING' },
+            hint_te: { type: 'STRING' },
+            hint_hi: { type: 'STRING' },
+          },
+          required: ['label', 'hint', 'hint_te', 'hint_hi'],
+        },
+      },
       department: nullableString,
       category: {
         type: 'STRING',
@@ -221,6 +251,8 @@ function responseSchema(): Record<string, unknown> {
       },
     },
     required: [
+      'document_type',
+      'form_fields',
       'department',
       'category',
       'notice_type',

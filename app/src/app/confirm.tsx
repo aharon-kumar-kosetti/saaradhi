@@ -18,12 +18,13 @@ import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { defaultChecklist } from '@/lib/checklist';
 import { parseDateInput, toDateInput } from '@/lib/date-input';
+import { formFieldHint, setFormFieldHint } from '@/lib/form-hints';
 import { newNoticeId, saveLocalNotice } from '@/lib/local-notices';
 import { checkOnline, toStoredOnline } from '@/lib/online';
 import { takePendingExtraction } from '@/lib/pending-extraction';
 import { checkScam, toStoredScam } from '@/lib/scam';
 import { useSettings } from '@/lib/settings-context';
-import type { ExtractionFields } from '@/types/extraction';
+import type { ExtractionFields, FormField } from '@/types/extraction';
 import type { NoticeCategory } from '@/types/notice';
 
 const CATEGORIES: NoticeCategory[] = [
@@ -47,6 +48,8 @@ export default function ConfirmScreen() {
   // Taken once: leaving this screen discards the extraction rather than resurrecting it.
   const [pending] = useState(() => takePendingExtraction());
 
+  const documentType = pending?.result.fields.document_type === 'form' ? 'form' : 'notice';
+  const isForm = documentType === 'form';
   const [department, setDepartment] = useState(pending?.result.fields.department ?? '');
   const [category, setCategory] = useState<NoticeCategory | null>(pending?.result.fields.category ?? null);
   const [amount, setAmount] = useState(
@@ -55,6 +58,9 @@ export default function ConfirmScreen() {
   const [dueDate, setDueDate] = useState(toDateInput(pending?.result.fields.due_date ?? null));
   const [reference, setReference] = useState(pending?.result.fields.reference_number ?? '');
   const [dateError, setDateError] = useState(false);
+  const [formFields, setFormFields] = useState<FormField[]>(() =>
+    (pending?.result.fields.form_fields ?? []).map((field) => ({ ...field })),
+  );
   const [saving, setSaving] = useState(false);
 
   if (!pending) {
@@ -69,6 +75,17 @@ export default function ConfirmScreen() {
   }
 
   const { result, fileName } = pending;
+  const updateFormField = (index: number, patch: Partial<FormField>) => {
+    setFormFields((list) =>
+      list.map((field, position) => (position === index ? { ...field, ...patch } : field)),
+    );
+  };
+  const removeFormField = (index: number) => {
+    setFormFields((list) => list.filter((_, position) => position !== index));
+  };
+  const addFormField = () => {
+    setFormFields((list) => [...list, { label: '', hint: '', hint_te: '', hint_hi: '' }]);
+  };
   const warnings = Array.from(new Set(result.warnings))
     .map((code) => WARNING_KEYS[code])
     .filter((key): key is TKey => Boolean(key));
@@ -87,8 +104,21 @@ export default function ConfirmScreen() {
     const id = newNoticeId();
 
     // Keep the fields the API returned (notice_type, language, urls) and overlay the edits.
+    const cleanedFormFields = isForm
+      ? formFields
+          .map((field) => ({
+            label: field.label.trim(),
+            hint: field.hint.trim(),
+            hint_te: (field.hint_te ?? '').trim(),
+            hint_hi: (field.hint_hi ?? '').trim(),
+          }))
+          .filter((field) => field.label.length > 0)
+      : [];
+
     const confirmed: ExtractionFields = {
       ...result.fields,
+      document_type: documentType,
+      form_fields: cleanedFormFields,
       department: department.trim() || null,
       category,
       amount: finalAmount,
@@ -138,8 +168,8 @@ export default function ConfirmScreen() {
           <Text style={styles.backLabel}>{t('common.back')}</Text>
         </Pressable>
 
-        <Text style={styles.title}>{t('confirm.title')}</Text>
-        <Text style={styles.body}>{t('confirm.body')}</Text>
+        <Text style={styles.title}>{t(isForm ? 'form.confirmTitle' : 'confirm.title')}</Text>
+        <Text style={styles.body}>{t(isForm ? 'form.confirmBody' : 'confirm.body')}</Text>
 
         {result.missing.length > 0 ? (
           <Text style={styles.hint}>{t('confirm.unreadNote')}</Text>
@@ -170,36 +200,89 @@ export default function ConfirmScreen() {
           </View>
         </View>
 
-        <Field
-          label={t('confirm.amount')}
-          value={amount}
-          onChangeText={setAmount}
-          keyboardType="decimal-pad"
-        />
+        {isForm ? (
+          <View style={styles.field}>
+            <Text style={styles.fieldLabel}>{t('form.fillTitle')}</Text>
+            <Text style={styles.hint}>{t('form.fillIntro')}</Text>
+            {formFields.map((field, index) => (
+              <View key={index} style={styles.formBox}>
+                <Text style={styles.fieldLabel}>
+                  {t('form.fieldLabel')} {index + 1}
+                </Text>
+                <TextInput
+                  value={field.label}
+                  onChangeText={(text) => updateFormField(index, { label: text })}
+                  accessibilityLabel={`${t('form.fieldLabel')} ${index + 1}`}
+                  placeholderTextColor={Colors.muted}
+                  style={styles.input}
+                />
+                <Text style={styles.fieldLabel}>{t('form.fieldHint')}</Text>
+                <TextInput
+                  value={formFieldHint(field, language, t('form.defaultHint'))}
+                  onChangeText={(text) =>
+                    updateFormField(index, setFormFieldHint(formFields[index] ?? field, language, text))
+                  }
+                  accessibilityLabel={`${t('form.fieldHint')} ${index + 1}`}
+                  placeholderTextColor={Colors.muted}
+                  style={styles.input}
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t('form.removeField')} ${index + 1}`}
+                  onPress={() => removeFormField(index)}
+                  style={styles.removeRow}
+                >
+                  <Ionicons name="close-circle-outline" size={22} color={Colors.muted} />
+                  <Text style={styles.removeLabel}>{t('form.removeField')}</Text>
+                </Pressable>
+              </View>
+            ))}
+            {formFields.length === 0 ? <Text style={styles.hint}>{t('form.noFields')}</Text> : null}
+            <PrimaryButton
+              label={t('form.addField')}
+              icon="add"
+              variant="secondary"
+              onPress={addFormField}
+            />
+          </View>
+        ) : null}
 
-        <View style={styles.field}>
+        {!isForm ? (
           <Field
-            label={t('confirm.dueDate')}
-            value={dueDate}
-            onChangeText={(text) => {
-              setDueDate(text);
-              setDateError(false);
-            }}
-            keyboardType="numbers-and-punctuation"
-            placeholder={t('confirm.dueDateHint')}
-            error={dateError ? t('confirm.dueDateInvalid') : null}
+            label={t('confirm.amount')}
+            value={amount}
+            onChangeText={setAmount}
+            keyboardType="decimal-pad"
           />
-          {!dateError && !dueDate.trim() ? (
-            <Text style={styles.hint}>{t('confirm.dueDateHint')}</Text>
-          ) : null}
-        </View>
+        ) : null}
 
-        <Field
-          label={t('confirm.reference')}
-          value={reference}
-          onChangeText={setReference}
-          autoCapitalize="characters"
-        />
+        {!isForm ? (
+          <>
+            <View style={styles.field}>
+              <Field
+                label={t('confirm.dueDate')}
+                value={dueDate}
+                onChangeText={(text) => {
+                  setDueDate(text);
+                  setDateError(false);
+                }}
+                keyboardType="numbers-and-punctuation"
+                placeholder={t('confirm.dueDateHint')}
+                error={dateError ? t('confirm.dueDateInvalid') : null}
+              />
+              {!dateError && !dueDate.trim() ? (
+                <Text style={styles.hint}>{t('confirm.dueDateHint')}</Text>
+              ) : null}
+            </View>
+
+            <Field
+              label={t('confirm.reference')}
+              value={reference}
+              onChangeText={setReference}
+              autoCapitalize="characters"
+            />
+          </>
+        ) : null}
 
         <ReadOnlyList title={t('confirm.urls')} items={result.fields.urls} emptyText={t('confirm.none')} />
         <ReadOnlyList
@@ -396,6 +479,24 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     padding: Spacing.md,
     gap: 4,
+  },
+  formBox: {
+    backgroundColor: Colors.card,
+    borderRadius: Radius.md,
+    padding: Spacing.md,
+    gap: 6,
+  },
+  removeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    minHeight: Type.touchTarget,
+  },
+  removeLabel: {
+    fontSize: Type.small,
+    fontWeight: '600',
+    color: Colors.muted,
   },
   disclaimer: {
     fontSize: Type.small,

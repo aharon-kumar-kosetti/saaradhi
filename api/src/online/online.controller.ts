@@ -33,6 +33,8 @@ function parseBody(body: unknown): OnlineInput {
 
   return {
     fields: {
+      document_type: record.document_type === 'form' ? 'form' : 'notice',
+      form_fields: [],
       department: typeof record.department === 'string' ? record.department : null,
       category: typeof record.category === 'string' ? (record.category as ExtractionFields['category']) : null,
       notice_type: typeof record.notice_type === 'string' ? record.notice_type : null,

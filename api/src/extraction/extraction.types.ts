@@ -10,6 +10,17 @@ export type NoticeCategory = (typeof NOTICE_CATEGORIES)[number];
 export const LANGUAGES = ['te', 'hi', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
+export const DOCUMENT_TYPES = ['notice', 'form'] as const;
+export type DocumentType = (typeof DOCUMENT_TYPES)[number];
+
+/** One box on a form and a short line that says what to write in it, in each app language. */
+export interface FormField {
+  label: string;
+  hint: string;
+  hint_te: string;
+  hint_hi: string;
+}
+
 export type ExtractionFieldName =
   | 'department'
   | 'category'
@@ -35,6 +46,8 @@ export const EXTRACTION_FIELDS: ExtractionFieldName[] = [
 
 /** What we read off a notice. Nothing here is trusted: scam/official checks come later. */
 export interface ExtractionFields {
+  document_type: DocumentType | null;
+  form_fields: FormField[];
   department: string | null;
   category: NoticeCategory | null;
   notice_type: string | null;
@@ -59,6 +72,8 @@ export interface ExtractionResult {
 }
 
 export const EMPTY_FIELDS: ExtractionFields = {
+  document_type: null,
+  form_fields: [],
   department: null,
   category: null,
   notice_type: null,
@@ -88,6 +103,10 @@ export function isNoticeCategory(value: unknown): value is NoticeCategory {
 
 export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value);
+}
+
+export function isDocumentType(value: unknown): value is DocumentType {
+  return typeof value === 'string' && (DOCUMENT_TYPES as readonly string[]).includes(value);
 }
 
 export function missingFields(fields: ExtractionFields): ExtractionFieldName[] {

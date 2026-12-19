@@ -3,7 +3,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { defaultChecklist, isChecklistItem, type ChecklistItem } from '@/lib/checklist';
 import type { StoredOnline } from '@/lib/online';
 import type { StoredScam } from '@/lib/scam';
-import type { ExtractionFields, ExtractionSource, FieldConfidence } from '@/types/extraction';
+import {
+  isDocumentType,
+  isFormField,
+  type DocumentType,
+  type ExtractionFields,
+  type ExtractionSource,
+  type FieldConfidence,
+} from '@/types/extraction';
 
 /** Guest promise: nothing is kept longer than this. */
 export const NOTICE_RETENTION_DAYS = 90;
@@ -69,6 +76,17 @@ export async function loadLocalNotices(): Promise<LocalNotice[]> {
   // Older saves predate scam, checklist and reminders, so fill the gaps rather than drop them.
   const all = parsed.filter(isLocalNotice).map((notice) => ({
     ...notice,
+    fields: {
+      ...notice.fields,
+      // Older saves have no document type; they were all notices.
+      document_type: isDocumentType(notice.fields.document_type)
+        ? notice.fields.document_type
+        : ('notice' as DocumentType),
+      form_fields:
+        Array.isArray(notice.fields.form_fields) && notice.fields.form_fields.every(isFormField)
+          ? notice.fields.form_fields
+          : [],
+    },
     scam: notice.scam ?? null,
     online: notice.online ?? null,
     checklist: Array.isArray(notice.checklist) && notice.checklist.every(isChecklistItem)

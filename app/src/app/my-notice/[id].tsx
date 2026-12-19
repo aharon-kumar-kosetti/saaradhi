@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ExplanationCard } from '@/components/explanation-card';
+import { FormGuideCard } from '@/components/form-guide-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScamBadge } from '@/components/scam-badge';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
@@ -134,6 +135,7 @@ export default function MyNoticeScreen() {
   }
 
   const { fields } = notice;
+  const isForm = fields.document_type === 'form';
   const title = fields.department ?? t(fields.category ? `category.${fields.category}` : 'category.other');
 
   const rows: { label: string; value: string }[] = [];
@@ -172,6 +174,7 @@ export default function MyNoticeScreen() {
           </Text>
         </View>
 
+        <Text style={styles.docType}>{t(isForm ? 'documentType.form' : 'documentType.notice')}</Text>
         <Text style={styles.title}>{title}</Text>
 
         {notice.scam ? (
@@ -284,7 +287,7 @@ export default function MyNoticeScreen() {
           </View>
         ) : null}
 
-        <ExplanationCard fields={fields} />
+        {isForm ? <FormGuideCard fields={fields} /> : <ExplanationCard fields={fields} />}
 
         <PrimaryButton
           label={t('guide.open')}
@@ -348,6 +351,12 @@ const styles = StyleSheet.create({
     fontSize: Type.small,
     lineHeight: 22,
     color: Colors.muted,
+  },
+  docType: {
+    fontSize: Type.small,
+    fontWeight: '700',
+    color: Colors.primary,
+    textTransform: 'uppercase',
   },
   title: {
     fontSize: 26,

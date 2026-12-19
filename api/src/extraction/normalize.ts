@@ -1,6 +1,9 @@
 import {
+  isDocumentType,
   isLanguage,
   isNoticeCategory,
+  type DocumentType,
+  type FormField,
   type Language,
   type NoticeCategory,
 } from './extraction.types.js';
@@ -85,6 +88,34 @@ export function normalizeCategory(value: unknown): NoticeCategory | null {
 
 export function normalizeLanguage(value: unknown): Language | null {
   return isLanguage(value) ? value : null;
+}
+
+export function normalizeDocumentType(value: unknown): DocumentType | null {
+  return isDocumentType(value) ? value : null;
+}
+
+/** Each box has a label from the form and a short, plain hint in English, Telugu and Hindi. */
+export function normalizeFormFields(value: unknown): FormField[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  const out: FormField[] = [];
+  for (const entry of value) {
+    if (!entry || typeof entry !== 'object') continue;
+    const record = entry as Record<string, unknown>;
+    const label = cleanText(record.label, 80);
+    if (!label) continue;
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      label,
+      hint: cleanText(record.hint, 140) ?? '',
+      hint_te: cleanText(record.hint_te, 180) ?? '',
+      hint_hi: cleanText(record.hint_hi, 180) ?? '',
+    });
+    if (out.length >= 30) break;
+  }
+  return out;
 }
 
 /**
