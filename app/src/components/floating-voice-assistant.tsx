@@ -18,15 +18,19 @@ export default function FloatingVoiceAssistant({
   onPress,
 }: FloatingVoiceAssistantProps) {
   const window = useWindowDimensions();
-  const width = window.width > 0 ? window.width : 360;
-  const height = window.height > 0 ? window.height : 640;
+  // Anchor via right/bottom CSS with a (0, 0) initial offset so SSR and client hydration
+  // always emit the exact same transform before viewport dimensions are known.
+  const sizeRef = useRef({ width: 360, height: 640 });
+  useEffect(() => {
+    if (window.width > 0 && window.height > 0) {
+      sizeRef.current = { width: window.width, height: window.height };
+    }
+  }, [window.width, window.height]);
 
-  const initialX = width - SIZE - MARGIN;
-  const initialY = height - SIZE - MARGIN;
-  const pan = useRef(new Animated.ValueXY({ x: initialX, y: initialY })).current;
+  const pan = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const scale = useRef(new Animated.Value(1)).current;
   const movedRef = useRef(false);
-  const positionRef = useRef({ x: initialX, y: initialY });
+  const positionRef = useRef({ x: 0, y: 0 });
   const lastTapRef = useRef(0);
 
   useEffect(() => {
@@ -41,11 +45,11 @@ export default function FloatingVoiceAssistant({
   }, [scale]);
 
   const clamp = (x: number, y: number) => {
-    const maxX = Math.max(MARGIN, width - SIZE - MARGIN);
-    const maxY = Math.max(MARGIN, height - SIZE - MARGIN);
+    const minX = Math.min(0, -(sizeRef.current.width - SIZE - MARGIN * 2));
+    const minY = Math.min(0, -(sizeRef.current.height - SIZE - MARGIN * 2));
     return {
-      x: Math.min(Math.max(x, MARGIN), maxX),
-      y: Math.min(Math.max(y, MARGIN), maxY),
+      x: Math.min(Math.max(x, minX), 0),
+      y: Math.min(Math.max(y, minY), 0),
     };
   };
 
@@ -122,8 +126,8 @@ export default function FloatingVoiceAssistant({
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 0,
-    top: 0,
+    right: MARGIN,
+    bottom: MARGIN,
     zIndex: 9999,
   },
   button: {
