@@ -202,6 +202,25 @@ export interface GeneratedPdf {
   base64: string;
 }
 
+/** expo-print's Android printer never times out on its own; cap each attempt and retry once. */
+const PDF_TIMEOUT_MS = 40_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('PDF generation timed out.')), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 export async function createFormPdf(
   template: FormTemplate,
   answers: Record<string, string>,
@@ -211,12 +230,24 @@ export async function createFormPdf(
   const html = buildFormHtml(template, answers, language, state);
   // Official AP / Telangana forms are A4 (210 x 297 mm = 595 x 842 points). expo-print
   // defaults to US Letter, which would not match the paper form.
-  const result = await Print.printToFileAsync({
-    html,
-    width: 595,
-    height: 842,
-    base64: true,
-  });
+  const print = () =>
+    Print.printToFileAsync({
+      html,
+      width: 595,
+      height: 842,
+      base64: true,
+    });
+
+  // The Android WebView printer occasionally never calls back (a stale renderer process),
+  // which would leave the user stuck on "Making the PDF…" forever. A fresh attempt usually
+  // succeeds, so race the first try against a timeout and retry once before giving up.
+  let result: Awaited<ReturnType<typeof print>>;
+  try {
+    result = await withTimeout(print(), PDF_TIMEOUT_MS);
+  } catch {
+    result = await withTimeout(print(), PDF_TIMEOUT_MS);
+  }
+
   if (!result.uri || !result.base64) throw new Error('PDF generation returned no file.');
   return { uri: result.uri, base64: result.base64 };
 }
