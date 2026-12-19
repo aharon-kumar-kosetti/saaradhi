@@ -174,6 +174,7 @@ const en = {
   'scam.suspicious': 'Suspicious',
   'scam.dangerous': 'Dangerous',
   'scam.unsure': 'Not sure',
+  'scam.unsureNote': 'This does not mean the notice is fake. Confirm with the office or helpline.',
   'scam.safeNote': 'Consistent with official patterns. This is not a guarantee.',
   'scam.why': 'Why we are saying this',
   'scam.notChecked': 'This notice has not been checked for scams yet.',
@@ -614,6 +615,7 @@ const te: Record<TKey, string> = {
   'scam.suspicious': 'అనుమానాస్పదం',
   'scam.dangerous': 'ప్రమాదకరం',
   'scam.unsure': 'నిర్ధారించలేము',
+  'scam.unsureNote': 'ఇది నకిలీ అని అర్థం కాదు. కార్యాలయం లేదా హెల్ప్‌లైన్‌తో నిర్ధారించండి.',
   'scam.safeNote': 'అధికారిక నమూనాలతో సరిపోతుంది. ఇది హామీ కాదు.',
   'scam.why': 'మేము ఇలా ఎందుకు చెబుతున్నాము',
   'scam.notChecked': 'ఈ నోటీసు ఇంకా మోసం కోసం తనిఖీ చేయలేదు.',
@@ -1052,6 +1054,7 @@ const hi: Record<TKey, string> = {
   'scam.suspicious': 'संदिग्ध',
   'scam.dangerous': 'खतरनाक',
   'scam.unsure': 'पक्का नहीं',
+  'scam.unsureNote': 'इसका मतलब नकली होना नहीं है। कार्यालय या हेल्पलाइन से पुष्टि करें।',
   'scam.safeNote': 'यह आधिकारिक पैटर्न से मेल खाता है। यह गारंटी नहीं है।',
 
   'settings.title': 'सेटिंग्स',
