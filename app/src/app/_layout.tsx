@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { ErrorBoundary } from '@/components/error-boundary';
+import FloatingVoiceAssistant from '@/components/floating-voice-assistant';
 import { AuthProvider } from '@/lib/auth-context';
 import { AuthProvider as ApiAuthProvider } from '@/lib/api-auth-context';
 import { subscribeNotificationResponses } from '@/lib/reminders';
@@ -37,6 +38,7 @@ export default function RootLayout() {
           <ErrorBoundary>
             <Stack screenOptions={{ headerShown: false }} />
           </ErrorBoundary>
+          <FloatingVoiceAssistant />
         </ApiAuthProvider>
       </AuthProvider>
     </SettingsProvider>

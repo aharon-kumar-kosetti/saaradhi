@@ -202,6 +202,7 @@ export async function syncReminders(input: SyncRemindersInput): Promise<Reminder
 export async function subscribeNotificationResponses(
   onNoticeId: (noticeId: string) => void,
 ): Promise<() => void> {
+  if (Platform.OS === 'web') return () => {};
   let Notifications: NotificationsModule;
   try {
     Notifications = await notifications();
