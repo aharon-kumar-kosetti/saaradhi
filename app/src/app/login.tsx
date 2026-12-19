@@ -17,7 +17,7 @@ import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { ApiError } from '@/lib/api';
 import { fetchLinkedElderly } from '@/lib/auth';
-import { useAuth } from '@/lib/auth-context';
+import { useAuth } from '@/lib/api-auth-context';
 import { useSettings } from '@/lib/settings-context';
 import type { LinkedElderly, Role } from '@/types/auth';
 

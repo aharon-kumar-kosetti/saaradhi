@@ -58,6 +58,8 @@ describe('link classification', () => {
     expect(isLookalike('pay.apspdcl.in', OFFICIAL)).toBe(false);
     expect(isLookalike('ghmc.gov.in', OFFICIAL)).toBe(false);
     expect(isLookalike('example.com', OFFICIAL)).toBe(false);
+    expect(isLookalike('health.ap.gov.in', ['health.telangana.gov.in'])).toBe(false);
+    expect(isLookalike('tssouthernpower.com', ['tgsouthernpower.org', 'tssouthernpower.com'])).toBe(false);
   });
 
   it('detects IP hosts', () => {

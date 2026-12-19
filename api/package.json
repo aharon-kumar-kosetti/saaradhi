@@ -21,7 +21,8 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "accuracy": "vitest run test/accuracy.spec.ts",
     "scam-report": "vitest run test/scam-report.spec.ts",
-    "seed:users": "node scripts/seed-users.mjs"
+    "seed:users": "node scripts/seed-users.mjs",
+    "import:domains": "node scripts/import-official-domains.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

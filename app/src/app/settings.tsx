@@ -68,7 +68,7 @@ export default function SettingsScreen() {
           <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
           <View style={styles.rowText}>
             <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{user ? user.name : t('account.signedOut')}</Text>
+            <Text style={styles.rowValue}>{user ? (user.email ?? user.phone ?? t('account.signedOut')) : t('account.signedOut')}</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>

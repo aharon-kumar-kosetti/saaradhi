@@ -92,4 +92,5 @@ Scope: inside Saaradhi only. Never control other apps.
 - Tests: `npm test` in each package
 - Accuracy table: `cd api && npm run accuracy` (per-field expected vs extracted for `/data/notices`)
 - Scam label table: `cd api && npm run scam-report` (fake-set verdicts; lists every wrong label)
+- Domain candidates: `cd api && npm run import:domains` (imports 381 AP/Telangana/Central rows from `official_gov_domains_500.csv`, all `verified: false`)
 - Demo users (R4): `cd api && npm run seed:users` · Role/audit e2e: `cd api && npx vitest run --config ./vitest.config.e2e.ts test/access.e2e-spec.ts`

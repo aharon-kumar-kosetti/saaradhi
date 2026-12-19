@@ -230,6 +230,12 @@ Demo accounts (change them before real use):
 - Audit log: `api/.data/audit-log.json` holds user id, role, time and action for login, failed login, notice scan, review request and admin views. It never holds notice text, photos, emails or passwords.
 - The app has an Account screen in Settings. Sign in as admin to open the audit log.
 
+### Trusted registry and official domains
+
+`data/trusted_registry.json` decides what is official. Its entries stay `verified: false` and `last_verified: null` until the owner checks the department site. Only the owner sets them to `true`.
+
+`official_gov_domains_500.csv` holds 500 candidate domains. Run `cd api && npm run import:domains` to import the Andhra Pradesh, Telangana and Central rows (381 entries) as unverified candidates. The importer never sets `verified: true` or `last_verified`.
+
 ## Repository layout
 
 ```
