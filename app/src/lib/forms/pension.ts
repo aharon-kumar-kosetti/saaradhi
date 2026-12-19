@@ -17,6 +17,70 @@ export const PENSION_FORM: FormTemplate = {
     te: 'పెన్షన్ — దరఖాస్తు / జీవిత ధృవపత్రం వివరాలు',
     hi: 'पेंशन — आवेदन / जीवन प्रमाण विवरण',
   },
+  letterhead: {
+    AP: {
+      stateEn: 'GOVERNMENT OF ANDHRA PRADESH',
+      stateTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వం',
+      departmentEn: 'PANCHAYAT RAJ & RURAL DEVELOPMENT DEPARTMENT',
+      departmentTe: 'పంచాయతీ రాజ్ మరియు గ్రామీణాభివృద్ధి శాఖ',
+      formEn: 'APPLICATION FOR PENSION / LIFE CERTIFICATE',
+      formTe: 'పెన్షన్ / జీవిత ధృవపత్రం కోసం దరఖాస్తు',
+    },
+    TG: {
+      stateEn: 'GOVERNMENT OF TELANGANA',
+      stateTe: 'తెలంగాణ ప్రభుత్వం',
+      departmentEn: 'PANCHAYAT RAJ & RURAL DEVELOPMENT DEPARTMENT',
+      departmentTe: 'పంచాయతీ రాజ్ మరియు గ్రామీణాభివృద్ధి శాఖ',
+      formEn: 'APPLICATION FOR PENSION / LIFE CERTIFICATE',
+      formTe: 'పెన్షన్ / జీవిత ధృవపత్రం కోసం దరఖాస్తు',
+    },
+  },
+  sections: [
+    {
+      id: 'pensioner',
+      title: {
+        en: 'Pensioner particulars',
+        te: 'పెన్షనర్ వివరాలు',
+        hi: 'पेंशनभोगी विवरण',
+      },
+      titleEn: '1. Pensioner Particulars',
+      titleTe: '1. పెన్షనర్ వివరాలు',
+      rows: [['full_name'], ['guardian_name'], ['dob', 'aadhaar'], ['mobile']],
+    },
+    {
+      id: 'address',
+      title: {
+        en: 'Address',
+        te: 'చిరునామా',
+        hi: 'पता',
+      },
+      titleEn: '2. Address',
+      titleTe: '2. చిరునామా',
+      rows: [['address']],
+    },
+    {
+      id: 'pension',
+      title: {
+        en: 'Pension / ration card details',
+        te: 'పెన్షన్ / రేషన్ కార్డు వివరాలు',
+        hi: 'पेंशन / राशन कार्ड विवरण',
+      },
+      titleEn: '3. Pension / Ration Card Details',
+      titleTe: '3. పెన్షన్ / రేషన్ కార్డు వివరాలు',
+      rows: [['pension_id']],
+    },
+    {
+      id: 'bank',
+      title: {
+        en: 'Bank details',
+        te: 'బ్యాంకు వివరాలు',
+        hi: 'बैंक विवरण',
+      },
+      titleEn: '4. Bank Particulars',
+      titleTe: '4. బ్యాంకు వివరాలు',
+      rows: [['bank_account', 'ifsc']],
+    },
+  ],
   fields: [
     {
       id: 'full_name',

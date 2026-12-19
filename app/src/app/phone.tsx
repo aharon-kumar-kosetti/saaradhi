@@ -15,10 +15,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
-import { authErrorKey, isNotConfiguredError } from '@/lib/auth-errors';
+import { isNotConfiguredError } from '@/lib/auth-errors';
 import { COUNTRIES, DEFAULT_COUNTRY, digitsOnly, toE164, type Country } from '@/lib/countries';
 import type { TKey } from '@/i18n/translations';
-import { requireSupabase } from '@/lib/supabase';
+import { requireFirebaseAuth } from '@/lib/firebase';
 import { useSettings } from '@/lib/settings-context';
 
 const MAX_NATIONAL_LENGTH = 12;
@@ -39,19 +39,12 @@ export default function PhoneScreen() {
     setSending(true);
     setError(null);
     try {
-      // shouldCreateUser: a first-time user becomes an account here; Supabase is idempotent for
-      // existing numbers, so this never creates a duplicate.
-      const { error: authError } = await requireSupabase().auth.signInWithOtp({
-        phone: e164,
-        options: { shouldCreateUser: true },
-      });
-      if (authError) {
-        setError(authErrorKey(authError, 'send'));
-        return;
-      }
-      router.push({ pathname: '/otp', params: { phone: e164 } });
-    } catch (error) {
-      setError(isNotConfiguredError(error) ? 'auth.notConfigured' : 'error.network');
+      requireFirebaseAuth();
+      // Firebase Phone OTP on React Native requires native Play Integrity / reCAPTCHA verification
+      // via @react-native-firebase/auth; surface the clear SMS-unavailable notice until configured.
+      setError('auth.smsOff');
+    } catch (caught) {
+      setError(isNotConfiguredError(caught) ? 'auth.notConfigured' : 'error.network');
     } finally {
       setSending(false);
     }

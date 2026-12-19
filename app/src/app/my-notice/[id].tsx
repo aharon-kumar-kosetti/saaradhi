@@ -145,6 +145,14 @@ export default function MyNoticeScreen() {
   if (fields.category) rows.push({ label: t('notice.category'), value: t(`category.${fields.category}`) });
   if (fields.amount != null) rows.push({ label: t('notice.amount'), value: formatAmount(fields.amount) });
   if (fields.due_date) rows.push({ label: t('notice.dueDate'), value: formatDate(fields.due_date) });
+  if (notice.reminderOffsets.length > 0) {
+    rows.push({
+      label: t('myNotice.reminders'),
+      value: notice.reminderOffsets
+        .map((days) => (days === 0 ? t('guide.onDueDay') : `${days} ${t('guide.daysBefore')}`))
+        .join(', '),
+    });
+  }
   if (fields.reference_number) {
     rows.push({ label: t('notice.reference'), value: fields.reference_number });
   }
@@ -183,6 +191,7 @@ export default function MyNoticeScreen() {
           <View style={styles.section}>
             <ScamBadge label={notice.scam.label} text={t(SCAM_LABEL_KEY[notice.scam.label])} />
             {notice.scam.label === 'safe' ? <Text style={styles.hint}>{t('scam.safeNote')}</Text> : null}
+            {notice.scam.label === 'unsure' ? <Text style={styles.hint}>{t('scam.unsureNote')}</Text> : null}
 
             <Text style={styles.sectionTitle}>{t('scam.why')}</Text>
             {notice.scam.reasons.map((code) => (

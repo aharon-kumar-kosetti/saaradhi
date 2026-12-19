@@ -11,10 +11,12 @@ import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES } from '@/i18n/translations';
 import type { Language } from '@/types/notice';
 import { currentApiBaseUrl } from '@/lib/api';
+import { useAuth as useApiAuth } from '@/lib/api-auth-context';
 import { useAuth } from '@/lib/auth-context';
 import { maskPhone } from '@/lib/countries';
 import { cancelAllReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
+import { displayAccountIdentifier } from '@/lib/username-auth';
 
 const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
   { value: 'te', label: LANGUAGE_NAMES.te },
@@ -25,6 +27,7 @@ const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
 export default function SettingsScreen() {
   const { t, language, setLanguage, deleteAllData, setGuestMode } = useSettings();
   const { session, user, signOut, configured } = useAuth();
+  const { user: apiUser } = useApiAuth();
   const version = Constants.expoConfig?.version ?? '—';
   const [serverUrl, setServerUrl] = useState(() => currentApiBaseUrl());
 
@@ -86,7 +89,7 @@ export default function SettingsScreen() {
           <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
           <View style={styles.rowText}>
             <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{user ? (user.email ?? user.phone ?? t('account.signedOut')) : t('account.signedOut')}</Text>
+            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>
@@ -118,7 +121,9 @@ export default function SettingsScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>
             <Text style={styles.rowValue}>
-              {user?.phone ? maskPhone(user.phone) : (user?.email ?? t('settings.account'))}
+              {user?.phoneNumber
+                ? maskPhone(user.phoneNumber)
+                : (user?.displayName || displayAccountIdentifier(user?.email) || t('settings.account'))}
             </Text>
             <Pressable
               accessibilityRole="button"

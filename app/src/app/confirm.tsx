@@ -22,9 +22,11 @@ import type { TKey } from '@/i18n/translations';
 import { defaultChecklist } from '@/lib/checklist';
 import { parseDateInput, toDateInput } from '@/lib/date-input';
 import { formFieldHint, setFormFieldHint } from '@/lib/form-hints';
+import { formatDate } from '@/lib/format';
 import { newNoticeId, saveLocalNotice } from '@/lib/local-notices';
 import { checkOnline, toStoredOnline } from '@/lib/online';
 import { takePendingExtraction } from '@/lib/pending-extraction';
+import { autoScheduleReminders, cancelReminders } from '@/lib/reminders';
 import { checkScam, toStoredScam } from '@/lib/scam';
 import { useSettings } from '@/lib/settings-context';
 import type { ExtractionFields, FormField } from '@/types/extraction';
@@ -141,6 +143,25 @@ export default function ConfirmScreen() {
       reference_number: reference.trim() || null,
     };
 
+    // Deadline reminders are scheduled automatically from the due date the user just confirmed.
+    const schedule = parsedDate
+      ? await autoScheduleReminders({
+          noticeId: id,
+          dueDate: parsedDate,
+          previousIds: [],
+          content: (days, dueDate) => ({
+            title: t('reminder.title'),
+            body:
+              days === 0
+                ? `${t('reminder.today')} ${formatDate(dueDate)}`
+                : `${t('reminder.soon')} ${days} ${t('guide.daysBefore')} — ${formatDate(dueDate)}`,
+          }),
+        })
+      : { offsets: [], ids: [] };
+    if (parsedDate && schedule === null) {
+      Alert.alert(t('confirm.remindersSkipped'));
+    }
+
     setAnimationDone(false);
     setSaving(true);
     // A failed check is not a reason to lose the notice: it is saved as "not checked".
@@ -161,12 +182,14 @@ export default function ConfirmScreen() {
         online: online ? toStoredOnline(online) : null,
         fields: confirmed,
         checklist: defaultChecklist(confirmed.required_documents),
-        reminderIds: [],
-        reminderOffsets: [],
+        reminderIds: schedule?.ids ?? [],
+        reminderOffsets: schedule?.offsets ?? [],
       });
       setSaving(false);
       setSavedId(id);
     } catch {
+      // Never leave reminders behind for a notice that failed to save.
+      if (schedule?.ids.length) await cancelReminders(schedule.ids);
       setSaving(false);
       Alert.alert(t('confirm.saveFailed'));
     }

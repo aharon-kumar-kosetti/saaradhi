@@ -19,6 +19,7 @@ const ACTION_KEYS: Record<string, TKey> = {
   'auth.login_failed': 'audit.action.auth.login_failed',
   'extract.notice': 'audit.action.extract.notice',
   'review.created': 'audit.action.review.created',
+  'review.resolved': 'audit.action.review.resolved',
   'audit.viewed': 'audit.action.audit.viewed',
   'helper.viewed': 'audit.action.helper.viewed',
   'admin.users_viewed': 'audit.action.admin.users_viewed',

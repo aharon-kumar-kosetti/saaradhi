@@ -16,8 +16,8 @@ export class AuditController {
   @Get('me')
   @UseGuards(AuthGuard)
   @Header('cache-control', 'no-store')
-  me(@CurrentUser() user: StoredUser) {
-    return { entries: this.audit.forActor(user.id, DEFAULT_LIMIT) };
+  async me(@CurrentUser() user: StoredUser) {
+    return { entries: await this.audit.forActor(user.id, DEFAULT_LIMIT) };
   }
 
   /** Full audit log: admin role only. Every other role gets 403. */
@@ -25,7 +25,7 @@ export class AuditController {
   @UseGuards(AuthGuard)
   @Roles('admin')
   @Header('cache-control', 'no-store')
-  list(
+  async list(
     @CurrentUser() user: StoredUser,
     @Query('limit') rawLimit?: unknown,
     @Query('offset') rawOffset?: unknown,
@@ -41,7 +41,7 @@ export class AuditController {
       action = rawAction;
     }
 
-    const result = this.audit.list({ limit, offset, action });
+    const result = await this.audit.list({ limit, offset, action });
     this.audit.record({
       action: 'audit.viewed',
       actor: { id: user.id, role: user.role },

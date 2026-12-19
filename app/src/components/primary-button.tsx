@@ -26,29 +26,32 @@ export function PrimaryButton({
 }: Props) {
   const isPrimary = variant === 'primary';
   const tint = isPrimary ? Colors.background : Colors.primary;
+  const isDisabled = disabled || busy;
 
   return (
     <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled }}
-      disabled={disabled || busy}
+      accessibilityState={{ disabled: isDisabled, busy }}
+      disabled={isDisabled}
       scaleTo={0.96}
       onPress={onPress}
       style={[
         styles.button,
         isPrimary ? styles.primary : styles.secondary,
-        disabled && styles.disabled,
+        isDisabled && styles.disabled,
       ]}
     >
       <View style={styles.content}>
         {busy ? (
           <ActivityIndicator color={tint} />
-        ) : icon ? (
-          <Ionicons name={icon} size={26} color={tint} />
-        ) : null}
-        <Text style={[styles.label, { color: tint }]}>{label}</Text>
+        ) : (
+          <>
+            {icon ? <Ionicons name={icon} size={26} color={tint} /> : null}
+            <Text style={[styles.label, { color: tint }]}>{label}</Text>
+          </>
+        )}
       </View>
     </AnimatedPressable>
   );

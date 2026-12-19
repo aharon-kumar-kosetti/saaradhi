@@ -27,12 +27,18 @@ import { GENTLE_FADE_OUT, SMOOTH_LAYOUT, STAGGER_ENTER } from '@/constants/motio
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { ApiError } from '@/lib/api';
-import { clearFormDraft, loadFormDraft, saveFormDraft } from '@/lib/forms/drafts';
+import {
+  clearFormDraft,
+  loadFormDraft,
+  loadFormState,
+  saveFormDraft,
+  saveFormState,
+} from '@/lib/forms/drafts';
 import { createFormPdf, sharePdfFile, type GeneratedPdf } from '@/lib/forms/pdf';
 import { createFamilyShare, type FamilyShareLink } from '@/lib/forms/share';
-import { transcribeAnswer } from '@/lib/forms/stt';
+import { structureAnswer, transcribeAnswer } from '@/lib/forms/stt';
 import { templateFor } from '@/lib/forms/templates';
-import { localized } from '@/lib/forms/types';
+import { localized, type StateCode } from '@/lib/forms/types';
 import {
   validateAnswer,
   type ValidationErrorCode,
@@ -69,6 +75,7 @@ export default function FormFillScreen() {
 
   const [loaded, setLoaded] = useState(false);
   const [phase, setPhase] = useState<Phase>('fill');
+  const [formState, setFormState] = useState<StateCode>('AP');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [input, setInput] = useState('');
@@ -80,9 +87,10 @@ export default function FormFillScreen() {
   useEffect(() => {
     let active = true;
     if (!template) return;
-    loadFormDraft(template.code).then((draft) => {
+    Promise.all([loadFormDraft(template.code), loadFormState()]).then(([draft, savedState]) => {
       if (!active) return;
       setAnswers(draft);
+      setFormState(savedState);
       setInput(draft[template.fields[0]?.id ?? ''] ?? '');
       setLoaded(true);
     });
@@ -120,6 +128,13 @@ export default function FormFillScreen() {
   const field = template.fields[index];
   const recording = recorderState.isRecording;
   const total = template.fields.length;
+  const stateLabel = formState === 'AP' ? t('formFlow.stateAP') : t('formFlow.stateTG');
+
+  const chooseState = (next: StateCode) => {
+    if (phase === 'done') return;
+    setFormState(next);
+    void saveFormState(next);
+  };
 
   const persist = async (next: Record<string, string>) => {
     setAnswers(next);
@@ -182,7 +197,16 @@ export default function FormFillScreen() {
         return;
       }
       const text = await transcribeAnswer(uri, language);
-      updateInput(text);
+      // The user may phrase the answer loosely; the AI trims it to the value for this box.
+      // A failure here is not fatal: the raw transcript stays in the box for the user to check.
+      let value = text;
+      try {
+        const structured = await structureAnswer(text, field, language);
+        if (structured.length > 0) value = structured;
+      } catch {
+        // Keep the raw transcript.
+      }
+      updateInput(value);
     } catch (error) {
       if (error instanceof ApiError && error.code === 'not_configured') {
         setErrorKey('formFlow.sttNotConfigured');
@@ -226,7 +250,7 @@ export default function FormFillScreen() {
     setErrorKey(null);
     try {
       await persist(cleaned);
-      const generated = await createFormPdf(template, cleaned, language);
+      const generated = await createFormPdf(template, cleaned, language, formState);
       setPdf(generated);
       setPhase('done');
     } catch {
@@ -251,10 +275,13 @@ export default function FormFillScreen() {
     setBusy('creatingLink');
     setErrorKey(null);
     try {
-      const fields = template.fields.map((item) => ({
-        label: localized(item.label, language),
-        value: (answers[item.id] ?? '').trim() || '—',
-      }));
+      const fields = [
+        { label: t('formFlow.stateLabel'), value: stateLabel },
+        ...template.fields.map((item) => ({
+          label: localized(item.label, language),
+          value: (answers[item.id] ?? '').trim() || '—',
+        })),
+      ];
       const explanation = [
         localized(template.explanation, language),
         t('formFlow.prepareOnly'),
@@ -335,6 +362,30 @@ export default function FormFillScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {backButton}
+
+        {phase !== 'done' ? (
+          <View style={styles.stateBlock}>
+            <Text style={styles.fieldLabel}>{t('formFlow.state')}</Text>
+            <View style={styles.stateRow}>
+              {(['AP', 'TG'] as const).map((code) => {
+                const selected = formState === code;
+                const label = code === 'AP' ? t('formFlow.stateAP') : t('formFlow.stateTG');
+                return (
+                  <Pressable
+                    key={code}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={label}
+                    onPress={() => chooseState(code)}
+                    style={[styles.stateButton, selected && styles.stateSelected]}
+                  >
+                    <Text style={[styles.stateText, selected && styles.stateTextSelected]}>{label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
 
         {phase === 'fill' && field ? (
           <>
@@ -429,6 +480,7 @@ export default function FormFillScreen() {
           <>
             <Text style={styles.formTitle}>{t('formFlow.previewTitle')}</Text>
             <Text style={styles.body}>{t('formFlow.previewHint')}</Text>
+            <Text style={styles.note}>{t('formFlow.officialLayout')}</Text>
             <View style={styles.card}>
               {template.fields.map((item, position) => (
                 <View key={item.id} style={styles.reviewRow}>
@@ -487,6 +539,9 @@ export default function FormFillScreen() {
                 <Text style={styles.readyText}>{t('formFlow.pdfReady')}</Text>
               </View>
               <Text style={styles.body}>{t('formFlow.prepareOnly')}</Text>
+              <Text style={styles.note}>
+                {t('formFlow.stateLabel')}: {stateLabel} · {t('formFlow.officialLayout')}
+              </Text>
             </View>
 
             {errorKey ? (
@@ -596,6 +651,37 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     padding: Spacing.lg,
     gap: Spacing.md,
+  },
+  stateBlock: {
+    gap: Spacing.sm,
+  },
+  stateRow: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  stateButton: {
+    flex: 1,
+    minHeight: Type.touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: '#C9CFDA',
+    backgroundColor: Colors.card,
+    paddingHorizontal: Spacing.sm,
+  },
+  stateSelected: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  stateText: {
+    fontSize: Type.body,
+    fontWeight: '700',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  stateTextSelected: {
+    color: Colors.background,
   },
   fieldLabel: {
     fontSize: Type.small,

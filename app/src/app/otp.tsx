@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AccessibilityInfo,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -17,9 +16,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
-import { authErrorKey, isNotConfiguredError } from '@/lib/auth-errors';
+import { isNotConfiguredError } from '@/lib/auth-errors';
 import { digitsOnly, maskPhone } from '@/lib/countries';
-import { requireSupabase } from '@/lib/supabase';
+import { requireFirebaseAuth } from '@/lib/firebase';
 import { useSettings } from '@/lib/settings-context';
 
 /** Supabase issues 6-digit SMS codes by default. */
@@ -58,28 +57,18 @@ export default function OtpScreen() {
       setError(null);
       setNotice(null);
       try {
-        const { error: authError } = await requireSupabase().auth.verifyOtp({
-          phone: e164,
-          token,
-          type: 'sms',
-        });
-        if (authError) {
-          setError(authErrorKey(authError, 'verify'));
-          setCode('');
-          return;
-        }
-        // The session is already persisted by the Supabase client; home reads it from context.
-        // Spoken rather than shown, because this screen is replaced straight away.
-        AccessibilityInfo.announceForAccessibility(t('auth.success'));
-        router.replace('/home');
-      } catch (error) {
-        setError(isNotConfiguredError(error) ? 'auth.notConfigured' : 'error.network');
+        requireFirebaseAuth();
+        // Firebase Phone OTP verification requires a native confirmation session.
+        setError('auth.smsOff');
+        setCode('');
+      } catch (caught) {
+        setError(isNotConfiguredError(caught) ? 'auth.notConfigured' : 'error.network');
       } finally {
         inFlight.current = false;
         setVerifying(false);
       }
     },
-    [e164, t],
+    [e164],
   );
 
   const onChangeCode = (text: string) => {
@@ -96,19 +85,10 @@ export default function OtpScreen() {
     setError(null);
     setNotice(null);
     try {
-      const { error: authError } = await requireSupabase().auth.signInWithOtp({
-        phone: e164,
-        options: { shouldCreateUser: true },
-      });
-      if (authError) {
-        setError(authErrorKey(authError, 'send'));
-        return;
-      }
-      setNotice('otp.resent');
-      setSecondsLeft(RESEND_SECONDS);
-      setCode('');
-    } catch (error) {
-      setError(isNotConfiguredError(error) ? 'auth.notConfigured' : 'error.network');
+      requireFirebaseAuth();
+      setError('auth.smsOff');
+    } catch (caught) {
+      setError(isNotConfiguredError(caught) ? 'auth.notConfigured' : 'error.network');
     } finally {
       setResending(false);
     }
