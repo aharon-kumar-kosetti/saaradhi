@@ -3,11 +3,14 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { LocalNoticeCard } from '@/components/local-notice-card';
 import { PrimaryButton } from '@/components/primary-button';
+import { SkeletonList } from '@/components/skeleton-card';
+import { TactilePressable } from '@/components/tactile-pressable';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { currentApiBaseUrl, mimeTypeFor, testApiUrl, type PickedFile } from '@/lib/api';
 import { formatDate } from '@/lib/format';
@@ -20,6 +23,7 @@ export default function HomeScreen() {
   const { t, settings } = useSettings();
   const consented = settings.consentVersion >= CURRENT_CONSENT_VERSION;
   const [notices, setNotices] = useState<LocalNotice[]>([]);
+  const [noticesLoading, setNoticesLoading] = useState(true);
   const [serverReachable, setServerReachable] = useState<boolean | null>(null);
 
   // Reload on focus so a notice saved or deleted on another screen shows up immediately.
@@ -27,7 +31,10 @@ export default function HomeScreen() {
     useCallback(() => {
       let active = true;
       loadLocalNotices().then((loaded) => {
-        if (active) setNotices(loaded);
+        if (active) {
+          setNotices(loaded);
+          setNoticesLoading(false);
+        }
       });
       return () => {
         active = false;
@@ -104,15 +111,15 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.appName}>{t('app.name')}</Text>
-          <Pressable
+          <TactilePressable
             accessibilityRole="button"
             accessibilityLabel={t('common.settings')}
             onPress={() => router.push('/settings')}
-            style={({ pressed }) => [styles.settingsButton, pressed && styles.pressed]}
+            style={styles.settingsButton}
           >
             <Ionicons name="settings-outline" size={24} color={Colors.primary} />
             <Text style={styles.settingsLabel}>{t('common.settings')}</Text>
-          </Pressable>
+          </TactilePressable>
         </View>
 
         <View style={styles.actions}>
@@ -153,15 +160,15 @@ export default function HomeScreen() {
         </View>
 
         {serverReachable === false ? (
-          <Pressable
+          <TactilePressable
             accessibilityRole="button"
             accessibilityLabel={t('home.serverOffline')}
             onPress={() => router.push('/server')}
-            style={({ pressed }) => [styles.serverBanner, pressed && styles.pressed]}
+            style={styles.serverBanner}
           >
             <Ionicons name="cloud-offline-outline" size={24} color="#D32F2F" />
             <Text style={styles.serverBannerText}>{t('home.serverOffline')}</Text>
-          </Pressable>
+          </TactilePressable>
         ) : null}
 
         <View style={styles.recent}>
@@ -169,7 +176,9 @@ export default function HomeScreen() {
             <Text style={styles.sectionTitle}>{t('home.myNotices')}</Text>
           </View>
 
-          {notices.length === 0 ? (
+          {noticesLoading ? (
+            <SkeletonList count={2} variant="notice" accessibilityLabel={t('myNotice.loading')} />
+          ) : notices.length === 0 ? (
             <Text style={styles.emptyText}>{t('home.myNoticesEmpty')}</Text>
           ) : (
             notices.map((notice) => (
@@ -192,9 +201,10 @@ export default function HomeScreen() {
           )}
         </View>
 
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </ScrollView>
 
-      <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      <BottomNavBar active="home" />
     </SafeAreaView>
   );
 }

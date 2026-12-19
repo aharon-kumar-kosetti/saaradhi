@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AnimatedStepProgress } from '@/components/animated-step-progress';
 import { LoadingAnimation } from '@/components/loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
@@ -92,12 +93,10 @@ export default function ReadingScreen() {
         <View style={styles.content}>
           <LoadingAnimation />
           <Text style={styles.title}>{t('reading.reading')}</Text>
-          <Text style={styles.step}>{t(STEP_KEYS[step] ?? 'reading.step1')}</Text>
-          <View style={styles.dots}>
-            {STEP_KEYS.map((key, index) => (
-              <View key={key} style={[styles.dot, index === step && styles.dotActive]} />
-            ))}
-          </View>
+          <AnimatedStepProgress
+            steps={STEP_KEYS.map((key) => t(key))}
+            currentStep={step}
+          />
           <Text style={styles.body}>{t('reading.readingHint')}</Text>
         </View>
         <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
@@ -148,26 +147,6 @@ const styles = StyleSheet.create({
     lineHeight: Type.bodyLineHeight,
     color: Colors.muted,
     textAlign: 'center',
-  },
-  step: {
-    fontSize: Type.body,
-    lineHeight: Type.bodyLineHeight,
-    fontWeight: '600',
-    color: Colors.text,
-    textAlign: 'center',
-  },
-  dots: {
-    flexDirection: 'row',
-    gap: Spacing.sm,
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#C9CFDA',
-  },
-  dotActive: {
-    backgroundColor: Colors.primary,
   },
   detail: {
     fontSize: 12,

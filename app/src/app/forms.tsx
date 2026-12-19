@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
+import { TactilePressable } from '@/components/tactile-pressable';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { FORM_LIST } from '@/lib/forms/templates';
 import { localized, type FormCode } from '@/lib/forms/types';
@@ -35,14 +37,14 @@ export default function FormsScreen() {
 
         <View style={styles.list}>
           {FORM_LIST.map((template) => (
-            <Pressable
+            <TactilePressable
               key={template.code}
               accessibilityRole="button"
               accessibilityLabel={`${localized(template.title, language)}. ${localized(template.subtitle, language)}`}
               onPress={() =>
                 router.push({ pathname: '/forms/[code]', params: { code: template.code } })
               }
-              style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+              style={styles.card}
             >
               <View style={styles.iconBox}>
                 <Ionicons name={ICONS[template.code]} size={28} color={Colors.primary} />
@@ -53,13 +55,14 @@ export default function FormsScreen() {
                 <Text style={styles.startLabel}>{t('forms.start')}</Text>
               </View>
               <Ionicons name="chevron-forward" size={24} color={Colors.muted} />
-            </Pressable>
+            </TactilePressable>
           ))}
         </View>
 
         <Text style={styles.note}>{t('formFlow.prepareOnly')}</Text>
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </ScrollView>
-      <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      <BottomNavBar active="forms" />
     </SafeAreaView>
   );
 }

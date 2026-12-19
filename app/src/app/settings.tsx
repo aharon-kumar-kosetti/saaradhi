@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES } from '@/i18n/translations';
 import { currentApiBaseUrl } from '@/lib/api';
@@ -160,9 +161,10 @@ export default function SettingsScreen() {
         <Text style={styles.version}>
           {t('settings.version')}: {version}
         </Text>
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </ScrollView>
 
-      <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      <BottomNavBar active="settings" />
     </SafeAreaView>
   );
 }

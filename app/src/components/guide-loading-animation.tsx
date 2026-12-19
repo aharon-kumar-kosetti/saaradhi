@@ -1,6 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  Extrapolation,
+  interpolate,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 
 import { Colors, Radius, Spacing } from '@/constants/tokens';
 
@@ -15,122 +29,114 @@ const BAR_HEIGHT = 10;
 const WRITE_DURATION = 1500;
 const HOLD_DURATION = 500;
 
-/** A small form card where a purple pen writes three lines and ticks each box. Loops while mounted. */
-export function GuideLoadingAnimation() {
-  const [write] = useState(() => new Animated.Value(0));
+interface GuideRowProps {
+  index: number;
+  write: SharedValue<number>;
+}
 
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(write, {
-          toValue: 1,
-          duration: WRITE_DURATION,
-          easing: Easing.inOut(Easing.quad),
-          useNativeDriver: true,
-        }),
-        Animated.delay(HOLD_DURATION),
-        Animated.timing(write, {
-          toValue: 0,
-          duration: 0,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [write]);
+function GuideRow({ index, write }: GuideRowProps) {
+  const start = index / ROWS;
+  const end = (index + 1) / ROWS;
 
-  const cardScale = write.interpolate({
-    inputRange: [0, 0.5, 1],
-    outputRange: [0.96, 1.02, 1],
+  const barStyle = useAnimatedStyle(() => {
+    const progress = interpolate(write.value, [start, end], [0, 1], Extrapolation.CLAMP);
+    return {
+      transform: [{ translateX: interpolate(progress, [0, 1], [-BAR_WIDTH, 0]) }],
+    };
+  });
+
+  const penStyle = useAnimatedStyle(() => {
+    const progress = interpolate(write.value, [start, end], [0, 1], Extrapolation.CLAMP);
+    return {
+      opacity: interpolate(progress, [0, 0.08, 0.9, 1], [0, 1, 1, 0], Extrapolation.CLAMP),
+      transform: [{ translateX: interpolate(progress, [0, 1], [-BAR_WIDTH / 2, BAR_WIDTH / 2]) }],
+    };
+  });
+
+  const boxFillStyle = useAnimatedStyle(() => {
+    const progress = interpolate(write.value, [start, end], [0, 1], Extrapolation.CLAMP);
+    return {
+      opacity: interpolate(progress, [0.72, 0.88], [0, 1], Extrapolation.CLAMP),
+    };
+  });
+
+  const tickStyle = useAnimatedStyle(() => {
+    const progress = interpolate(write.value, [start, end], [0, 1], Extrapolation.CLAMP);
+    return {
+      opacity: interpolate(progress, [0.72, 0.88], [0, 1], Extrapolation.CLAMP),
+      transform: [{ scale: interpolate(progress, [0.72, 1], [0.2, 1], Extrapolation.CLAMP) }],
+    };
   });
 
   return (
+    <View style={styles.row}>
+      <View style={styles.box}>
+        <Animated.View style={[styles.boxFill, boxFillStyle]} />
+        <Animated.View style={tickStyle}>
+          <Ionicons name="checkmark" size={18} color={Colors.background} />
+        </Animated.View>
+      </View>
+      <View style={styles.barTrack}>
+        <Animated.View style={[styles.bar, barStyle]} />
+        <Animated.View style={[styles.pen, penStyle]} />
+      </View>
+    </View>
+  );
+}
+
+/** A small form card where a purple pen writes three lines and ticks each box. Runs on the UI thread. */
+export function GuideLoadingAnimation() {
+  const reducedMotion = useReducedMotion();
+  const write = useSharedValue(reducedMotion ? 1 : 0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      write.value = 1;
+      return;
+    }
+
+    write.value = withRepeat(
+      withSequence(
+        withTiming(1, {
+          duration: WRITE_DURATION,
+          easing: Easing.inOut(Easing.quad),
+          reduceMotion: ReduceMotion.System,
+        }),
+        withDelay(HOLD_DURATION, withTiming(0, { duration: 0, reduceMotion: ReduceMotion.System })),
+      ),
+      -1,
+      false,
+    );
+  }, [reducedMotion, write]);
+
+  const cardStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(write.value, [0, 0.5, 1], [0.96, 1.02, 1]) }],
+  }));
+
+  const washStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(write.value, [0, 0.9, 1], [0, 0, 1], Extrapolation.CLAMP),
+  }));
+
+  const dotOuterStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(write.value, [0, 0.5, 1], [0.3, 0.5, 0.3], Extrapolation.CLAMP),
+  }));
+
+  const dotMiddleStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(write.value, [0, 0.5, 1], [0.3, 1, 0.3], Extrapolation.CLAMP),
+  }));
+
+  return (
     <View accessibilityRole="progressbar" style={styles.stage}>
-      <Animated.View style={[styles.card, { transform: [{ scale: cardScale }] }]}>
-        {Array.from({ length: ROWS }, (_, index) => {
-          const rowProgress = write.interpolate({
-            inputRange: [index / ROWS, (index + 1) / ROWS],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          });
-          const barTranslateX = rowProgress.interpolate({
-            inputRange: [0, 1],
-            outputRange: [-BAR_WIDTH, 0],
-          });
-          const penTranslateX = rowProgress.interpolate({
-            inputRange: [0, 1],
-            outputRange: [-BAR_WIDTH / 2, BAR_WIDTH / 2],
-          });
-          const penOpacity = rowProgress.interpolate({
-            inputRange: [0, 0.08, 0.9, 1],
-            outputRange: [0, 1, 1, 0],
-            extrapolate: 'clamp',
-          });
-          const tickScale = rowProgress.interpolate({
-            inputRange: [0.72, 1],
-            outputRange: [0.2, 1],
-            extrapolate: 'clamp',
-          });
-          const tickOpacity = rowProgress.interpolate({
-            inputRange: [0.72, 0.88],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          });
-          return (
-            <View key={index} style={styles.row}>
-              <View style={styles.box}>
-                <Animated.View style={[styles.boxFill, { opacity: tickOpacity }]} />
-                <Animated.View
-                  style={{
-                    opacity: tickOpacity,
-                    transform: [{ scale: tickScale }],
-                  }}
-                >
-                  <Ionicons name="checkmark" size={18} color={Colors.background} />
-                </Animated.View>
-              </View>
-              <View style={styles.barTrack}>
-                <Animated.View
-                  style={[styles.bar, { transform: [{ translateX: barTranslateX }] }]}
-                />
-                <Animated.View
-                  style={[styles.pen, { opacity: penOpacity, transform: [{ translateX: penTranslateX }] }]}
-                />
-              </View>
-            </View>
-          );
-        })}
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            styles.tickWash,
-            {
-              opacity: write.interpolate({
-                inputRange: [0, 0.9, 1],
-                outputRange: [0, 0, 1],
-                extrapolate: 'clamp',
-              }),
-            },
-          ]}
-        />
+      <Animated.View style={[styles.card, cardStyle]}>
+        {Array.from({ length: ROWS }, (_, index) => (
+          <GuideRow key={index} index={index} write={write} />
+        ))}
+        <Animated.View pointerEvents="none" style={[styles.tickWash, washStyle]} />
       </Animated.View>
       <View style={styles.dots}>
-        {[0, 1, 2].map((index) => (
-          <Animated.View
-            key={index}
-            style={[
-              styles.dot,
-              {
-                opacity: write.interpolate({
-                  inputRange: [0, 0.5, 1],
-                  outputRange: index === 1 ? [0.3, 1, 0.3] : [0.3, 0.5, 0.3],
-                  extrapolate: 'clamp',
-                }),
-              },
-            ]}
-          />
-        ))}
+        <Animated.View style={[styles.dot, dotOuterStyle]} />
+        <Animated.View style={[styles.dot, dotMiddleStyle]} />
+        <Animated.View style={[styles.dot, dotOuterStyle]} />
       </View>
     </View>
   );
@@ -158,7 +164,7 @@ const styles = StyleSheet.create({
     width: BOX,
     height: BOX,
     borderRadius: BOX / 2,
-    backgroundColor: '#E4E7EF',
+    backgroundColor: 'rgba(95, 107, 122, 0.18)',
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -177,13 +183,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
     borderRadius: BAR_HEIGHT / 2,
-    backgroundColor: '#E4E7EF',
+    backgroundColor: 'rgba(95, 107, 122, 0.18)',
   },
   bar: {
     width: BAR_WIDTH,
     height: BAR_HEIGHT,
     borderRadius: BAR_HEIGHT / 2,
-    backgroundColor: '#B9A6E8',
+    backgroundColor: 'rgba(91, 46, 191, 0.4)',
   },
   pen: {
     position: 'absolute',

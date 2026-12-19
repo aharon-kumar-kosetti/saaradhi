@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { TactilePressable } from '@/components/tactile-pressable';
 import { Colors, Radius, Type } from '@/constants/tokens';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
   busy?: boolean;
 }
 
-/** One big tappable action. Icons always paired with a label. */
+/** One big tappable action with tactile spring feedback. Icons always paired with a label. */
 export function PrimaryButton({
   label,
   icon,
@@ -23,23 +24,21 @@ export function PrimaryButton({
   disabled = false,
   busy = false,
 }: Props) {
-  const isBusy = busy;
   const isPrimary = variant === 'primary';
   const tint = isPrimary ? Colors.background : Colors.primary;
 
   return (
-    <Pressable
+    <TactilePressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.button,
         isPrimary ? styles.primary : styles.secondary,
         disabled && styles.disabled,
-        pressed && styles.pressed,
       ]}
     >
       <View style={styles.content}>
@@ -50,7 +49,7 @@ export function PrimaryButton({
         ) : null}
         <Text style={[styles.label, { color: tint }]}>{label}</Text>
       </View>
-    </Pressable>
+    </TactilePressable>
   );
 }
 
@@ -69,9 +68,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.card,
     borderWidth: 1,
     borderColor: Colors.primary,
-  },
-  pressed: {
-    opacity: 0.85,
   },
   disabled: {
     opacity: 0.5,

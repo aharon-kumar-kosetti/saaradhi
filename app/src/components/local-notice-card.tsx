@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { TactilePressable } from '@/components/tactile-pressable';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { LocalNotice } from '@/lib/local-notices';
 
@@ -17,11 +18,11 @@ interface Props {
 /** A notice the user confirmed on this phone. The scam label lives on the notice screen. */
 export function LocalNoticeCard({ notice, title, meta, sourceText, dueLabel, dueText, onPress }: Props) {
   return (
-    <Pressable
+    <TactilePressable
       accessibilityRole="button"
       accessibilityLabel={title}
       onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      style={styles.card}
     >
       <View style={styles.header}>
         <Text style={styles.title}>{title}</Text>
@@ -46,7 +47,7 @@ export function LocalNoticeCard({ notice, title, meta, sourceText, dueLabel, due
           <Text style={styles.meta}>{notice.fields.urls[0]}</Text>
         </View>
       ) : null}
-    </Pressable>
+    </TactilePressable>
   );
 }
 
@@ -57,9 +58,6 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     gap: Spacing.sm,
     minHeight: Type.touchTarget,
-  },
-  pressed: {
-    opacity: 0.85,
   },
   header: {
     gap: Spacing.sm,

@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GuideLoadingAnimation } from '@/components/guide-loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
+import { SkeletonCard } from '@/components/skeleton-card';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES, type TKey } from '@/i18n/translations';
 import {
@@ -191,6 +192,9 @@ export default function GuideScreen() {
         <View style={styles.loadingBox}>
           <GuideLoadingAnimation />
           <Text style={styles.hint}>{t('guide.opening')}</Text>
+          <View style={{ width: '100%' }}>
+            <SkeletonCard variant="detail" accessibilityLabel={t('guide.opening')} />
+          </View>
         </View>
       </SafeAreaView>
     );
