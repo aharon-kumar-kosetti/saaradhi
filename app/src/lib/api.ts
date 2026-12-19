@@ -198,3 +198,35 @@ export async function extractFile(file: PickedFile): Promise<ExtractionResult> {
     body: JSON.stringify({ fileName: file.name, mimeType: file.mimeType, dataBase64 }),
   });
 }
+
+
+export type ReviewScamLabel = 'safe' | 'suspicious' | 'dangerous' | 'unsure';
+export type ReviewResolveLabel = 'safe' | 'suspicious' | 'dangerous';
+
+export interface ReviewQueueItem {
+  id: string;
+  reason: string;
+  summary: string;
+  language: 'te' | 'hi' | 'en';
+  scam_label: ReviewScamLabel;
+  consent: boolean;
+  status: 'open' | 'resolved';
+  created_at: string;
+}
+
+/** Admin only: fetches open, user-consented items from the review queue. */
+export function fetchReviewQueue(): Promise<{ open: number; entries: ReviewQueueItem[] }> {
+  return apiRequest<{ open: number; entries: ReviewQueueItem[] }>('/review/queue');
+}
+
+/** Admin only: resolves a review queue item with a verified scam label. */
+export function resolveReviewItem(
+  id: string,
+  label: ReviewResolveLabel,
+): Promise<{ entry: ReviewQueueItem }> {
+  return apiRequest<{ entry: ReviewQueueItem }>(`/review/${encodeURIComponent(id)}/resolve`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ label }),
+  });
+}

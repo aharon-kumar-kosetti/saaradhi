@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -45,6 +46,8 @@ function errorKey(error: unknown): TKey {
 
 export default function LoginScreen() {
   const { t } = useSettings();
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const isAdminMode = mode === 'admin';
   const { user, loading, signIn, signOut } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -72,8 +75,18 @@ export default function LoginScreen() {
     setError(null);
     setBusy(true);
     try {
-      await signIn(email.trim(), password);
+      const signedIn = await signIn(email.trim(), password);
       setPassword('');
+      if (isAdminMode) {
+        if (signedIn.role !== 'admin') {
+          await signOut();
+          Alert.alert('Access denied', 'Admin role is required to access the review queue.');
+          return;
+        }
+        router.replace('/admin/review');
+        return;
+      }
+      router.replace('/home');
     } catch (caught) {
       setError(errorKey(caught));
     } finally {
@@ -146,11 +159,19 @@ export default function LoginScreen() {
             ) : null}
 
             {user.role === 'admin' ? (
-              <PrimaryButton
-                label={t('account.audit')}
-                icon="document-text-outline"
-                onPress={() => router.push('/audit')}
-              />
+              <>
+                <PrimaryButton
+                  label="Admin Review Queue"
+                  icon="shield-checkmark-outline"
+                  onPress={() => router.push('/admin/review')}
+                />
+                <PrimaryButton
+                  label={t('account.audit')}
+                  icon="document-text-outline"
+                  variant="secondary"
+                  onPress={() => router.push('/audit')}
+                />
+              </>
             ) : null}
 
             <PrimaryButton label={t('account.signOut')} icon="log-out-outline" variant="secondary" onPress={onSignOut} />

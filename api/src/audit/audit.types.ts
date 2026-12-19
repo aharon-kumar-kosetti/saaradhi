@@ -5,6 +5,7 @@ export const AUDIT_ACTIONS = [
   'auth.login_failed',
   'extract.notice',
   'review.created',
+  'review.resolved',
   'audit.viewed',
   'helper.viewed',
   'admin.users_viewed',

@@ -120,6 +120,7 @@ create table if not exists review_queue (
   reason text not null check (reason in ('scam_unsure','no_kb_answer','low_ocr_confidence','user_request','wrong_translation')),
   summary text not null,
   consent boolean not null default false check (consent = true),
+  user_consented boolean not null default false check (user_consented = true),
   status text not null default 'open' check (status in ('open','in_review','resolved')),
   reviewer_note text,
   created_at timestamptz not null default now()
@@ -176,9 +177,18 @@ create policy "own reminders" on reminders for all
   using (exists (select 1 from notices n where n.id = notice_id and n.user_id = auth.uid()))
   with check (exists (select 1 from notices n where n.id = notice_id and n.user_id = auth.uid()));
 
-create policy "user inserts own queue item" on review_queue for insert with check (user_id = auth.uid());
-create policy "user reads own queue item" on review_queue for select using (user_id = auth.uid() or is_admin());
-create policy "admin updates queue" on review_queue for update using (is_admin());
+drop policy if exists "user inserts own queue item" on review_queue;
+create policy "user inserts own queue item" on review_queue
+  for insert with check (user_id = auth.uid() and user_consented = true);
+
+drop policy if exists "user reads own queue item" on review_queue;
+create policy "user reads own queue item" on review_queue
+  for select using (user_id = auth.uid() or (public.is_admin() and user_consented = true));
+
+drop policy if exists "admin updates queue" on review_queue;
+create policy "admin updates queue" on review_queue
+  for update using (public.is_admin() and user_consented = true)
+  with check (public.is_admin() and user_consented = true);
 
 create policy "read registry" on trusted_registry for select using (true);
 create policy "read glossary" on glossary for select using (true);
