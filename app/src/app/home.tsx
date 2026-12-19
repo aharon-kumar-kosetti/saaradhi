@@ -3,11 +3,16 @@ import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { LocalNoticeCard } from '@/components/local-notice-card';
+import { AnimatedPressable } from '@/components/motion';
 import { PrimaryButton } from '@/components/primary-button';
+import { SkeletonList } from '@/components/skeleton-card';
+import { GENTLE_FADE_OUT, SMOOTH_LAYOUT, STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { currentApiBaseUrl, mimeTypeFor, testApiUrl, type PickedFile } from '@/lib/api';
 import { formatDate } from '@/lib/format';
@@ -20,6 +25,7 @@ export default function HomeScreen() {
   const { t, settings } = useSettings();
   const consented = settings.consentVersion >= CURRENT_CONSENT_VERSION;
   const [notices, setNotices] = useState<LocalNotice[]>([]);
+  const [noticesLoading, setNoticesLoading] = useState(true);
   const [serverReachable, setServerReachable] = useState<boolean | null>(null);
 
   // Reload on focus so a notice saved or deleted on another screen shows up immediately.
@@ -27,7 +33,10 @@ export default function HomeScreen() {
     useCallback(() => {
       let active = true;
       loadLocalNotices().then((loaded) => {
-        if (active) setNotices(loaded);
+        if (active) {
+          setNotices(loaded);
+          setNoticesLoading(false);
+        }
       });
       return () => {
         active = false;
@@ -104,15 +113,16 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.appName}>{t('app.name')}</Text>
-          <Pressable
+          <AnimatedPressable
             accessibilityRole="button"
             accessibilityLabel={t('common.settings')}
+            scaleTo={0.96}
             onPress={() => router.push('/settings')}
-            style={({ pressed }) => [styles.settingsButton, pressed && styles.pressed]}
+            style={styles.settingsButton}
           >
             <Ionicons name="settings-outline" size={24} color={Colors.primary} />
             <Text style={styles.settingsLabel}>{t('common.settings')}</Text>
-          </Pressable>
+          </AnimatedPressable>
         </View>
 
         <View style={styles.actions}>
@@ -153,15 +163,16 @@ export default function HomeScreen() {
         </View>
 
         {serverReachable === false ? (
-          <Pressable
+          <AnimatedPressable
             accessibilityRole="button"
             accessibilityLabel={t('home.serverOffline')}
+            scaleTo={0.98}
             onPress={() => router.push('/server')}
-            style={({ pressed }) => [styles.serverBanner, pressed && styles.pressed]}
+            style={styles.serverBanner}
           >
             <Ionicons name="cloud-offline-outline" size={24} color="#D32F2F" />
             <Text style={styles.serverBannerText}>{t('home.serverOffline')}</Text>
-          </Pressable>
+          </AnimatedPressable>
         ) : null}
 
         <View style={styles.recent}>
@@ -169,32 +180,41 @@ export default function HomeScreen() {
             <Text style={styles.sectionTitle}>{t('home.myNotices')}</Text>
           </View>
 
-          {notices.length === 0 ? (
+          {noticesLoading ? (
+            <SkeletonList count={2} variant="notice" accessibilityLabel={t('myNotice.loading')} />
+          ) : notices.length === 0 ? (
             <Text style={styles.emptyText}>{t('home.myNoticesEmpty')}</Text>
           ) : (
-            notices.map((notice) => (
-              <LocalNoticeCard
+            notices.map((notice, index) => (
+              <Animated.View
                 key={notice.id}
-                notice={notice}
-                title={
-                  notice.fields.department ??
-                  t(notice.fields.category ? `category.${notice.fields.category}` : 'category.other')
-                }
-                meta={notice.fields.category ? t(`category.${notice.fields.category}`) : t('category.other')}
-                sourceText={t('myNotice.sourceRead')}
-                dueLabel={t('notice.dueDate')}
-                dueText={notice.fields.due_date ? formatDate(notice.fields.due_date) : null}
-                onPress={() =>
-                  router.push({ pathname: '/my-notice/[id]', params: { id: notice.id } })
-                }
-              />
+                entering={STAGGER_ENTER(index)}
+                exiting={GENTLE_FADE_OUT}
+                layout={SMOOTH_LAYOUT}
+              >
+                <LocalNoticeCard
+                  notice={notice}
+                  title={
+                    notice.fields.department ??
+                    t(notice.fields.category ? `category.${notice.fields.category}` : 'category.other')
+                  }
+                  meta={notice.fields.category ? t(`category.${notice.fields.category}`) : t('category.other')}
+                  sourceText={t('myNotice.sourceRead')}
+                  dueLabel={t('notice.dueDate')}
+                  dueText={notice.fields.due_date ? formatDate(notice.fields.due_date) : null}
+                  onPress={() =>
+                    router.push({ pathname: '/my-notice/[id]', params: { id: notice.id } })
+                  }
+                />
+              </Animated.View>
             ))
           )}
         </View>
 
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </ScrollView>
 
-      <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      <BottomNavBar active="home" />
     </SafeAreaView>
   );
 }

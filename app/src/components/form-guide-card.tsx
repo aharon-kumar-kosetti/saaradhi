@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { AnimatedAccordion } from '@/components/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { formFieldHint } from '@/lib/form-hints';
 import { speakAloud, stopSpeaking } from '@/lib/read-aloud';
@@ -53,9 +54,12 @@ export function FormGuideCard({ fields }: Props) {
   };
 
   return (
-    <View style={styles.section}>
-      <Text style={styles.title}>{t('form.fillTitle')}</Text>
-      <Text style={styles.muted}>{t('form.fillIntro')}</Text>
+    <AnimatedAccordion
+      title={t('form.fillTitle')}
+      subtitle={t('form.fillIntro')}
+      icon="document-text-outline"
+      defaultExpanded
+    >
 
       {formFields.length === 0 ? (
         <Text style={styles.muted}>{t('form.noFields')}</Text>
@@ -85,7 +89,7 @@ export function FormGuideCard({ fields }: Props) {
           <Text style={styles.readLabel}>{speaking ? t('explain.stopReading') : t('explain.readAloud')}</Text>
         </Pressable>
       ) : null}
-    </View>
+    </AnimatedAccordion>
   );
 }
 

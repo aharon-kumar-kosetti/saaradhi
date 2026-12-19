@@ -6,6 +6,10 @@ const en = {
   'common.back': 'Back',
   'common.close': 'Close',
   'common.settings': 'Settings',
+  'nav.home': 'Home',
+  'nav.forms': 'Forms',
+  'nav.settings': 'Settings',
+  'nav.audit': 'Audit',
 
   'auth.title': 'Sign in to Saaradhi',
   'auth.subtitle':
@@ -449,6 +453,10 @@ const te: Record<TKey, string> = {
   'common.back': 'వెనుకకు',
   'common.close': 'మూసివేయండి',
   'common.settings': 'సెట్టింగ్‌లు',
+  'nav.home': 'హోమ్',
+  'nav.forms': 'ఫారాలు',
+  'nav.settings': 'సెట్టింగ్‌లు',
+  'nav.audit': 'ఆడిట్',
 
   'auth.title': 'సారథిలోకి సైన్ ఇన్ చేయండి',
   'auth.subtitle':
@@ -889,6 +897,10 @@ const hi: Record<TKey, string> = {
   'common.back': 'वापस',
   'common.close': 'बंद करें',
   'common.settings': 'सेटिंग्स',
+  'nav.home': 'होम',
+  'nav.forms': 'फ़ॉर्म',
+  'nav.settings': 'सेटिंग्स',
+  'nav.audit': 'ऑडिट',
 
   'auth.title': 'सारथी में साइन इन करें',
   'auth.subtitle':

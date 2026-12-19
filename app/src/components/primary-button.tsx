@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
+import { AnimatedPressable } from '@/components/motion/AnimatedPressable';
 import { Colors, Radius, Type } from '@/constants/tokens';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
   busy?: boolean;
 }
 
-/** One big tappable action. Icons always paired with a label. */
+/** One big tappable action with tactile spring feedback. Icons always paired with a label. */
 export function PrimaryButton({
   label,
   icon,
@@ -28,18 +29,18 @@ export function PrimaryButton({
   const isDisabled = disabled || busy;
 
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: isDisabled, busy }}
       disabled={isDisabled}
+      scaleTo={0.96}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.button,
         isPrimary ? styles.primary : styles.secondary,
         isDisabled && styles.disabled,
-        pressed && styles.pressed,
       ]}
     >
       <View style={styles.content}>
@@ -52,7 +53,7 @@ export function PrimaryButton({
           </>
         )}
       </View>
-    </Pressable>
+    </AnimatedPressable>
   );
 }
 
@@ -71,9 +72,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.card,
     borderWidth: 1,
     borderColor: Colors.primary,
-  },
-  pressed: {
-    opacity: 0.85,
   },
   disabled: {
     opacity: 0.5,
