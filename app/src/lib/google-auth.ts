@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
-import { Platform } from 'react-native';
+import { Platform, TurboModuleRegistry } from 'react-native';
 
 import { requireSupabase } from './supabase';
 
@@ -13,12 +13,26 @@ type GoogleModule = typeof import('@react-native-google-signin/google-signin');
 let cached: GoogleModule | null | undefined;
 
 /**
- * The native module only exists in a development/production build. Expo Go has no
- * RNGoogleSignin, and importing it there throws during module init, so the import itself is
- * deferred and guarded. That keeps phone and guest sign-in working in Expo Go.
+ * The native module only exists in a development/production build. The package calls
+ * `getEnforcing('RNGoogleSignin')` as soon as it is imported, and Metro surfaces that rejection as
+ * an uncaught error even when the import is caught, so ask the registry first and never touch the
+ * package on a binary that lacks it — Expo Go, or the web build.
  */
+function hasNativeModule(): boolean {
+  try {
+    // `get` answers null where the package's `getEnforcing` throws.
+    return TurboModuleRegistry.get('RNGoogleSignin') != null;
+  } catch {
+    return false;
+  }
+}
+
 async function loadGoogleModule(): Promise<GoogleModule | null> {
   if (cached !== undefined) return cached;
+  if (!hasNativeModule()) {
+    cached = null;
+    return cached;
+  }
   try {
     cached = await import('@react-native-google-signin/google-signin');
   } catch {
@@ -62,10 +76,24 @@ async function signInWithBrowser(): Promise<GoogleSignInResult> {
     provider: 'google',
     options: { redirectTo, skipBrowserRedirect: true },
   });
-  if (error || !data.url) return { ok: false, reason: 'failed' };
+  if (error || !data.url) {
+    if (__DEV__) console.warn('[google-auth] authorize failed:', error?.message, error?.status);
+    return { ok: false, reason: 'failed' };
+  }
+  if (__DEV__) console.warn('[google-auth] redirectTo:', redirectTo);
 
+  const before = (await client.auth.getSession()).data.session?.user.id ?? null;
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-  if (result.type !== 'success') return { ok: false, reason: 'cancelled' };
+  // A rejected redirect shows up here as `dismiss` (the sheet closes without our scheme), which is
+  // not the user cancelling; logging the type is the only way to tell the two apart on a device.
+  if (__DEV__) console.warn('[google-auth] browser result:', result.type);
+  if (result.type !== 'success') {
+    // Android can hand the deep link to the app and close the tab, so `/auth/callback` finishes the
+    // exchange while this call reports `dismiss`. A session that was not there before is success.
+    const session = (await client.auth.getSession()).data.session;
+    if (session && session.user.id !== before) return { ok: true };
+    return { ok: false, reason: 'cancelled' };
+  }
   return completeBrowserSignIn(result.url);
 }
 
@@ -78,13 +106,21 @@ export async function completeBrowserSignIn(url: string): Promise<GoogleSignInRe
   // Closing the consent screen comes back as an explicit error parameter; a refusal to share the
   // account is a cancellation, not a broken setup.
   const refused = readParam(url, 'error');
-  if (refused) return { ok: false, reason: refused === 'access_denied' ? 'cancelled' : 'failed' };
+  if (refused) {
+    if (__DEV__) {
+      console.warn('[google-auth] oauth error:', refused, readParam(url, 'error_description'));
+    }
+    return { ok: false, reason: refused === 'access_denied' ? 'cancelled' : 'failed' };
+  }
 
   const code = readParam(url, 'code');
   if (!code) return { ok: false, reason: 'failed' };
 
   try {
     const { error } = await requireSupabase().auth.exchangeCodeForSession(code);
+    if (__DEV__ && error) {
+      console.warn('[google-auth] exchange failed:', error.message, error.status);
+    }
     return error ? { ok: false, reason: 'failed' } : { ok: true };
   } catch {
     // Supabase keys missing, or no PKCE verifier left in storage for this code.
@@ -118,6 +154,10 @@ async function signInWithNative(google: GoogleModule): Promise<GoogleSignInResul
 }
 
 export async function signInWithGoogle(): Promise<GoogleSignInResult> {
+  // The web build cannot finish this flow (session detection is off) and react-native-web has no
+  // native module to find; answer before either is touched.
+  if (Platform.OS === 'web') return { ok: false, reason: 'unavailable' };
+
   const google = await loadGoogleModule();
 
   try {

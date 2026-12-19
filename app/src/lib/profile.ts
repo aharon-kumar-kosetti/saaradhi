@@ -12,7 +12,7 @@ const UNIQUE_VIOLATION = '23505';
  * their own id, so this is the whole job. It runs for phone and Google sign-in alike, and again on
  * every launch, so a failed first attempt repairs itself.
  */
-export async function ensureProfile(language: Language): Promise<void> {
+export async function ensureProfile(language: Language, username?: string): Promise<void> {
   const client = requireSupabase();
   const { data, error } = await client.auth.getUser();
   if (error) throw error;
@@ -21,15 +21,27 @@ export async function ensureProfile(language: Language): Promise<void> {
 
   const { data: existing, error: readError } = await client
     .from('profiles')
-    .select('id')
+    .select('id, username')
     .eq('id', user.id)
     .maybeSingle();
   if (readError) throw readError;
-  if (existing) return;
+
+  if (existing) {
+    if (username && !existing.username) {
+      await client.from('profiles').update({ username }).eq('id', user.id);
+    }
+    return;
+  }
+
+  const payload: { id: string; language: Language; username?: string } = {
+    id: user.id,
+    language,
+  };
+  if (username) payload.username = username;
 
   const { error: insertError } = await client
     .from('profiles')
-    .insert({ id: user.id, language })
+    .insert(payload)
     .select('id');
   if (insertError && insertError.code !== UNIQUE_VIOLATION) throw insertError;
 }
