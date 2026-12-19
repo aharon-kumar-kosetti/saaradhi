@@ -1,6 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  interpolate,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { Colors, Radius, Spacing } from '@/constants/tokens';
 
@@ -11,79 +23,88 @@ const LINE_HEIGHT = 4;
 const SWEEP_TOP = 20;
 const SWEEP_BOTTOM = FRAME_HEIGHT - SWEEP_TOP - LINE_HEIGHT;
 
-/** A notice card with a purple scan line and three pulsing dots. Loops while mounted. */
+/** A notice card with a purple scan line and three pulsing dots. Runs on the UI thread via Reanimated. */
 export function LoadingAnimation() {
-  const [sweep] = useState(() => new Animated.Value(0));
-  const [dots] = useState(() => [
-    new Animated.Value(0),
-    new Animated.Value(0),
-    new Animated.Value(0),
-  ]);
+  const reducedMotion = useReducedMotion();
+  const sweep = useSharedValue(0);
+  const dot0 = useSharedValue(0);
+  const dot1 = useSharedValue(0);
+  const dot2 = useSharedValue(0);
 
   useEffect(() => {
-    const sweepLoop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(sweep, {
-          toValue: 1,
+    if (reducedMotion) {
+      sweep.value = 0.5;
+      dot0.value = 0.6;
+      dot1.value = 0.6;
+      dot2.value = 0.6;
+      return;
+    }
+
+    sweep.value = withRepeat(
+      withSequence(
+        withTiming(1, {
           duration: 1400,
           easing: Easing.inOut(Easing.quad),
-          useNativeDriver: true,
+          reduceMotion: ReduceMotion.System,
         }),
-        Animated.timing(sweep, {
-          toValue: 0,
-          duration: 0,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
-    sweepLoop.start();
-
-    const dotLoops = dots.map((dot, index) =>
-      Animated.loop(
-        Animated.sequence([
-          Animated.delay(index * 180),
-          Animated.timing(dot, { toValue: 1, duration: 360, useNativeDriver: true }),
-          Animated.timing(dot, { toValue: 0, duration: 360, useNativeDriver: true }),
-          Animated.delay((dots.length - 1 - index) * 180),
-        ]),
+        withTiming(0, { duration: 0, reduceMotion: ReduceMotion.System }),
       ),
+      -1,
+      false,
     );
-    dotLoops.forEach((loop) => loop.start());
 
-    return () => {
-      sweepLoop.stop();
-      dotLoops.forEach((loop) => loop.stop());
+    const startDot = (dot: typeof dot0, index: number) => {
+      dot.value = withRepeat(
+        withSequence(
+          withDelay(
+            index * 180,
+            withTiming(1, { duration: 360, reduceMotion: ReduceMotion.System }),
+          ),
+          withTiming(0, { duration: 360, reduceMotion: ReduceMotion.System }),
+          withDelay(
+            (2 - index) * 180,
+            withTiming(0, { duration: 0, reduceMotion: ReduceMotion.System }),
+          ),
+        ),
+        -1,
+        false,
+      );
     };
-  }, [dots, sweep]);
 
-  const lineTranslateY = sweep.interpolate({
-    inputRange: [0, 1],
-    outputRange: [SWEEP_TOP, SWEEP_BOTTOM],
-  });
+    startDot(dot0, 0);
+    startDot(dot1, 1);
+    startDot(dot2, 2);
+  }, [dot0, dot1, dot2, reducedMotion, sweep]);
+
+  const scanLineStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(sweep.value, [0, 1], [SWEEP_TOP, SWEEP_BOTTOM]) }],
+  }));
+
+  const dot0Style = useAnimatedStyle(() => ({
+    opacity: interpolate(dot0.value, [0, 1], [0.3, 1]),
+    transform: [{ scale: interpolate(dot0.value, [0, 1], [1, 1.35]) }],
+  }));
+
+  const dot1Style = useAnimatedStyle(() => ({
+    opacity: interpolate(dot1.value, [0, 1], [0.3, 1]),
+    transform: [{ scale: interpolate(dot1.value, [0, 1], [1, 1.35]) }],
+  }));
+
+  const dot2Style = useAnimatedStyle(() => ({
+    opacity: interpolate(dot2.value, [0, 1], [0.3, 1]),
+    transform: [{ scale: interpolate(dot2.value, [0, 1], [1, 1.35]) }],
+  }));
 
   return (
     <View accessibilityRole="progressbar" style={styles.wrapper}>
       <View style={styles.frame}>
         <Ionicons name="document-text-outline" size={64} color={Colors.primary} />
-        <Animated.View
-          style={[styles.scanLine, { transform: [{ translateY: lineTranslateY }] }]}
-        />
+        <Animated.View style={[styles.scanLine, scanLineStyle]} />
       </View>
       <View style={styles.dots}>
-        {dots.map((dot, index) => (
-          <Animated.View
-            key={index}
-            style={[
-              styles.dot,
-              {
-                opacity: dot.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }),
-                transform: [
-                  { scale: dot.interpolate({ inputRange: [0, 1], outputRange: [1, 1.35] }) },
-                ],
-              },
-            ]}
-          />
-        ))}
+        <Animated.View style={[styles.dot, dot0Style]} />
+        <Animated.View style={[styles.dot, dot1Style]} />
+        <Animated.View style={[styles.dot, dot2Style]} />
       </View>
     </View>
   );

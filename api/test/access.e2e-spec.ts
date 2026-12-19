@@ -196,4 +196,55 @@ describe('role access, protection and audit (e2e)', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .expect(400);
   });
+
+  it('protects review queue and resolve endpoints for admin and enforces consent', async () => {
+    await request(app.getHttpServer()).get('/review/queue').expect(401);
+    await request(app.getHttpServer())
+      .get('/review/queue')
+      .set('Authorization', `Bearer ${elderlyToken}`)
+      .expect(403);
+    await request(app.getHttpServer())
+      .get('/review/queue')
+      .set('Authorization', `Bearer ${helperToken}`)
+      .expect(403);
+
+    const created = await request(app.getHttpServer())
+      .post('/review')
+      .set('Authorization', `Bearer ${elderlyToken}`)
+      .send({
+        consent: true,
+        reason: 'scam_unsure',
+        language: 'te',
+        department: 'APSPDCL',
+        category: 'financial_utility',
+        notice_type: 'bill',
+      })
+      .expect(201);
+
+    const queueBefore = await request(app.getHttpServer())
+      .get('/review/queue')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(200);
+    expect(queueBefore.body.entries.some((e: { id: string; consent: boolean }) => e.id === created.body.id && e.consent === true)).toBe(true);
+
+    await request(app.getHttpServer())
+      .patch(`/review/${created.body.id}/resolve`)
+      .set('Authorization', `Bearer ${elderlyToken}`)
+      .send({ label: 'safe' })
+      .expect(403);
+
+    const resolved = await request(app.getHttpServer())
+      .patch(`/review/${created.body.id}/resolve`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ label: 'suspicious' })
+      .expect(200);
+    expect(resolved.body.entry.status).toBe('resolved');
+    expect(resolved.body.entry.scam_label).toBe('suspicious');
+
+    const queueAfter = await request(app.getHttpServer())
+      .get('/review/queue')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(200);
+    expect(queueAfter.body.entries.some((e: { id: string }) => e.id === created.body.id)).toBe(false);
+  });
 });

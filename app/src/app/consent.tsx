@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
+import { GENTLE_FADE_IN, STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Spacing, Type } from '@/constants/tokens';
 import { useEntryRoute } from '@/lib/auth-context';
 import { useSettings } from '@/lib/settings-context';
@@ -24,18 +26,18 @@ export default function ConsentScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.heading}>
+        <Animated.View entering={GENTLE_FADE_IN} style={styles.heading}>
           <Ionicons name="shield-checkmark" size={40} color={Colors.primary} />
           <Text style={styles.title}>{t('consent.title')}</Text>
           <Text style={styles.body}>{t('consent.body')}</Text>
-        </View>
+        </Animated.View>
 
         <View style={styles.points}>
-          {POINTS.map((key) => (
-            <View key={key} style={styles.point}>
+          {POINTS.map((key, index) => (
+            <Animated.View key={key} entering={STAGGER_ENTER(index)} style={styles.point}>
               <Ionicons name="checkmark-circle" size={24} color={Colors.primary} />
               <Text style={styles.pointText}>{t(key)}</Text>
-            </View>
+            </Animated.View>
           ))}
         </View>
 

@@ -6,6 +6,10 @@ const en = {
   'common.back': 'Back',
   'common.close': 'Close',
   'common.settings': 'Settings',
+  'nav.home': 'Home',
+  'nav.forms': 'Forms',
+  'nav.settings': 'Settings',
+  'nav.audit': 'Audit',
 
   'auth.title': 'Sign in to Saaradhi',
   'auth.subtitle':
@@ -174,6 +178,7 @@ const en = {
   'scam.suspicious': 'Suspicious',
   'scam.dangerous': 'Dangerous',
   'scam.unsure': 'Not sure',
+  'scam.unsureNote': 'This does not mean the notice is fake. Confirm with the office or helpline.',
   'scam.safeNote': 'Consistent with official patterns. This is not a guarantee.',
   'scam.why': 'Why we are saying this',
   'scam.notChecked': 'This notice has not been checked for scams yet.',
@@ -366,6 +371,7 @@ const en = {
   'audit.action.auth.login_failed': 'Failed sign in',
   'audit.action.extract.notice': 'Notice scanned',
   'audit.action.review.created': 'Review request',
+  'audit.action.review.resolved': 'Review resolved',
   'audit.action.audit.viewed': 'Audit log viewed',
   'audit.action.helper.viewed': 'Helper viewed elderly',
   'audit.action.admin.users_viewed': 'User list viewed',
@@ -447,6 +453,10 @@ const te: Record<TKey, string> = {
   'common.back': 'వెనుకకు',
   'common.close': 'మూసివేయండి',
   'common.settings': 'సెట్టింగ్‌లు',
+  'nav.home': 'హోమ్',
+  'nav.forms': 'ఫారాలు',
+  'nav.settings': 'సెట్టింగ్‌లు',
+  'nav.audit': 'ఆడిట్',
 
   'auth.title': 'సారథిలోకి సైన్ ఇన్ చేయండి',
   'auth.subtitle':
@@ -614,6 +624,7 @@ const te: Record<TKey, string> = {
   'scam.suspicious': 'అనుమానాస్పదం',
   'scam.dangerous': 'ప్రమాదకరం',
   'scam.unsure': 'నిర్ధారించలేము',
+  'scam.unsureNote': 'ఇది నకిలీ అని అర్థం కాదు. కార్యాలయం లేదా హెల్ప్‌లైన్‌తో నిర్ధారించండి.',
   'scam.safeNote': 'అధికారిక నమూనాలతో సరిపోతుంది. ఇది హామీ కాదు.',
   'scam.why': 'మేము ఇలా ఎందుకు చెబుతున్నాము',
   'scam.notChecked': 'ఈ నోటీసు ఇంకా మోసం కోసం తనిఖీ చేయలేదు.',
@@ -806,6 +817,7 @@ const te: Record<TKey, string> = {
   'audit.action.auth.login_failed': 'లాగిన్ విఫలం',
   'audit.action.extract.notice': 'నోటీసు స్కాన్',
   'audit.action.review.created': 'సమీక్ష అభ్యర్థన',
+  'audit.action.review.resolved': 'సమీక్ష పరిష్కరించబడింది',
   'audit.action.audit.viewed': 'ఆడిట్ లాగ్ చూశారు',
   'audit.action.helper.viewed': 'సహాయకుడు వృద్ధ వినియోగదారుని చూశారు',
   'audit.action.admin.users_viewed': 'వినియోగదారుల జాబితా చూశారు',
@@ -885,6 +897,10 @@ const hi: Record<TKey, string> = {
   'common.back': 'वापस',
   'common.close': 'बंद करें',
   'common.settings': 'सेटिंग्स',
+  'nav.home': 'होम',
+  'nav.forms': 'फ़ॉर्म',
+  'nav.settings': 'सेटिंग्स',
+  'nav.audit': 'ऑडिट',
 
   'auth.title': 'सारथी में साइन इन करें',
   'auth.subtitle':
@@ -1052,6 +1068,7 @@ const hi: Record<TKey, string> = {
   'scam.suspicious': 'संदिग्ध',
   'scam.dangerous': 'खतरनाक',
   'scam.unsure': 'पक्का नहीं',
+  'scam.unsureNote': 'इसका मतलब नकली होना नहीं है। कार्यालय या हेल्पलाइन से पुष्टि करें।',
   'scam.safeNote': 'यह आधिकारिक पैटर्न से मेल खाता है। यह गारंटी नहीं है।',
 
   'settings.title': 'सेटिंग्स',
@@ -1243,6 +1260,7 @@ const hi: Record<TKey, string> = {
   'audit.action.auth.login_failed': 'लॉगिन विफल',
   'audit.action.extract.notice': 'नोटिस स्कैन',
   'audit.action.review.created': 'समीक्षा अनुरोध',
+  'audit.action.review.resolved': 'समीक्षा हल की गई',
   'audit.action.audit.viewed': 'ऑडिट लॉग देखा गया',
   'audit.action.helper.viewed': 'सहायक ने बुज़ुर्ग उपयोगकर्ता देखा',
   'audit.action.admin.users_viewed': 'उपयोगकर्ता सूची देखी गई',

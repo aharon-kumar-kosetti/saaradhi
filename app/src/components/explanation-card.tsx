@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { AnimatedAccordion, SkeletonBlock } from '@/components/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { useSettings } from '@/lib/settings-context';
 import { fetchExplanation, requestReview } from '@/lib/explain';
@@ -82,13 +83,13 @@ export function ExplanationCard({ fields }: Props) {
   };
 
   return (
-    <View style={styles.section}>
-      <Text style={styles.title}>{t('explain.title')}</Text>
-
+    <AnimatedAccordion title={t('explain.title')} icon="information-circle-outline" defaultExpanded>
       {state.status === 'loading' ? (
-        <View style={styles.row}>
-          <ActivityIndicator color={Colors.primary} />
+        <View style={styles.loadingStack}>
           <Text style={styles.muted}>{t('explain.loading')}</Text>
+          <SkeletonBlock width="88%" height={16} />
+          <SkeletonBlock width="72%" height={16} />
+          <SkeletonBlock width="60%" height={16} />
         </View>
       ) : null}
 
@@ -166,7 +167,7 @@ export function ExplanationCard({ fields }: Props) {
           ) : null}
         </>
       ) : null}
-    </View>
+    </AnimatedAccordion>
   );
 }
 
@@ -182,6 +183,9 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  loadingStack: {
     gap: Spacing.sm,
   },
   adviceList: {

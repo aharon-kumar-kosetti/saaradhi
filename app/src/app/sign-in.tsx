@@ -110,16 +110,6 @@ export default function SignInScreen() {
     }
   };
 
-  const openPhone = () => {
-    if (busy || googleBusy) return;
-    setError(null);
-    if (!configured) {
-      setError('auth.notConfigured');
-      return;
-    }
-    router.push('/phone');
-  };
-
   const continueAsGuest = async () => {
     await setGuestMode(true);
     router.replace('/home');
@@ -336,14 +326,6 @@ export default function SignInScreen() {
               )}
             </Pressable>
 
-            <PrimaryButton
-              disabled={googleBusy || busy}
-              icon="call-outline"
-              label={t('auth.phone')}
-              onPress={openPhone}
-              variant="secondary"
-            />
-
             {!configured ? <Text style={styles.hint}>{t('auth.notConfigured')}</Text> : null}
 
             <Pressable
@@ -356,6 +338,15 @@ export default function SignInScreen() {
             </Pressable>
             <Text style={styles.hint}>{t('auth.guestNote')}</Text>
           </View>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Admin Login"
+            onPress={() => router.push('/login?mode=admin')}
+            style={({ pressed }) => [styles.adminButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.adminLabel}>Admin Login</Text>
+          </Pressable>
 
           <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
         </ScrollView>
@@ -537,6 +528,17 @@ const styles = StyleSheet.create({
     fontSize: Type.body,
     fontWeight: '700',
     color: Colors.primary,
+  },
+  adminButton: {
+    minHeight: Type.touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.md,
+  },
+  adminLabel: {
+    fontSize: Type.small,
+    fontWeight: '600',
+    color: Colors.muted,
   },
   hint: {
     fontSize: Type.small,
