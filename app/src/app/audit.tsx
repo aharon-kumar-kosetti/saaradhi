@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
 import { PrimaryButton } from '@/components/primary-button';
+import { SkeletonList } from '@/components/skeleton-card';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { fetchAudit } from '@/lib/auth';
@@ -17,6 +19,7 @@ const ACTION_KEYS: Record<string, TKey> = {
   'auth.login_failed': 'audit.action.auth.login_failed',
   'extract.notice': 'audit.action.extract.notice',
   'review.created': 'audit.action.review.created',
+  'review.resolved': 'audit.action.review.resolved',
   'audit.viewed': 'audit.action.audit.viewed',
   'helper.viewed': 'audit.action.helper.viewed',
   'admin.users_viewed': 'audit.action.admin.users_viewed',
@@ -78,7 +81,9 @@ export default function AuditScreen() {
 
         <Text style={styles.title}>{t('audit.title')}</Text>
 
-        {authLoading || loading ? <ActivityIndicator color={Colors.primary} /> : null}
+        {authLoading || loading ? (
+          <SkeletonList count={3} variant="audit" accessibilityLabel={t('audit.loading')} />
+        ) : null}
         {error ? <Text style={styles.errorText}>{t(error)}</Text> : null}
 
         {!loading && !error && entries.length === 0 ? (
@@ -102,6 +107,7 @@ export default function AuditScreen() {
           <PrimaryButton label={t('audit.refresh')} icon="refresh-outline" variant="secondary" onPress={load} />
         ) : null}
       </ScrollView>
+      <BottomNavBar active="audit" />
     </SafeAreaView>
   );
 }

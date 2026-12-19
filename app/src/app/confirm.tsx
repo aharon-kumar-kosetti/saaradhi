@@ -11,10 +11,12 @@ import {
   View,
   type KeyboardTypeOptions,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
 import { SaveSuccessAnimation } from '@/components/save-success-animation';
+import { GENTLE_FADE_IN, GENTLE_FADE_OUT, SMOOTH_LAYOUT } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { defaultChecklist } from '@/lib/checklist';
@@ -252,11 +254,17 @@ export default function ConfirmScreen() {
         </View>
 
         {isForm ? (
-          <View style={styles.field}>
+          <Animated.View layout={SMOOTH_LAYOUT} style={styles.field}>
             <Text style={styles.fieldLabel}>{t('form.fillTitle')}</Text>
             <Text style={styles.hint}>{t('form.fillIntro')}</Text>
             {formFields.map((field, index) => (
-              <View key={index} style={styles.formBox}>
+              <Animated.View
+                key={index}
+                entering={GENTLE_FADE_IN}
+                exiting={GENTLE_FADE_OUT}
+                layout={SMOOTH_LAYOUT}
+                style={styles.formBox}
+              >
                 <Text style={styles.fieldLabel}>
                   {t('form.fieldLabel')} {index + 1}
                 </Text>
@@ -286,7 +294,7 @@ export default function ConfirmScreen() {
                   <Ionicons name="close-circle-outline" size={22} color={Colors.muted} />
                   <Text style={styles.removeLabel}>{t('form.removeField')}</Text>
                 </Pressable>
-              </View>
+              </Animated.View>
             ))}
             {formFields.length === 0 ? <Text style={styles.hint}>{t('form.noFields')}</Text> : null}
             <PrimaryButton
@@ -295,7 +303,7 @@ export default function ConfirmScreen() {
               variant="secondary"
               onPress={addFormField}
             />
-          </View>
+          </Animated.View>
         ) : null}
 
         {!isForm ? (

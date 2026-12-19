@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { GENTLE_FADE_IN } from '@/constants/motion';
 import { Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import type { ScamLabel } from '@/types/notice';
@@ -17,10 +19,10 @@ export function ScamBadge({ label, text }: { label: ScamLabel; text: string }) {
 
   return (
     // Colour is never the only signal: icon + word always ride along.
-    <View style={[styles.badge, { backgroundColor: `${color}1F` }]}>
+    <Animated.View entering={GENTLE_FADE_IN} style={[styles.badge, { backgroundColor: `${color}1F` }]}>
       <Ionicons name={icon} size={22} color={color} />
       <Text style={[styles.text, { color }]}>{text}</Text>
-    </View>
+    </Animated.View>
   );
 }
 

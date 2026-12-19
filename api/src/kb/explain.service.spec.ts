@@ -66,9 +66,9 @@ describe('review queue', () => {
     if (existsSync(QUEUE_FILE)) rmSync(QUEUE_FILE);
   });
 
-  it('queues a request that carries codes only', () => {
-    const before = reviewCount();
-    const entry = enqueueReview({
+  it('queues a request that carries codes only', async () => {
+    const before = await reviewCount();
+    const entry = await enqueueReview({
       reason: 'no_kb_answer',
       language: 'te',
       department: 'APSPDCL',
@@ -79,6 +79,6 @@ describe('review queue', () => {
     expect(entry.consent).toBe(true);
     expect(entry.status).toBe('open');
     expect(entry.summary).toBe('APSPDCL / financial_utility / bill_due');
-    expect(reviewCount()).toBe(before + 1);
+    expect(await reviewCount()).toBe(before + 1);
   });
 });

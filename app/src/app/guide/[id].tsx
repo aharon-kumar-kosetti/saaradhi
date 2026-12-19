@@ -10,10 +10,14 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GuideLoadingAnimation } from '@/components/guide-loading-animation';
+import { AnimatedAccordion, AnimatedSwitch } from '@/components/motion';
 import { PrimaryButton } from '@/components/primary-button';
+import { SkeletonCard } from '@/components/skeleton-card';
+import { CHECKMARK_ENTER, GENTLE_FADE_OUT, SMOOTH_LAYOUT } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES, type TKey } from '@/i18n/translations';
 import {
@@ -191,6 +195,9 @@ export default function GuideScreen() {
         <View style={styles.loadingBox}>
           <GuideLoadingAnimation />
           <Text style={styles.hint}>{t('guide.opening')}</Text>
+          <View style={{ width: '100%' }}>
+            <SkeletonCard variant="detail" accessibilityLabel={t('guide.opening')} />
+          </View>
         </View>
       </SafeAreaView>
     );
@@ -246,35 +253,36 @@ export default function GuideScreen() {
           <Text style={styles.readLabel}>{speaking ? t('guide.stopReading') : t('guide.readAloud')}</Text>
         </Pressable>
 
-        <Text style={styles.sectionTitle}>{t(isForm ? 'form.fillTitle' : 'guide.fields')}</Text>
-        {isForm ? (
-          formFields.length === 0 ? (
-            <Text style={styles.hint}>{t('form.noFields')}</Text>
+        <AnimatedAccordion title={t(isForm ? 'form.fillTitle' : 'guide.fields')} defaultExpanded>
+          {isForm ? (
+            formFields.length === 0 ? (
+              <Text style={styles.hint}>{t('form.noFields')}</Text>
+            ) : (
+              <View style={styles.accordionInner}>
+                {formFields.map((field, index) => (
+                  <View key={`${field.label}-${index}`} style={styles.fieldRow}>
+                    <Text style={styles.fieldLabel}>{field.label}</Text>
+                    <Text style={styles.hint}>
+                      {formFieldHint(field, language, t('form.defaultHint'))}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )
+          ) : rows.length === 0 ? (
+            <Text style={styles.hint}>{t('guide.noFields')}</Text>
           ) : (
-            <View style={styles.card}>
-              {formFields.map((field, index) => (
-                <View key={`${field.label}-${index}`} style={styles.fieldRow}>
-                  <Text style={styles.fieldLabel}>{field.label}</Text>
-                  <Text style={styles.hint}>
-                    {formFieldHint(field, language, t('form.defaultHint'))}
-                  </Text>
+            <View style={styles.accordionInner}>
+              {rows.map((row) => (
+                <View key={row.field} style={styles.fieldRow}>
+                  <Text style={styles.fieldLabel}>{t(FIELD_GUIDES[row.field].labelKey)}</Text>
+                  <Text style={styles.fieldValue}>{row.value}</Text>
+                  <Text style={styles.hint}>{t(FIELD_GUIDES[row.field].guideKey)}</Text>
                 </View>
               ))}
             </View>
-          )
-        ) : rows.length === 0 ? (
-          <Text style={styles.hint}>{t('guide.noFields')}</Text>
-        ) : (
-          <View style={styles.card}>
-            {rows.map((row) => (
-              <View key={row.field} style={styles.fieldRow}>
-                <Text style={styles.fieldLabel}>{t(FIELD_GUIDES[row.field].labelKey)}</Text>
-                <Text style={styles.fieldValue}>{row.value}</Text>
-                <Text style={styles.hint}>{t(FIELD_GUIDES[row.field].guideKey)}</Text>
-              </View>
-            ))}
-          </View>
-        )}
+          )}
+        </AnimatedAccordion>
 
         <Text style={styles.sectionTitle}>{t('guide.checklist')}</Text>
         <Text style={styles.hint}>
@@ -285,9 +293,14 @@ export default function GuideScreen() {
         {notice.checklist.length === 0 ? (
           <Text style={styles.hint}>{t('guide.checklistEmpty')}</Text>
         ) : (
-          <View style={styles.card}>
+          <Animated.View layout={SMOOTH_LAYOUT} style={styles.card}>
             {notice.checklist.map((item) => (
-              <View key={item.id} style={styles.checkRow}>
+              <Animated.View
+                key={item.id}
+                layout={SMOOTH_LAYOUT}
+                exiting={GENTLE_FADE_OUT}
+                style={styles.checkRow}
+              >
                 <Pressable
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: item.done }}
@@ -295,11 +308,13 @@ export default function GuideScreen() {
                   onPress={() => toggleItem(item)}
                   style={styles.checkTap}
                 >
-                  <Ionicons
-                    name={item.done ? 'checkbox' : 'square-outline'}
-                    size={28}
-                    color={item.done ? Colors.primary : Colors.muted}
-                  />
+                  {item.done ? (
+                    <Animated.View entering={CHECKMARK_ENTER}>
+                      <Ionicons name="checkbox" size={28} color={Colors.primary} />
+                    </Animated.View>
+                  ) : (
+                    <Ionicons name="square-outline" size={28} color={Colors.muted} />
+                  )}
                   <Text style={[styles.body, item.done && styles.doneText]}>{item.label}</Text>
                 </Pressable>
                 <Pressable
@@ -310,9 +325,9 @@ export default function GuideScreen() {
                 >
                   <Ionicons name="close-circle-outline" size={24} color={Colors.muted} />
                 </Pressable>
-              </View>
+              </Animated.View>
             ))}
-          </View>
+          </Animated.View>
         )}
 
         <View style={styles.field}>
@@ -336,24 +351,17 @@ export default function GuideScreen() {
             <View style={styles.card}>
               {REMINDER_OFFSETS.map((days) => {
                 const enabled = notice.reminderOffsets.includes(days);
+                const label = days === 0 ? t('guide.onDueDay') : `${days} ${t('guide.daysBefore')}`;
                 return (
-                  <Pressable
-                    key={days}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: enabled }}
-                    disabled={busy}
-                    onPress={() => void toggleReminder(days)}
-                    style={styles.checkTap}
-                  >
-                    <Ionicons
-                      name={enabled ? 'checkbox' : 'square-outline'}
-                      size={28}
-                      color={enabled ? Colors.primary : Colors.muted}
+                  <View key={days} style={styles.checkRow}>
+                    <Text style={styles.body}>{label}</Text>
+                    <AnimatedSwitch
+                      value={enabled}
+                      disabled={busy}
+                      accessibilityLabel={label}
+                      onValueChange={() => void toggleReminder(days)}
                     />
-                    <Text style={styles.body}>
-                      {days === 0 ? t('guide.onDueDay') : `${days} ${t('guide.daysBefore')}`}
-                    </Text>
-                  </Pressable>
+                  </View>
                 );
               })}
             </View>
@@ -376,6 +384,9 @@ const styles = StyleSheet.create({
   content: {
     padding: Spacing.xl,
     gap: Spacing.lg,
+  },
+  accordionInner: {
+    gap: Spacing.md,
   },
   loadingBox: {
     flex: 1,

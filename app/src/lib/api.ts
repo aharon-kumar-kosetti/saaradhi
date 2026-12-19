@@ -198,3 +198,70 @@ export async function extractFile(file: PickedFile): Promise<ExtractionResult> {
     body: JSON.stringify({ fileName: file.name, mimeType: file.mimeType, dataBase64 }),
   });
 }
+
+
+export type ReviewScamLabel = 'safe' | 'suspicious' | 'dangerous' | 'unsure';
+export type ReviewResolveLabel = 'safe' | 'suspicious' | 'dangerous';
+export type ReviewStatusFilter = 'pending' | 'resolved';
+export type ReviewLangFilter = 'all' | 'te' | 'hi' | 'en';
+
+export interface ReviewQueueItem {
+  id: string;
+  reason: string;
+  summary: string;
+  language: 'te' | 'hi' | 'en';
+  scam_label: ReviewScamLabel;
+  consent: boolean;
+  status: 'open' | 'resolved';
+  created_at: string;
+  reviewer_note?: string;
+  resolved_label?: ReviewResolveLabel;
+  resolved_at?: string;
+  resolved_by?: string;
+}
+
+export interface ReviewStats {
+  pending: number;
+  resolvedToday: number;
+  dangerous: number;
+  unsure: number;
+  registryCount: number;
+}
+
+export interface HealthResponse {
+  status: string;
+  service: string;
+  version: string;
+}
+
+export function fetchHealth(): Promise<HealthResponse> {
+  return apiRequest<HealthResponse>('/health');
+}
+
+/** Admin only: fetches live review queue KPI counts and registry size. */
+export function fetchReviewStats(): Promise<ReviewStats> {
+  return apiRequest<ReviewStats>('/review/stats');
+}
+
+/** Admin only: fetches user-consented items from the review queue with optional filters. */
+export function fetchReviewQueue(
+  status: ReviewStatusFilter = 'pending',
+  lang: ReviewLangFilter = 'all',
+): Promise<{ open: number; entries: ReviewQueueItem[] }> {
+  const params = new URLSearchParams({ status, lang });
+  return apiRequest<{ open: number; entries: ReviewQueueItem[] }>(`/review/queue?${params.toString()}`);
+}
+
+/** Admin only: resolves a review queue item with a verified scam label and optional reviewer note. */
+export function resolveReviewItem(
+  id: string,
+  label: ReviewResolveLabel,
+  note?: string,
+): Promise<{ entry: ReviewQueueItem }> {
+  const body = note && note.trim().length > 0 ? { label, note: note.trim() } : { label };
+  return apiRequest<{ entry: ReviewQueueItem }>(`/review/${encodeURIComponent(id)}/resolve`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}

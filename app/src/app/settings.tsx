@@ -5,17 +5,29 @@ import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BottomNavBar } from '@/components/bottom-nav-bar';
+import { AnimatedSegmentedSwitch } from '@/components/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES } from '@/i18n/translations';
+import type { Language } from '@/types/notice';
 import { currentApiBaseUrl } from '@/lib/api';
+import { useAuth as useApiAuth } from '@/lib/api-auth-context';
 import { useAuth } from '@/lib/auth-context';
 import { maskPhone } from '@/lib/countries';
 import { cancelAllReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
+import { displayAccountIdentifier } from '@/lib/username-auth';
+
+const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
+  { value: 'te', label: LANGUAGE_NAMES.te },
+  { value: 'hi', label: LANGUAGE_NAMES.hi },
+  { value: 'en', label: LANGUAGE_NAMES.en },
+];
 
 export default function SettingsScreen() {
-  const { t, language, deleteAllData, setGuestMode } = useSettings();
+  const { t, language, setLanguage, deleteAllData, setGuestMode } = useSettings();
   const { session, user, signOut, configured } = useAuth();
+  const { user: apiUser } = useApiAuth();
   const version = Constants.expoConfig?.version ?? '—';
   const [serverUrl, setServerUrl] = useState(() => currentApiBaseUrl());
 
@@ -77,24 +89,19 @@ export default function SettingsScreen() {
           <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
           <View style={styles.rowText}>
             <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{user ? (user.email ?? user.phone ?? t('account.signedOut')) : t('account.signedOut')}</Text>
+            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.language')}
-          onPress={() => router.push({ pathname: '/language', params: { next: 'back' } })}
-          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-        >
-          <Ionicons name="language" size={24} color={Colors.primary} />
-          <View style={styles.rowText}>
-            <Text style={styles.rowLabel}>{t('settings.language')}</Text>
-            <Text style={styles.rowValue}>{LANGUAGE_NAMES[language]}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
-        </Pressable>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>{t('settings.language')}</Text>
+          <AnimatedSegmentedSwitch
+            options={LANGUAGE_OPTIONS}
+            value={language}
+            onChange={(nextLang) => void setLanguage(nextLang)}
+          />
+        </View>
 
         <Pressable
           accessibilityRole="button"
@@ -114,7 +121,9 @@ export default function SettingsScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>
             <Text style={styles.rowValue}>
-              {user?.phone ? maskPhone(user.phone) : (user?.email ?? t('settings.account'))}
+              {user?.phoneNumber
+                ? maskPhone(user.phoneNumber)
+                : (user?.displayName || displayAccountIdentifier(user?.email) || t('settings.account'))}
             </Text>
             <Pressable
               accessibilityRole="button"
@@ -160,9 +169,10 @@ export default function SettingsScreen() {
         <Text style={styles.version}>
           {t('settings.version')}: {version}
         </Text>
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </ScrollView>
 
-      <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      <BottomNavBar active="settings" />
     </SafeAreaView>
   );
 }

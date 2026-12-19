@@ -30,14 +30,14 @@ export class AdminController {
 
   @Get('review')
   @Header('cache-control', 'no-store')
-  listReview(@CurrentUser() user: StoredUser) {
-    const entries = listReviews();
+  async listReview(@CurrentUser() user: StoredUser) {
+    const [entries, open] = await Promise.all([listReviews({ consentOnly: true }), reviewCount()]);
     this.audit.record({
       action: 'admin.review_viewed',
       actor: { id: user.id, role: user.role },
       meta: { count: entries.length },
     });
-    return { open: reviewCount(), entries };
+    return { open, entries };
   }
 }
 
@@ -53,7 +53,7 @@ export class HelperController {
 
   @Get('elderly')
   @Header('cache-control', 'no-store')
-  elderly(@CurrentUser() user: StoredUser) {
+  async elderly(@CurrentUser() user: StoredUser) {
     const targets: StoredUser[] =
       user.role === 'family_helper'
         ? [user.linked_elderly_id ? this.users.findById(user.linked_elderly_id) : null].filter(
@@ -67,16 +67,21 @@ export class HelperController {
       meta: { count: targets.length },
     });
 
-    return {
-      elderly: targets.map((target) => ({
-        id: target.id,
-        name: target.name,
-        language: target.language,
-        recent_activity: this.audit.forActor(target.id, 10).map((entry) => ({
-          action: entry.action,
-          at: entry.at,
-        })),
-      })),
-    };
+    const elderly = await Promise.all(
+      targets.map(async (target) => {
+        const recent = await this.audit.forActor(target.id, 10);
+        return {
+          id: target.id,
+          name: target.name,
+          language: target.language,
+          recent_activity: recent.map((entry) => ({
+            action: entry.action,
+            at: entry.at,
+          })),
+        };
+      }),
+    );
+
+    return { elderly };
   }
 }

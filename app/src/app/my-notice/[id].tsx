@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ExplanationCard } from '@/components/explanation-card';
 import { FormGuideCard } from '@/components/form-guide-card';
 import { PrimaryButton } from '@/components/primary-button';
 import { ScamBadge } from '@/components/scam-badge';
+import { SkeletonCard } from '@/components/skeleton-card';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { SCAM_LABEL_KEY, type TKey } from '@/i18n/translations';
 import { formatAmount, formatDate } from '@/lib/format';
@@ -116,8 +117,9 @@ export default function MyNoticeScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.content}>
-          <ActivityIndicator size="large" color={Colors.primary} />
           <Text style={styles.body}>{t('myNotice.loading')}</Text>
+          <SkeletonCard variant="detail" accessibilityLabel={t('myNotice.loading')} />
+          <SkeletonCard variant="notice" />
         </View>
       </SafeAreaView>
     );
@@ -189,6 +191,7 @@ export default function MyNoticeScreen() {
           <View style={styles.section}>
             <ScamBadge label={notice.scam.label} text={t(SCAM_LABEL_KEY[notice.scam.label])} />
             {notice.scam.label === 'safe' ? <Text style={styles.hint}>{t('scam.safeNote')}</Text> : null}
+            {notice.scam.label === 'unsure' ? <Text style={styles.hint}>{t('scam.unsureNote')}</Text> : null}
 
             <Text style={styles.sectionTitle}>{t('scam.why')}</Text>
             {notice.scam.reasons.map((code) => (

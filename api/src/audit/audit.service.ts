@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 
 import { dataFile, readJsonFile, writeJsonFile } from '../common/data-file.js';
+import { isSupabaseConfigured, supabaseRest } from '../common/supabase.js';
 import type { AuditEntry, AuditInput } from './audit.types.js';
 
 const MAX_ENTRIES = 5_000;
@@ -40,6 +41,15 @@ export class AuditService {
     };
     const entries = [...this.readAll(), entry].slice(-MAX_ENTRIES);
     writeJsonFile(this.file(), entries);
+
+    if (isSupabaseConfigured()) {
+      void supabaseRest('audit_logs', {
+        method: 'POST',
+        body: JSON.stringify(entry),
+      }).catch(() => {
+        // Keep local audit-log.json durable even if Supabase write fails transiently.
+      });
+    }
     return entry;
   }
 
@@ -48,7 +58,23 @@ export class AuditService {
     return Array.isArray(parsed) ? parsed.filter(isEntry) : [];
   }
 
-  list(options: { limit: number; offset: number; action?: string }): { entries: AuditEntry[]; total: number } {
+  async list(options: {
+    limit: number;
+    offset: number;
+    action?: string;
+  }): Promise<{ entries: AuditEntry[]; total: number }> {
+    if (isSupabaseConfigured()) {
+      const params = new URLSearchParams({
+        select: 'id,at,action,actor_id,actor_role,target_type,target_id,meta',
+        order: 'at.desc',
+        limit: String(options.limit),
+        offset: String(options.offset),
+      });
+      if (options.action) params.set('action', `eq.${options.action}`);
+      const rows = await supabaseRest<AuditEntry[]>(`audit_logs?${params.toString()}`);
+      return { entries: rows, total: rows.length + options.offset };
+    }
+
     const all = this.readAll();
     const filtered = options.action ? all.filter((entry) => entry.action === options.action) : all;
     const newestFirst = [...filtered].reverse();
@@ -59,7 +85,16 @@ export class AuditService {
   }
 
   /** Recent entries made by one user, for their own view. */
-  forActor(actorId: string, limit: number): AuditEntry[] {
+  async forActor(actorId: string, limit: number): Promise<AuditEntry[]> {
+    if (isSupabaseConfigured()) {
+      const params = new URLSearchParams({
+        select: 'id,at,action,actor_id,actor_role,target_type,target_id,meta',
+        actor_id: `eq.${actorId}`,
+        order: 'at.desc',
+        limit: String(limit),
+      });
+      return supabaseRest<AuditEntry[]>(`audit_logs?${params.toString()}`);
+    }
     return this.readAll()
       .filter((entry) => entry.actor_id === actorId)
       .reverse()
