@@ -119,11 +119,27 @@ create table if not exists review_queue (
   user_id uuid not null references profiles(id) on delete cascade,
   reason text not null check (reason in ('scam_unsure','no_kb_answer','low_ocr_confidence','user_request','wrong_translation')),
   summary text not null,
+  language text not null default 'en' check (language in ('te','hi','en')),
+  scam_label text not null default 'unsure' check (scam_label in ('safe','suspicious','dangerous','unsure')),
   consent boolean not null default false check (consent = true),
   user_consented boolean not null default false check (user_consented = true),
   status text not null default 'open' check (status in ('open','in_review','resolved')),
   reviewer_note text,
+  resolved_label text check (resolved_label in ('safe','suspicious','dangerous')),
+  resolved_by text,
+  resolved_at timestamptz,
   created_at timestamptz not null default now()
+);
+
+create table if not exists audit_logs (
+  id text primary key,
+  at timestamptz not null default now(),
+  action text not null,
+  actor_id text,
+  actor_role text not null,
+  target_type text,
+  target_id text,
+  meta jsonb
 );
 
 -- ---------- hybrid retrieval ----------
@@ -151,6 +167,7 @@ alter table scam_reports enable row level security;
 alter table checklist_items enable row level security;
 alter table reminders enable row level security;
 alter table review_queue enable row level security;
+alter table audit_logs enable row level security;
 alter table trusted_registry enable row level security;
 alter table glossary enable row level security;
 alter table kb_sources enable row level security;
@@ -189,6 +206,10 @@ drop policy if exists "admin updates queue" on review_queue;
 create policy "admin updates queue" on review_queue
   for update using (public.is_admin() and user_consented = true)
   with check (public.is_admin() and user_consented = true);
+
+drop policy if exists "admin reads audit logs" on audit_logs;
+create policy "admin reads audit logs" on audit_logs
+  for select using (public.is_admin() or actor_id = auth.uid()::text);
 
 create policy "read registry" on trusted_registry for select using (true);
 create policy "read glossary" on glossary for select using (true);

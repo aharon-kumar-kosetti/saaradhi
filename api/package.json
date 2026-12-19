@@ -22,6 +22,7 @@
     "accuracy": "vitest run test/accuracy.spec.ts",
     "scam-report": "vitest run test/scam-report.spec.ts",
     "seed:users": "node scripts/seed-users.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs",
     "import:domains": "node scripts/import-official-domains.mjs"
   },
   "dependencies": {

@@ -80,7 +80,7 @@ export default function LoginScreen() {
       if (isAdminMode) {
         if (signedIn.role !== 'admin') {
           await signOut();
-          Alert.alert('Access denied', 'Admin role is required to access the review queue.');
+          Alert.alert('Access denied', 'Admin role is required to access the Admin Dashboard.');
           return;
         }
         router.replace('/admin/review');
