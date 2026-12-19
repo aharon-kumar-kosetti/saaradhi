@@ -1,5 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, PanResponder, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  Animated,
+  PanResponder,
+  Platform,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { Colors } from '@/constants/tokens';
@@ -7,6 +14,7 @@ import { openVoiceAssistant } from '@/lib/voice-assistant';
 
 const SIZE = 56;
 const MARGIN = 16;
+const USE_NATIVE_DRIVER = Platform.OS !== 'web';
 
 export interface FloatingVoiceAssistantProps {
   accessibilityLabel?: string;
@@ -18,44 +26,54 @@ export default function FloatingVoiceAssistant({
   onPress,
 }: FloatingVoiceAssistantProps) {
   const window = useWindowDimensions();
-  const width = window.width > 0 ? window.width : 360;
-  const height = window.height > 0 ? window.height : 640;
-
-  const initialX = width - SIZE - MARGIN;
-  const initialY = height - SIZE - MARGIN;
-  const pan = useRef(new Animated.ValueXY({ x: initialX, y: initialY })).current;
+  // Anchor with CSS right/bottom and keep initial Animated offsets at (0, 0) so SSR and client
+  // hydration always render the exact same transform regardless of viewport dimensions.
+  const sizeRef = useRef({ width: 360, height: 640 });
+  const pan = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   const scale = useRef(new Animated.Value(1)).current;
   const movedRef = useRef(false);
-  const positionRef = useRef({ x: initialX, y: initialY });
+  const positionRef = useRef({ x: 0, y: 0 });
   const lastTapRef = useRef(0);
+
+  const clamp = (x: number, y: number) => {
+    const minX = Math.min(0, -(sizeRef.current.width - SIZE - MARGIN * 2));
+    const minY = Math.min(0, -(sizeRef.current.height - SIZE - MARGIN * 2));
+    return {
+      x: Math.min(Math.max(x, minX), 0),
+      y: Math.min(Math.max(y, minY), 0),
+    };
+  };
+
+  useEffect(() => {
+    sizeRef.current = {
+      width: window.width > 0 ? window.width : 360,
+      height: window.height > 0 ? window.height : 640,
+    };
+    const next = clamp(positionRef.current.x, positionRef.current.y);
+    if (next.x !== positionRef.current.x || next.y !== positionRef.current.y) {
+      positionRef.current = next;
+      pan.setValue(next);
+    }
+  }, [window.width, window.height, pan]);
 
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(scale, { toValue: 1.05, duration: 1000, useNativeDriver: true }),
-        Animated.timing(scale, { toValue: 1, duration: 1000, useNativeDriver: true }),
+        Animated.timing(scale, { toValue: 1.05, duration: 1000, useNativeDriver: USE_NATIVE_DRIVER }),
+        Animated.timing(scale, { toValue: 1, duration: 1000, useNativeDriver: USE_NATIVE_DRIVER }),
       ]),
     );
     loop.start();
     return () => loop.stop();
   }, [scale]);
 
-  const clamp = (x: number, y: number) => {
-    const maxX = Math.max(MARGIN, width - SIZE - MARGIN);
-    const maxY = Math.max(MARGIN, height - SIZE - MARGIN);
-    return {
-      x: Math.min(Math.max(x, MARGIN), maxX),
-      y: Math.min(Math.max(y, MARGIN), maxY),
-    };
-  };
-
   const handleTap = () => {
     const now = Date.now();
     if (now - lastTapRef.current < 300) return;
     lastTapRef.current = now;
     Animated.sequence([
-      Animated.timing(scale, { toValue: 0.92, duration: 80, useNativeDriver: true }),
-      Animated.timing(scale, { toValue: 1, duration: 80, useNativeDriver: true }),
+      Animated.timing(scale, { toValue: 0.92, duration: 80, useNativeDriver: USE_NATIVE_DRIVER }),
+      Animated.timing(scale, { toValue: 1, duration: 80, useNativeDriver: USE_NATIVE_DRIVER }),
     ]).start();
     if (onPress) {
       onPress();
@@ -122,8 +140,8 @@ export default function FloatingVoiceAssistant({
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 0,
-    top: 0,
+    right: MARGIN,
+    bottom: MARGIN,
     zIndex: 9999,
   },
   button: {
