@@ -54,7 +54,9 @@ export async function saveSettings(settings: Settings): Promise<void> {
  */
 export async function clearAllLocalData(): Promise<void> {
   const keys = await AsyncStorage.getAllKeys();
-  // The API address is app configuration, not personal data, so "delete my data" keeps it.
-  const removable = keys.filter((key) => key !== AUTH_STORAGE_KEY && key !== API_URL_STORAGE_KEY);
+  // Keep auth sessions (API + Firebase) and server URL config; remove all personal/app data.
+  const removable = keys.filter(
+    (key) => key !== AUTH_STORAGE_KEY && key !== API_URL_STORAGE_KEY && !key.startsWith('firebase:'),
+  );
   if (removable.length > 0) await AsyncStorage.multiRemove(removable);
 }

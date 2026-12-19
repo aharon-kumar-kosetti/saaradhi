@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomNavBar } from '@/components/bottom-nav-bar';
@@ -30,6 +30,7 @@ export default function SettingsScreen() {
   const { user: apiUser } = useApiAuth();
   const version = Constants.expoConfig?.version ?? '—';
   const [serverUrl, setServerUrl] = useState(() => currentApiBaseUrl());
+  const [deleting, setDeleting] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,14 +53,40 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const runDeleteAll = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      await cancelAllReminders();
+      await deleteAllData();
+      router.replace('/language');
+    } catch {
+      Alert.alert(t('settings.deleteData'), t('account.errGeneric'));
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const confirmDelete = () => {
+    if (deleting) return;
+    if (Platform.OS === 'web') {
+      const confirmed =
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm(`${t('settings.deleteTitle')}\n\n${t('settings.deleteBody')}`)
+          : true;
+      if (confirmed) {
+        void runDeleteAll();
+      }
+      return;
+    }
+
     Alert.alert(t('settings.deleteTitle'), t('settings.deleteBody'), [
       { text: t('settings.cancel'), style: 'cancel' },
       {
         text: t('settings.delete'),
         style: 'destructive',
         onPress: () => {
-          void cancelAllReminders().then(() => deleteAllData()).then(() => router.replace('/language'));
+          void runDeleteAll();
         },
       },
     ]);
@@ -80,50 +107,14 @@ export default function SettingsScreen() {
 
         <Text style={styles.title}>{t('settings.title')}</Text>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.account')}
-          onPress={() => router.push('/login')}
-          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-        >
-          <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
-          <View style={styles.rowText}>
-            <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
-        </Pressable>
-
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>{t('settings.language')}</Text>
-          <AnimatedSegmentedSwitch
-            options={LANGUAGE_OPTIONS}
-            value={language}
-            onChange={(nextLang) => void setLanguage(nextLang)}
-          />
-        </View>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('settings.server')}
-          onPress={() => router.push('/server')}
-          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-        >
-          <Ionicons name="server-outline" size={24} color={Colors.primary} />
-          <View style={styles.rowText}>
-            <Text style={styles.rowLabel}>{t('settings.server')}</Text>
-            <Text style={styles.rowValue}>{serverUrl}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
-        </Pressable>
-
         {session ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>
+            {user?.displayName ? <Text style={styles.rowLabel}>{user.displayName}</Text> : null}
             <Text style={styles.rowValue}>
               {user?.phoneNumber
                 ? maskPhone(user.phoneNumber)
-                : (user?.displayName || displayAccountIdentifier(user?.email) || t('settings.account'))}
+                : (displayAccountIdentifier(user?.email) ?? t('settings.account'))}
             </Text>
             <Pressable
               accessibilityRole="button"
@@ -152,6 +143,43 @@ export default function SettingsScreen() {
         ) : null}
 
         <View style={styles.card}>
+          <Text style={styles.cardTitle}>{t('settings.language')}</Text>
+          <AnimatedSegmentedSwitch
+            options={LANGUAGE_OPTIONS}
+            value={language}
+            onChange={(nextLang) => void setLanguage(nextLang)}
+          />
+        </View>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('settings.server')}
+          onPress={() => router.push('/server')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="server-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('settings.server')}</Text>
+            <Text style={styles.rowValue}>{serverUrl}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('account.role')}
+          onPress={() => router.push('/login')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="shield-checkmark-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('account.role')}</Text>
+            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
+
+        <View style={styles.card}>
           <Text style={styles.cardTitle}>{t('settings.privacy')}</Text>
           <Text style={styles.cardBody}>{t('settings.privacyBody')}</Text>
         </View>
@@ -159,8 +187,9 @@ export default function SettingsScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('settings.deleteData')}
+          disabled={deleting}
           onPress={confirmDelete}
-          style={({ pressed }) => [styles.row, styles.danger, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.row, styles.danger, (pressed || deleting) && styles.pressed]}
         >
           <Ionicons name="trash-outline" size={24} color="#D32F2F" />
           <Text style={[styles.rowLabel, styles.dangerText]}>{t('settings.deleteData')}</Text>
