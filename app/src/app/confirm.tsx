@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   Pressable,
@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PrimaryButton } from '@/components/primary-button';
+import { SaveSuccessAnimation } from '@/components/save-success-animation';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { defaultChecklist } from '@/lib/checklist';
@@ -62,6 +63,17 @@ export default function ConfirmScreen() {
     (pending?.result.fields.form_fields ?? []).map((field) => ({ ...field })),
   );
   const [saving, setSaving] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [animationDone, setAnimationDone] = useState(false);
+
+  const handleAnimationDone = useCallback(() => setAnimationDone(true), []);
+
+  // Leave only when both the save and the animation have finished.
+  useEffect(() => {
+    if (animationDone && savedId) {
+      router.replace({ pathname: '/my-notice/[id]', params: { id: savedId } });
+    }
+  }, [animationDone, savedId]);
 
   if (!pending) {
     return (
@@ -91,6 +103,7 @@ export default function ConfirmScreen() {
     .filter((key): key is TKey => Boolean(key));
 
   const save = async () => {
+    if (saving) return;
     const parsedDate = dueDate.trim() ? parseDateInput(dueDate) : null;
     if (dueDate.trim() && !parsedDate) {
       setDateError(true);
@@ -126,6 +139,7 @@ export default function ConfirmScreen() {
       reference_number: reference.trim() || null,
     };
 
+    setAnimationDone(false);
     setSaving(true);
     // A failed check is not a reason to lose the notice: it is saved as "not checked".
     const [verdict, online] = await Promise.all([
@@ -148,12 +162,26 @@ export default function ConfirmScreen() {
         reminderIds: [],
         reminderOffsets: [],
       });
-      router.replace({ pathname: '/my-notice/[id]', params: { id } });
+      setSaving(false);
+      setSavedId(id);
     } catch {
       setSaving(false);
       Alert.alert(t('confirm.saveFailed'));
     }
   };
+
+  // The animation covers the save wait and the move to the saved notice.
+  if (saving || savedId) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.emptyContent}>
+          <SaveSuccessAnimation onDone={handleAnimationDone} />
+          <Text style={styles.title}>{savedId ? t('myNotice.saved') : t('confirm.saving')}</Text>
+        </View>
+        <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>

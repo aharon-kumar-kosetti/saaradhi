@@ -198,6 +198,7 @@ const en = {
 
   'guide.open': 'What to fill and bring',
   'guide.title': 'What to fill and bring',
+  'guide.opening': 'Getting the guide ready…',
   'guide.intro':
     'This guide only helps you understand the notice. Saaradhi never fills, sends or pays anything for you.',
   'guide.fields': 'About each detail',
@@ -434,6 +435,7 @@ const te: Record<TKey, string> = {
 
   'guide.open': 'ఏమి నింపాలి, ఏమి తీసుకెళ్లాలి',
   'guide.title': 'ఏమి నింపాలి, ఏమి తీసుకెళ్లాలి',
+  'guide.opening': 'గైడ్ సిద్ధం అవుతోంది…',
   'guide.intro':
     'ఈ గైడ్ నోటీసును అర్థం చేసుకోవడానికి మాత్రమే. సారథి మీ తరఫున ఏదీ నింపదు, పంపదు, చెల్లించదు.',
   'guide.fields': 'ప్రతి వివరం గురించి',
@@ -667,6 +669,7 @@ const hi: Record<TKey, string> = {
 
   'guide.open': 'क्या भरें और क्या साथ ले जाएँ',
   'guide.title': 'क्या भरें और क्या साथ ले जाएँ',
+  'guide.opening': 'गाइड तैयार हो रही है…',
   'guide.intro':
     'यह गाइड सिर्फ़ नोटिस समझने में मदद करती है। सारथी आपकी तरफ़ से कुछ भी नहीं भरता, भेजता या भुगतान नहीं करता।',
   'guide.fields': 'हर विवरण के बारे में',

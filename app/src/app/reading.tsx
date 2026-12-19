@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LoadingAnimation } from '@/components/loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { ApiError, extractFile, type ApiErrorCode } from '@/lib/api';
@@ -84,7 +85,7 @@ export default function ReadingScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.content}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <LoadingAnimation />
           <Text style={styles.title}>{t('reading.reading')}</Text>
           <Text style={styles.step}>{t(STEP_KEYS[step] ?? 'reading.step1')}</Text>
           <View style={styles.dots}>

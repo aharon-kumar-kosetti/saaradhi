@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   Pressable,
   ScrollView,
@@ -13,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GuideLoadingAnimation } from '@/components/guide-loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES, type TKey } from '@/i18n/translations';
@@ -30,6 +30,8 @@ import { cancelReminders, REMINDER_OFFSETS, syncReminders } from '@/lib/reminder
 import { speakAloud, stopSpeaking } from '@/lib/read-aloud';
 import { useSettings } from '@/lib/settings-context';
 import type { ExtractionFieldName } from '@/types/extraction';
+
+const MIN_LOADING_MS = 1600;
 
 /** Text form of a field. Empty means "nothing to show for this field". */
 function fieldValue(
@@ -69,17 +71,25 @@ export default function GuideScreen() {
 
   useEffect(() => {
     let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const startedAt = Date.now();
     if (!id) {
       setLoading(false);
       return;
     }
     findLocalNotice(id).then((found) => {
       if (!active) return;
-      setNotice(found ?? null);
-      setLoading(false);
+      // Hold the guide animation briefly so it does not just flash on a fast phone.
+      const wait = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
+      timer = setTimeout(() => {
+        if (!active) return;
+        setNotice(found ?? null);
+        setLoading(false);
+      }, wait);
     });
     return () => {
       active = false;
+      if (timer) clearTimeout(timer);
       stopSpeaking();
     };
   }, [id]);
@@ -178,8 +188,9 @@ export default function GuideScreen() {
   if (loading) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.content}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+        <View style={styles.loadingBox}>
+          <GuideLoadingAnimation />
+          <Text style={styles.hint}>{t('guide.opening')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -364,6 +375,12 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: Spacing.xl,
+    gap: Spacing.lg,
+  },
+  loadingBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: Spacing.lg,
   },
   back: {
