@@ -306,7 +306,6 @@ const en = {
   'reminder.today': 'The last date is today:',
   'reminder.soon': 'The last date is coming:',
 
-  'settings.account': 'Account',
   'account.title': 'Account',
   'account.signedOut': 'Not signed in',
   'account.email': 'Email',
@@ -661,7 +660,6 @@ const te: Record<TKey, string> = {
   'reminder.today': 'చివరి తేదీ ఈరోజే:',
   'reminder.soon': 'చివరి తేదీ దగ్గరపడుతోంది:',
 
-  'settings.account': 'ఖాతా',
   'account.title': 'ఖాతా',
   'account.signedOut': 'లాగిన్ కాలేదు',
   'account.email': 'ఇమెయిల్',
@@ -1013,7 +1011,6 @@ const hi: Record<TKey, string> = {
   'reminder.today': 'अंतिम तिथि आज है:',
   'reminder.soon': 'अंतिम तिथि नज़दीक है:',
 
-  'settings.account': 'खाता',
   'account.title': 'खाता',
   'account.signedOut': 'लॉगिन नहीं है',
   'account.email': 'ईमेल',

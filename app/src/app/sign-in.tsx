@@ -110,6 +110,16 @@ export default function SignInScreen() {
     }
   };
 
+  const openPhone = () => {
+    if (busy || googleBusy) return;
+    setError(null);
+    if (!configured) {
+      setError('auth.notConfigured');
+      return;
+    }
+    router.push('/phone');
+  };
+
   const continueAsGuest = async () => {
     await setGuestMode(true);
     router.replace('/home');
@@ -274,7 +284,8 @@ export default function SignInScreen() {
             {/* Primary Submit Button */}
             <PrimaryButton
               busy={busy}
-              disabled={busy || !username.trim() || !password}
+              disabled={busy || !username.trim() || !password || (mode === 'signup' && !confirmPassword)}
+              icon={mode === 'signin' ? 'log-in-outline' : 'person-add-outline'}
               label={mode === 'signin' ? t('auth.signIn') : t('auth.createAccount')}
               onPress={() => void handleSubmit()}
             />
@@ -324,6 +335,14 @@ export default function SignInScreen() {
                 </View>
               )}
             </Pressable>
+
+            <PrimaryButton
+              disabled={googleBusy || busy}
+              icon="call-outline"
+              label={t('auth.phone')}
+              onPress={openPhone}
+              variant="secondary"
+            />
 
             {!configured ? <Text style={styles.hint}>{t('auth.notConfigured')}</Text> : null}
 

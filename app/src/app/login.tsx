@@ -45,7 +45,7 @@ function errorKey(error: unknown): TKey {
 
 export default function LoginScreen() {
   const { t } = useSettings();
-  const { user, loading, signIn, signOut } = useAuth();
+  const { apiUser: user, apiLoading: loading, apiSignIn: signIn, apiSignOut: signOut } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);

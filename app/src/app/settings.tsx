@@ -10,10 +10,11 @@ import { useAuth } from '@/lib/auth-context';
 import { maskPhone } from '@/lib/countries';
 import { cancelAllReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
+import { displayAccountIdentifier } from '@/lib/username-auth';
 
 export default function SettingsScreen() {
   const { t, language, deleteAllData, setGuestMode } = useSettings();
-  const { session, user, signOut, configured } = useAuth();
+  const { session, user, signOut, configured, apiUser } = useAuth();
   const version = Constants.expoConfig?.version ?? '—';
 
   const confirmSignOut = () => {
@@ -68,7 +69,7 @@ export default function SettingsScreen() {
           <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
           <View style={styles.rowText}>
             <Text style={styles.rowLabel}>{t('settings.account')}</Text>
-            <Text style={styles.rowValue}>{user ? user.name : t('account.signedOut')}</Text>
+            <Text style={styles.rowValue}>{apiUser ? apiUser.name : t('account.signedOut')}</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>
@@ -91,7 +92,9 @@ export default function SettingsScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>
             <Text style={styles.rowValue}>
-              {user?.phone ? maskPhone(user.phone) : (user?.email ?? t('settings.account'))}
+              {user?.phone
+                ? maskPhone(user.phone)
+                : (displayAccountIdentifier(user?.email) ?? t('settings.account'))}
             </Text>
             <Pressable
               accessibilityRole="button"

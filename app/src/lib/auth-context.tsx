@@ -10,9 +10,11 @@ import {
   type ReactNode,
 } from 'react';
 
+import { loadSession, signIn as apiSignInRequest, signOut as apiSignOutRequest } from '@/lib/auth';
 import { ensureProfile } from '@/lib/profile';
 import { useSettings } from '@/lib/settings-context';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import type { AuthUser } from '@/types/auth';
 
 interface AuthContextValue {
   session: Session | null;
@@ -21,6 +23,11 @@ interface AuthContextValue {
   initializing: boolean;
   configured: boolean;
   signOut: () => Promise<void>;
+  /** Role-based backend API account (elderly_user / family_helper / admin). */
+  apiUser: AuthUser | null;
+  apiLoading: boolean;
+  apiSignIn: (email: string, password: string) => Promise<void>;
+  apiSignOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -29,6 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { language } = useSettings();
   const [session, setSession] = useState<Session | null>(null);
   const [initializing, setInitializing] = useState(isSupabaseConfigured);
+  const [apiUser, setApiUser] = useState<AuthUser | null>(null);
+  const [apiLoading, setApiLoading] = useState(true);
 
   // The listener below must not be rebuilt when the language changes, so it reads the latest
   // language through a ref instead of a dependency.
@@ -36,6 +45,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     languageRef.current = language;
   }, [language]);
+
+  useEffect(() => {
+    let active = true;
+    loadSession().then((stored) => {
+      if (!active) return;
+      setApiUser(stored?.user ?? null);
+      setApiLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!supabase) return;
@@ -73,6 +94,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSession(null);
   }, []);
 
+  const apiSignIn = useCallback(async (email: string, password: string) => {
+    const signedIn = await apiSignInRequest(email, password);
+    setApiUser(signedIn);
+  }, []);
+
+  const apiSignOut = useCallback(async () => {
+    await apiSignOutRequest();
+    setApiUser(null);
+  }, []);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       session,
@@ -80,8 +111,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       initializing,
       configured: isSupabaseConfigured,
       signOut,
+      apiUser,
+      apiLoading,
+      apiSignIn,
+      apiSignOut,
     }),
-    [session, initializing, signOut],
+    [session, initializing, signOut, apiUser, apiLoading, apiSignIn, apiSignOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

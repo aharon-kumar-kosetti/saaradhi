@@ -4,14 +4,25 @@ import type { Language } from '@/types/notice';
 import { ensureProfile } from './profile';
 import { requireSupabase } from './supabase';
 
-const DOMAIN_SUFFIX = '@users.saaradhi.internal';
+export const SYNTHETIC_EMAIL_DOMAIN = '@users.saaradhi.internal';
 
 /**
  * Converts a plain username into an internal synthetic email address required by Supabase Auth.
  */
 export function toSyntheticEmail(username: string): string {
   const sanitized = username.trim().toLowerCase();
-  return `${sanitized}${DOMAIN_SUFFIX}`;
+  return `${sanitized}${SYNTHETIC_EMAIL_DOMAIN}`;
+}
+
+/**
+ * Extracts a display username if an email is one of our internal synthetic addresses.
+ */
+export function displayAccountIdentifier(email?: string | null): string | null {
+  if (!email) return null;
+  if (email.toLowerCase().endsWith(SYNTHETIC_EMAIL_DOMAIN)) {
+    return email.slice(0, -SYNTHETIC_EMAIL_DOMAIN.length);
+  }
+  return email;
 }
 
 /**
@@ -93,6 +104,12 @@ export async function signUpWithUsername(
       throw new Error('auth.usernameTaken');
     }
     throw error;
+  }
+
+  // Supabase returns a user with an empty identities array when the email already exists and
+  // email confirmation is enabled.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    throw new Error('auth.usernameTaken');
   }
 
   if (data.user) {

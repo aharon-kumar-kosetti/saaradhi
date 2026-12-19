@@ -32,7 +32,7 @@ const ROLE_KEYS: Record<string, TKey> = {
 
 export default function AuditScreen() {
   const { t, language } = useSettings();
-  const { user, loading: authLoading } = useAuth();
+  const { apiUser: user, apiLoading: authLoading } = useAuth();
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<TKey | null>(null);
