@@ -1,13 +1,19 @@
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+} from 'firebase/auth';
+
 import type { TKey } from '@/i18n/translations';
 import type { Language } from '@/types/notice';
 
+import { requireFirebaseAuth } from './firebase';
 import { ensureProfile } from './profile';
-import { requireSupabase } from './supabase';
 
 export const SYNTHETIC_EMAIL_DOMAIN = '@users.saaradhi.internal';
 
 /**
- * Converts a plain username into an internal synthetic email address required by Supabase Auth.
+ * Converts a plain username into an internal synthetic email address for Firebase Email/Password Auth.
  */
 export function toSyntheticEmail(username: string): string {
   const sanitized = username.trim().toLowerCase();
@@ -50,26 +56,8 @@ export function validatePassword(password: string): { valid: boolean; errorKey?:
 }
 
 /**
- * Checks if a username is already registered in the profiles table.
- */
-export async function isUsernameAvailable(username: string): Promise<boolean> {
-  const client = requireSupabase();
-  const sanitized = username.trim().toLowerCase();
-
-  const { data, error } = await client
-    .from('profiles')
-    .select('id')
-    .ilike('username', sanitized)
-    .maybeSingle();
-
-  if (error) {
-    throw error;
-  }
-  return !data;
-}
-
-/**
- * Signs up a new user using a username and password.
+ * Signs up a new user in Firebase Auth using a username and password.
+ * Uniqueness is enforced atomically by Firebase Auth on the synthetic email address.
  */
 export async function signUpWithUsername(
   username: string,
@@ -86,39 +74,21 @@ export async function signUpWithUsername(
     throw new Error(passValidation.errorKey ?? 'auth.passwordTooShort');
   }
 
-  const available = await isUsernameAvailable(username);
-  if (!available) {
-    throw new Error('auth.usernameTaken');
-  }
+  const auth = requireFirebaseAuth();
+  const trimmed = username.trim();
+  const email = toSyntheticEmail(trimmed);
 
-  const client = requireSupabase();
-  const email = toSyntheticEmail(username);
-
-  const { data, error } = await client.auth.signUp({
-    email,
-    password,
+  const credential = await createUserWithEmailAndPassword(auth, email, password);
+  await updateProfile(credential.user, { displayName: trimmed }).catch(() => {
+    // Non-fatal: displayAccountIdentifier() can still derive the username from email.
   });
-
-  if (error) {
-    if (error.message?.includes('already registered') || error.code === 'user_already_exists') {
-      throw new Error('auth.usernameTaken');
-    }
-    throw error;
-  }
-
-  // Supabase returns a user with an empty identities array when the email already exists and
-  // email confirmation is enabled.
-  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-    throw new Error('auth.usernameTaken');
-  }
-
-  if (data.user) {
-    await ensureProfile(language, username.trim());
-  }
+  await ensureProfile(language, trimmed).catch(() => {
+    // Non-fatal if Firestore is offline or rules are not yet deployed; retried on next launch.
+  });
 }
 
 /**
- * Signs in an existing user using username and password.
+ * Signs in an existing Firebase Auth user using username and password.
  */
 export async function signInWithUsername(
   username: string,
@@ -133,18 +103,7 @@ export async function signInWithUsername(
     throw new Error('auth.passwordRequired');
   }
 
-  const client = requireSupabase();
+  const auth = requireFirebaseAuth();
   const email = toSyntheticEmail(username);
-
-  const { error } = await client.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  if (error) {
-    if (error.code === 'invalid_credentials' || error.message?.includes('Invalid login')) {
-      throw new Error('auth.invalidCredentials');
-    }
-    throw error;
-  }
+  await signInWithEmailAndPassword(auth, email, password);
 }

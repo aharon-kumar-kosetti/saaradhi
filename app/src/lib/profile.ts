@@ -1,59 +1,60 @@
+import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+
 import type { Language } from '@/types/notice';
 
-import { requireSupabase } from './supabase';
-
-/** Postgres unique-violation: the row already exists, which is exactly what we wanted. */
-const UNIQUE_VIOLATION = '23505';
+import { requireFirebaseAuth, requireFirestore } from './firebase';
 
 /**
- * Creates the `profiles` row the first time an account is seen, and never a second time.
+ * Ensures a Firestore profile document exists at `users/{uid}` for the active Firebase Auth user.
  *
- * The schema has no signup trigger, and RLS ("own profile") already allows a user to insert only
- * their own id, so this is the whole job. It runs for phone and Google sign-in alike, and again on
- * every launch, so a failed first attempt repairs itself.
+ * When a username is supplied (for username/password accounts), it also backfills `username` if
+ * missing and writes a uniqueness reservation doc at `usernames/{lowercaseUsername}`.
  */
 export async function ensureProfile(language: Language, username?: string): Promise<void> {
-  const client = requireSupabase();
-  const { data, error } = await client.auth.getUser();
-  if (error) throw error;
-  const user = data.user;
+  const auth = requireFirebaseAuth();
+  const user = auth.currentUser;
   if (!user) throw new Error('not_signed_in');
 
-  const { data: existing, error: readError } = await client
-    .from('profiles')
-    .select('id, username')
-    .eq('id', user.id)
-    .maybeSingle();
-  if (readError) throw readError;
+  const db = requireFirestore();
+  const trimmedUsername = username?.trim() || undefined;
+  const userRef = doc(db, 'users', user.uid);
+  const snapshot = await getDoc(userRef);
 
-  if (existing) {
-    if (username && !existing.username) {
-      await client.from('profiles').update({ username }).eq('id', user.id);
+  if (snapshot.exists()) {
+    const existing = snapshot.data() as { username?: string };
+    if (trimmedUsername && !existing.username) {
+      await updateDoc(userRef, {
+        username: trimmedUsername,
+        updatedAt: serverTimestamp(),
+      });
     }
-    return;
+  } else {
+    const payload: Record<string, unknown> = {
+      uid: user.uid,
+      language,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+    if (trimmedUsername) {
+      payload.username = trimmedUsername;
+    }
+    await setDoc(userRef, payload);
   }
 
-  const payload: { id: string; language: Language; username?: string } = {
-    id: user.id,
-    language,
-  };
-  if (username) payload.username = username;
-
-  const { error: insertError } = await client
-    .from('profiles')
-    .insert(payload)
-    .select('id');
-  if (insertError) {
-    if (insertError.code !== UNIQUE_VIOLATION) throw insertError;
-    // Another concurrent ensureProfile() call (e.g. from onAuthStateChange) may have inserted the
-    // row without the username; backfill it if still null.
-    if (username) {
-      const { error: updateError } = await client
-        .from('profiles')
-        .update({ username })
-        .eq('id', user.id)
-        .is('username', null);
-      if (updateError) throw updateError;
+  if (trimmedUsername) {
+    const reservationRef = doc(db, 'usernames', trimmedUsername.toLowerCase());
+    try {
+      const existingReservation = await getDoc(reservationRef);
+      if (!existingReservation.exists()) {
+        await setDoc(reservationRef, {
+          uid: user.uid,
+          username: trimmedUsername,
+          createdAt: serverTimestamp(),
+        });
+      }
+    } catch {
+      // Reservation doc may already exist or rules may block duplicate writes; Firebase Auth
+      // already enforces email uniqueness on the synthetic username email.
     }
   }
 }

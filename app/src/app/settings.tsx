@@ -92,9 +92,9 @@ export default function SettingsScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>
             <Text style={styles.rowValue}>
-              {user?.phone
-                ? maskPhone(user.phone)
-                : (displayAccountIdentifier(user?.email) ?? t('settings.account'))}
+              {user?.phoneNumber
+                ? maskPhone(user.phoneNumber)
+                : (user?.displayName || displayAccountIdentifier(user?.email) || t('settings.account'))}
             </Text>
             <Pressable
               accessibilityRole="button"

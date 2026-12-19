@@ -1,61 +1,73 @@
-import type { AuthError } from '@supabase/supabase-js';
-
 import type { TKey } from '@/i18n/translations';
 
-type AuthErrorLike = Pick<AuthError, 'name' | 'message'> & {
+type FirebaseErrorLike = {
   code?: string;
-  status?: number;
+  message?: string;
+  name?: string;
 };
 
-/** A failed fetch has no HTTP status and no Supabase error code; everything else does. */
-function isNetworkFailure(error: AuthErrorLike): boolean {
-  return error.name === 'AuthRetryableFetchError' || (error.status === undefined && !error.code);
-}
-
 /**
- * `requireSupabase()` throws this when the build has no URL/anon key. That is a setup problem, not
- * a connectivity one, and telling the user to check their internet would send them the wrong way.
+ * `requireFirebaseAuth()` throws this when the build has no Firebase config in `.env`.
  */
-export const NOT_CONFIGURED = 'supabase_not_configured';
+export const NOT_CONFIGURED = 'firebase_not_configured';
 
 export function isNotConfiguredError(error: unknown): boolean {
   return error instanceof Error && error.message === NOT_CONFIGURED;
 }
 
-const RATE_LIMIT_CODES = ['over_request_rate_limit', 'over_sms_send_rate_limit', 'over_email_send_rate_limit'];
-const EXPIRED_CODES = ['otp_expired', 'token_has_expired', 'session_expired'];
+const NETWORK_CODES = ['auth/network-request-failed'];
+const RATE_LIMIT_CODES = ['auth/too-many-requests', 'auth/quota-exceeded'];
+const EXPIRED_CODES = ['auth/code-expired', 'auth/session-expired'];
+const INVALID_CREDENTIAL_CODES = [
+  'auth/invalid-credential',
+  'auth/wrong-password',
+  'auth/user-not-found',
+  'auth/invalid-login-credentials',
+];
 
 /**
- * Maps a Supabase Auth or app auth error onto one of our translation keys.
+ * Maps a Firebase Auth or app auth error onto one of our translation keys.
  */
 export function authErrorKey(
-  error: AuthErrorLike | Error | unknown,
+  error: FirebaseErrorLike | Error | unknown,
   stage: 'send' | 'verify' | 'google' | 'username_signin' | 'username_signup',
 ): TKey {
   if (error instanceof Error && error.message.startsWith('auth.')) {
     return error.message as TKey;
   }
+  if (isNotConfiguredError(error)) {
+    return 'auth.notConfigured';
+  }
 
-  const err = error as AuthErrorLike;
+  const err = error as FirebaseErrorLike;
   const code = err?.code ?? '';
 
-  if (isNetworkFailure(err)) return 'error.network';
-  if (RATE_LIMIT_CODES.includes(code) || err?.status === 429) return 'otp.rateLimited';
+  if (NETWORK_CODES.includes(code)) return 'error.network';
+  if (RATE_LIMIT_CODES.includes(code)) return 'otp.rateLimited';
   if (stage === 'verify' && EXPIRED_CODES.includes(code)) return 'otp.expired';
 
   if (stage === 'username_signin' || stage === 'username_signup') {
-    if (code === 'invalid_credentials' || err?.message?.includes('Invalid login')) {
+    if (INVALID_CREDENTIAL_CODES.includes(code)) {
       return 'auth.invalidCredentials';
     }
-    if (code === 'user_already_exists' || err?.message?.includes('already registered')) {
+    if (code === 'auth/email-already-in-use') {
       return 'auth.usernameTaken';
+    }
+    if (code === 'auth/weak-password') {
+      return 'auth.passwordTooShort';
+    }
+    if (code === 'auth/invalid-email') {
+      return 'auth.usernameInvalidFormat';
     }
   }
 
-  // The project has no SMS provider configured, so nothing can be sent.
-  if (code === 'phone_provider_disabled' || code === 'sms_provider_disabled') return 'auth.smsOff';
-  if (stage === 'send' && (code === 'validation_failed' || err?.status === 400)) return 'phone.invalid';
-  if (code === 'phone_not_confirmed' || code === 'phone_exists') return 'otp.invalid';
+  if (code === 'auth/operation-not-allowed' || code === 'auth/missing-phone-number') {
+    return 'auth.smsOff';
+  }
+  if (stage === 'send' && code === 'auth/invalid-phone-number') return 'phone.invalid';
+  if (code === 'auth/invalid-verification-code' || code === 'auth/invalid-verification-id') {
+    return 'otp.invalid';
+  }
   if (stage === 'google') return 'auth.googleFailed';
   return stage === 'verify' ? 'otp.invalid' : 'error.generic';
 }

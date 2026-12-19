@@ -1,4 +1,4 @@
-import type { Session, User } from '@supabase/supabase-js';
+import { onAuthStateChanged, signOut as firebaseSignOut, type User } from 'firebase/auth';
 import {
   createContext,
   useCallback,
@@ -11,16 +11,17 @@ import {
 } from 'react';
 
 import { loadSession, signIn as apiSignInRequest, signOut as apiSignOutRequest } from '@/lib/auth';
+import { firebaseAuth, isFirebaseConfigured } from '@/lib/firebase';
 import { ensureProfile } from '@/lib/profile';
 import { useSettings } from '@/lib/settings-context';
-import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { SYNTHETIC_EMAIL_DOMAIN, displayAccountIdentifier } from '@/lib/username-auth';
 import type { AuthUser } from '@/types/auth';
 
 interface AuthContextValue {
-  session: Session | null;
+  /** Active Firebase Auth user (kept alongside `session` for backward compatibility with screens). */
+  session: User | null;
   user: User | null;
-  /** True until the stored session has been read once, so we never flash the sign-in screen. */
+  /** True until the persisted auth state has been read once, so we never flash the sign-in screen. */
   initializing: boolean;
   configured: boolean;
   signOut: () => Promise<void>;
@@ -35,8 +36,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { language } = useSettings();
-  const [session, setSession] = useState<Session | null>(null);
-  const [initializing, setInitializing] = useState(isSupabaseConfigured);
+  const [user, setUser] = useState<User | null>(null);
+  const [initializing, setInitializing] = useState(isFirebaseConfigured);
   const [apiUser, setApiUser] = useState<AuthUser | null>(null);
   const [apiLoading, setApiLoading] = useState(true);
 
@@ -60,43 +61,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!supabase) return;
+    if (!firebaseAuth) return;
 
-    let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setSession(data.session);
+    const unsubscribe = onAuthStateChanged(firebaseAuth, (nextUser) => {
+      setUser(nextUser);
       setInitializing(false);
-    });
-
-    // One listener for the whole app; screens read this context instead of subscribing again.
-    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!active) return;
-      setSession(nextSession);
-      setInitializing(false);
-      if (nextSession?.user) {
-        const email = nextSession.user.email;
+      if (nextUser) {
+        const email = nextUser.email;
         const syntheticUsername = email?.toLowerCase().endsWith(SYNTHETIC_EMAIL_DOMAIN)
           ? (displayAccountIdentifier(email) ?? undefined)
           : undefined;
         void ensureProfile(languageRef.current, syntheticUsername).catch(() => {
-          // The account is valid without a profile row; retried on next launch.
+          // The account is valid even if Firestore rules/network fail; retried on next launch.
         });
       }
     });
 
     return () => {
-      active = false;
-      data.subscription.unsubscribe();
+      unsubscribe();
     };
   }, []);
 
   const signOut = useCallback(async () => {
-    if (!supabase) return;
-    // `local` scope: the session is cleared on this phone even when the network is down.
-    const { error } = await supabase.auth.signOut({ scope: 'local' });
-    if (error) throw error;
-    setSession(null);
+    if (!firebaseAuth) return;
+    await firebaseSignOut(firebaseAuth);
+    setUser(null);
   }, []);
 
   const apiSignIn = useCallback(async (email: string, password: string) => {
@@ -111,17 +100,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      session,
-      user: session?.user ?? null,
+      session: user,
+      user,
       initializing,
-      configured: isSupabaseConfigured,
+      configured: isFirebaseConfigured,
       signOut,
       apiUser,
       apiLoading,
       apiSignIn,
       apiSignOut,
     }),
-    [session, initializing, signOut, apiUser, apiLoading, apiSignIn, apiSignOut],
+    [user, initializing, signOut, apiUser, apiLoading, apiSignIn, apiSignOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
