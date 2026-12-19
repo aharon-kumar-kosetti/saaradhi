@@ -40,7 +40,8 @@
         {
           "iosUrlScheme": "com.googleusercontent.apps.REPLACE_WITH_IOS_CLIENT_ID"
         }
-      ]
+      ],
+      "expo-audio"
     ],
     "extra": {
       "apiUrl": "http://localhost:3000"

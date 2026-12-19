@@ -61,6 +61,20 @@ export default function SettingsScreen() {
 
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={t('settings.account')}
+          onPress={() => router.push('/login')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="person-circle-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('settings.account')}</Text>
+            <Text style={styles.rowValue}>{user ? user.name : t('account.signedOut')}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
           accessibilityLabel={t('settings.language')}
           onPress={() => router.push({ pathname: '/language', params: { next: 'back' } })}
           style={({ pressed }) => [styles.row, pressed && styles.pressed]}

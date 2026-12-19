@@ -1,8 +1,10 @@
 import {
   EMPTY_FIELDS,
+  EXTRACTION_FIELDS,
   type ExtractionFields,
   type ExtractionResult,
   type FieldConfidence,
+  type FormField,
   type Language,
   type NoticeCategory,
 } from './extraction.types.js';
@@ -40,6 +42,9 @@ const REFERENCE_LABEL =
 
 const DOCUMENTS_LABEL =
   /(?:documents?\s*(?:required|to\s*bring|needed)|required\s*documents|కావలసిన\s*పత్రాలు|జత\s*చేయవలసిన\s*పత్రాలు|आवश्यक\s*दस्तावेज़|आवश्यक\s*दस्तावेज)\s*[:\-–]\s*([^\n]+)/i;
+
+const FORM_MARKER = /(?:^|\n)\s*(?:application\s+form|form\s*(?:no\.?|number)?|ఫారం|అర్జీ\s*పత్రం|आवेदन\s*पत्र|फ़ॉर्म|फॉर्म)\b/i;
+const BLANK_FIELD = /^\s*([^:\n]{2,60}?)\s*[:\-]\s*_{2,}/gm;
 
 const URL_PATTERN = /https?:\/\/[^\s<>"')]+/gi;
 const BARE_DOMAIN =
@@ -87,9 +92,13 @@ export class TextNoticeExtractor {
     const documents = normalizeDocuments(firstMatch(source, DOCUMENTS_LABEL, 1) ?? null);
     const language = detectLanguage(source);
     const suspicious = hasSuspiciousLink(urls) || URGENCY.test(body);
+    const documentType = FORM_MARKER.test(body) ? 'form' : 'notice';
+    const formFields = documentType === 'form' ? extractFormFields(source) : [];
 
     const fields: ExtractionFields = {
       ...EMPTY_FIELDS,
+      document_type: documentType,
+      form_fields: formFields,
       department,
       category: detectCategory({ department, suspicious }),
       notice_type: detectNoticeType(body),
@@ -195,9 +204,153 @@ function detectLanguage(text: string): Language | null {
   return telugu >= hindi ? 'te' : 'hi';
 }
 
+/** Common form boxes and what to write in them, in English, Telugu and Hindi. */
+interface HintRule {
+  pattern: RegExp;
+  hint: string;
+  hint_te: string;
+  hint_hi: string;
+}
+
+/** Order matters: the first rule that matches wins, so "father's name" comes before "name". */
+const HINT_RULES: HintRule[] = [
+  {
+    pattern: /father|husband|guardian|తండ్రి|భర్త|पिता|पति/,
+    hint: "Write your father's or husband's name.",
+    hint_te: 'మీ తండ్రి లేదా భర్త పేరు రాయండి.',
+    hint_hi: 'अपने पिता या पति का नाम लिखें।',
+  },
+  {
+    pattern: /mother|తల్లి|माता|माँ/,
+    hint: "Write your mother's name.",
+    hint_te: 'మీ తల్లి పేరు రాయండి.',
+    hint_hi: 'अपनी माता का नाम लिखें।',
+  },
+  {
+    pattern: /name|పేరు|నామం|नाम/,
+    hint: 'Write your full name.',
+    hint_te: 'మీ పూర్తి పేరు రాయండి.',
+    hint_hi: 'अपना पूरा नाम लिखें।',
+  },
+  {
+    pattern: /address|చిరునామా|पता/,
+    hint: 'Write your full address.',
+    hint_te: 'మీ పూర్తి చిరునామా రాయండి.',
+    hint_hi: 'अपना पूरा पता लिखें।',
+  },
+  {
+    pattern: /mobile|phone|contact|cell|మొబైల్|ఫోన్|मोबाइल|फ़ोन|फोन/,
+    hint: 'Write your mobile number.',
+    hint_te: 'మీ మొబైల్ నంబర్ రాయండి.',
+    hint_hi: 'अपना मोबाइल नंबर लिखें।',
+  },
+  {
+    pattern: /e-?mail|ఇమెయిల్|ई-?मेल/,
+    hint: 'Write your email address.',
+    hint_te: 'మీ ఇమెయిల్ చిరునామా రాయండి.',
+    hint_hi: 'अपना ईमेल पता लिखें।',
+  },
+  {
+    pattern: /aadha?ar|ఆధార్|आधार/,
+    hint: 'Write the Aadhaar number from your Aadhaar card.',
+    hint_te: 'మీ ఆధార్ కార్డులోని ఆధార్ నంబర్ రాయండి.',
+    hint_hi: 'अपने आधार कार्ड का आधार नंबर लिखें।',
+  },
+  {
+    pattern: /date of birth|\bdob\b|పుట్టిన తేదీ|जन्म तिथि|जन्म तारीख/,
+    hint: 'Write your date of birth.',
+    hint_te: 'మీ పుట్టిన తేదీ రాయండి.',
+    hint_hi: 'अपनी जन्म तिथि लिखें।',
+  },
+  {
+    pattern: /consumer|service\s*(?:no|number)|connection|కన్స్యూమర్|సర్వీస్|उपभोक्ता/,
+    hint: 'Write the consumer or service number from your bill.',
+    hint_te: 'మీ బిల్లులోని కన్స్యూమర్ లేదా సర్వీస్ నంబర్ రాయండి.',
+    hint_hi: 'अपने बिल का उपभोक्ता या सर्विस नंबर लिखें।',
+  },
+  {
+    pattern: /account|ఖాతా|खाता/,
+    hint: 'Write your account number.',
+    hint_te: 'మీ ఖాతా నంబర్ రాయండి.',
+    hint_hi: 'अपना खाता नंबर लिखें।',
+  },
+  {
+    pattern: /\bifsc\b|आईएफएससी/,
+    hint: 'Write the IFSC code of your bank.',
+    hint_te: 'మీ బ్యాంకు IFSC కోడ్ రాయండి.',
+    hint_hi: 'अपने बैंक का IFSC कोड लिखें।',
+  },
+  {
+    pattern: /signature|సంతకం|हस्ताक्षर/,
+    hint: 'Put your signature here.',
+    hint_te: 'ఇక్కడ మీ సంతకం చేయండి.',
+    hint_hi: 'यहाँ अपने हस्ताक्षर करें।',
+  },
+  {
+    pattern: /photo|photograph|ఫోటో|फ़ोटो|फोटो/,
+    hint: 'Attach a recent passport-size photo.',
+    hint_te: 'ఇక్కడ పాస్‌పోర్ట్ సైజ్ ఫోటో అంటించండి.',
+    hint_hi: 'यहाँ पासपोर्ट साइज फोटो चिपकाएँ।',
+  },
+  {
+    pattern: /qualification|education|విద్యార్హత|शिक्षा|योग्यता/,
+    hint: 'Write your education qualification.',
+    hint_te: 'మీ విద్యార్హత రాయండి.',
+    hint_hi: 'अपनी शिक्षा लिखें।',
+  },
+  {
+    pattern: /occupation|వృత్తి|व्यवसाय|पेशा/,
+    hint: 'Write what work you do.',
+    hint_te: 'మీరు చేసే పని రాయండి.',
+    hint_hi: 'आप क्या काम करते हैं, लिखें।',
+  },
+  {
+    pattern: /ration|రేషన్|राशन/,
+    hint: 'Write the number from your ration card.',
+    hint_te: 'మీ రేషన్ కార్డులోని నంబర్ రాయండి.',
+    hint_hi: 'अपने राशन कार्ड का नंबर लिखें।',
+  },
+  {
+    pattern: /voter|ఓటర్|मतदाता/,
+    hint: 'Write your voter ID number.',
+    hint_te: 'మీ ఓటర్ ఐడి నంబర్ రాయండి.',
+    hint_hi: 'अपना मतदाता पहचान नंबर लिखें।',
+  },
+  {
+    pattern: /age|వయస్సు|उम्र/,
+    hint: 'Write your age in years.',
+    hint_te: 'మీ వయస్సు సంవత్సరాలలో రాయండి.',
+    hint_hi: 'अपनी उम्र सालों में लिखें।',
+  },
+];
+
+function hintsForLabel(label: string): Pick<FormField, 'hint' | 'hint_te' | 'hint_hi'> {
+  for (const rule of HINT_RULES) {
+    if (rule.pattern.test(label.toLowerCase())) {
+      return { hint: rule.hint, hint_te: rule.hint_te, hint_hi: rule.hint_hi };
+    }
+  }
+  // Unknown box: the app shows a simple line in the chosen language.
+  return { hint: '', hint_te: '', hint_hi: '' };
+}
+
+function extractFormFields(text: string): FormField[] {
+  const seen = new Set<string>();
+  const out: FormField[] = [];
+  for (const match of text.matchAll(BLANK_FIELD)) {
+    const label = (match[1] ?? '').replace(/^\s*[-*\u2022\d.)]+\s*/, '').trim();
+    if (!label || seen.has(label.toLowerCase())) continue;
+    seen.add(label.toLowerCase());
+    out.push({ label, ...hintsForLabel(label) });
+    if (out.length >= 30) break;
+  }
+  return out;
+}
+
 function missingList(fields: ExtractionFields): ExtractionResult['missing'] {
   const missing: ExtractionResult['missing'] = [];
-  for (const [name, value] of Object.entries(fields) as [keyof ExtractionFields, unknown][]) {
+  for (const name of EXTRACTION_FIELDS) {
+    const value = fields[name];
     if (value === null || (Array.isArray(value) && value.length === 0)) missing.push(name);
   }
   return missing;

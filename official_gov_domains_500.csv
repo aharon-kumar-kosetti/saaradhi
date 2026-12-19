@@ -1,0 +1,501 @@
+domain,department,category,jurisdiction,helpline,last_verified
+delhijalboard.delhi.gov.in,Delhi Jal Board,Utilities,Delhi,1916,2026-12-18
+bglgas.com,Bhagyanagar Gas Limited (AP/TS),Utilities,Telangana,1800-425-5654,2026-12-18
+godavarigas.in,Godavari Gas Pvt Ltd (East/West Godavari),Utilities,Andhra Pradesh,1800-425-9991,2026-12-18
+ap.gov.in,Government of Andhra Pradesh,State Portal,Andhra Pradesh,1902,2026-12-18
+telangana.gov.in,Government of Telangana,State Portal,Telangana,1800-425-1110,2026-12-18
+apepdcl.in,Eastern Power Distribution Company of AP (APEPDCL),Utilities,Andhra Pradesh,1912,2026-12-18
+apeasternpower.com,APEPDCL Consumer Portal,Utilities,Andhra Pradesh,1912,2026-12-18
+apspdcl.in,Southern Power Distribution Company of AP (APSPDCL),Utilities,Andhra Pradesh,1912,2026-12-18
+apcpdcl.in,Central Power Distribution Company of AP (APCPDCL),Utilities,Andhra Pradesh,1912,2026-12-18
+aptransco.co.in,Transmission Corporation of Andhra Pradesh,Utilities,Andhra Pradesh,1912,2026-12-18
+apgenco.gov.in,AP Power Generation Corporation,Utilities,Andhra Pradesh,1912,2026-12-18
+aperc.gov.in,AP Electricity Regulatory Commission,Utilities,Andhra Pradesh,040-23397381,2026-12-18
+tgsouthernpower.org,Southern Power Distribution Company of Telangana (TGSPDCL),Utilities,Telangana,1912,2026-12-18
+tssouthernpower.com,Telangana Southern Power Portal,Utilities,Telangana,1912,2026-12-18
+tgnpdcl.com,Northern Power Distribution Company of Telangana (TGNPDCL),Utilities,Telangana,1912,2026-12-18
+tsnpdcl.in,Telangana Northern Power Portal,Utilities,Telangana,1912,2026-12-18
+tstransco.in,Transmission Corporation of Telangana,Utilities,Telangana,1912,2026-12-18
+tgerc.telangana.gov.in,Telangana Electricity Regulatory Commission,Utilities,Telangana,040-23397625,2026-12-18
+ap.meeseva.gov.in,MeeSeva Andhra Pradesh,Citizen Services,Andhra Pradesh,1100,2026-12-18
+ts.meeseva.telangana.gov.in,MeeSeva Telangana,Citizen Services,Telangana,1800-425-1110,2026-12-18
+gramawardsachivalayam.ap.gov.in,AP Grama & Ward Sachivalayam,Citizen Services,Andhra Pradesh,1902,2026-12-18
+ysraarogyasri.ap.gov.in,Dr. NTR Vaidya Seva / AP Aarogyasri,Health & Insurance,Andhra Pradesh,104,2026-12-18
+aarogyasri.telangana.gov.in,Aarogyasri Health Care Trust Telangana,Health & Insurance,Telangana,104,2026-12-18
+aptransport.org,Andhra Pradesh Transport Department,Transport,Andhra Pradesh,0866-2576201,2026-12-18
+transport.telangana.gov.in,Telangana Transport Department,Transport,Telangana,040-23370081,2026-12-18
+echallan.tspolice.gov.in,Telangana Police e-Challan,Law Enforcement,Telangana,100,2026-12-18
+citizen.appolice.gov.in,Andhra Pradesh Police Citizen Portal,Law Enforcement,Andhra Pradesh,100,2026-12-18
+tspolice.gov.in,Telangana State Police,Law Enforcement,Telangana,100,2026-12-18
+appolice.gov.in,Andhra Pradesh Police,Law Enforcement,Andhra Pradesh,100,2026-12-18
+meebhoomi.ap.gov.in,Meebhoomi AP Land Records,Land & Revenue,Andhra Pradesh,1902,2026-12-18
+registration.ap.gov.in,AP Registration & Stamps (IGRS),Land & Revenue,Andhra Pradesh,1902,2026-12-18
+dharani.telangana.gov.in,Telangana Land Records Portal (Dharani/Bhu Bharati),Land & Revenue,Telangana,1800-425-1110,2026-12-18
+registration.telangana.gov.in,Telangana Registration & Stamps,Land & Revenue,Telangana,1800-425-1110,2026-12-18
+epdsap.ap.gov.in,AP Civil Supplies & Ration Card (ePDS),Welfare,Andhra Pradesh,1967,2026-12-18
+epds.telangana.gov.in,Telangana Civil Supplies & Ration Card,Welfare,Telangana,1967,2026-12-18
+jnanabhumi.ap.gov.in,Jnanabhumi AP Scholarships,Education,Andhra Pradesh,1902,2026-12-18
+telanganaepass.cgg.gov.in,Telangana ePASS Scholarships,Education,Telangana,040-23390228,2026-12-18
+sspensions.ap.gov.in,AP Social Security Pensions,Welfare,Andhra Pradesh,1902,2026-12-18
+aasara.telangana.gov.in,Telangana Aasara Pensions,Welfare,Telangana,1800-425-1110,2026-12-18
+hyderabadwater.gov.in,Hyderabad Metropolitan Water Supply (HMWS&SB),Utilities,Telangana,155313,2026-12-18
+ghmc.gov.in,Greater Hyderabad Municipal Corporation,Municipal,Telangana,040-21111111,2026-12-18
+gvmc.gov.in,Greater Visakhapatnam Municipal Corporation,Municipal,Andhra Pradesh,1800-425-00009,2026-12-18
+cdma.ap.gov.in,AP Commissioner & Director of Municipal Admin,Municipal,Andhra Pradesh,1902,2026-12-18
+cdma.telangana.gov.in,Telangana Municipal Administration,Municipal,Telangana,1800-425-1110,2026-12-18
+apct.gov.in,AP Commercial Taxes Department,Tax & Finance,Andhra Pradesh,1800-425-3787,2026-12-18
+tgct.gov.in,Telangana Commercial Taxes Department,Tax & Finance,Telangana,1800-425-3787,2026-12-18
+apsrtc.ap.gov.in,AP State Road Transport Corporation,Transport,Andhra Pradesh,0866-2570005,2026-12-18
+tgsrtc.telangana.gov.in,Telangana State Road Transport Corporation,Transport,Telangana,040-69440000,2026-12-18
+apsche.ap.gov.in,AP State Council of Higher Education,Education,Andhra Pradesh,08645-274410,2026-12-18
+tsche.ac.in,Telangana State Council of Higher Education,Education,Telangana,040-23331117,2026-12-18
+bse.ap.gov.in,Board of Secondary Education AP,Education,Andhra Pradesh,0866-2974540,2026-12-18
+bse.telangana.gov.in,Board of Secondary Education Telangana,Education,Telangana,040-23230942,2026-12-18
+bieap.apcfss.in,Board of Intermediate Education AP,Education,Andhra Pradesh,0866-2974130,2026-12-18
+tgbie.cgg.gov.in,Telangana Board of Intermediate Education,Education,Telangana,040-24655027,2026-12-18
+psc.ap.gov.in,Andhra Pradesh Public Service Commission,Recruitment,Andhra Pradesh,0866-2527820,2026-12-18
+tspsc.gov.in,Telangana State Public Service Commission,Recruitment,Telangana,040-22445566,2026-12-18
+aphc.gov.in,High Court of Andhra Pradesh,Judiciary,Andhra Pradesh,0863-2372613,2026-12-18
+tshc.gov.in,High Court for the State of Telangana,Judiciary,Telangana,040-23688320,2026-12-18
+cfms.ap.gov.in,AP Comprehensive Financial Management System,Tax & Finance,Andhra Pradesh,1902,2026-12-18
+treasury.telangana.gov.in,Telangana Directorate of Treasuries,Tax & Finance,Telangana,040-24756055,2026-12-18
+hmfw.ap.gov.in,"AP Health, Medical & Family Welfare",Health & Insurance,Andhra Pradesh,104,2026-12-18
+health.telangana.gov.in,Telangana Health & Family Welfare,Health & Insurance,Telangana,104,2026-12-18
+apagrisnet.gov.in,AP Agriculture Department,Agriculture,Andhra Pradesh,155251,2026-12-18
+agri.telangana.gov.in,Telangana Agriculture Department,Agriculture,Telangana,1800-425-1110,2026-12-18
+irrigationap.cgg.gov.in,AP Water Resources Department,Utilities,Andhra Pradesh,1902,2026-12-18
+irrigation.telangana.gov.in,Telangana Irrigation & CAD,Utilities,Telangana,1800-425-1110,2026-12-18
+apindustries.gov.in,AP Industries & Commerce,Citizen Services,Andhra Pradesh,1902,2026-12-18
+tsipass.telangana.gov.in,Telangana TS-iPASS Industrial Approvals,Citizen Services,Telangana,040-23441636,2026-12-18
+apforests.gov.in,AP Forest Department,Environment,Andhra Pradesh,1800-425-5909,2026-12-18
+forests.telangana.gov.in,Telangana Forest Department,Environment,Telangana,1800-425-5364,2026-12-18
+aptourism.gov.in,Andhra Pradesh Tourism,Citizen Services,Andhra Pradesh,1800-425-45454,2026-12-18
+tourism.telangana.gov.in,Telangana Tourism,Citizen Services,Telangana,1800-425-46464,2026-12-18
+apendowments.gov.in,AP Endowments Department,Citizen Services,Andhra Pradesh,1902,2026-12-18
+tirupatibalaji.ap.gov.in,Tirumala Tirupati Devasthanams (TTD),Citizen Services,Andhra Pradesh,155257,2026-12-18
+india.gov.in,National Portal of India,Central Portal,Central,1800-11-1555,2026-12-18
+mygov.in,MyGov Citizen Engagement Platform,Central Portal,Central,1800-11-7800,2026-12-18
+digitalindia.gov.in,Digital India Programme,Central Portal,Central,1800-11-1555,2026-12-18
+pmindia.gov.in,Prime Minister's Office,Central Portal,Central,011-23012312,2026-12-18
+presidentofindia.nic.in,President of India,Central Portal,Central,011-23015321,2026-12-18
+vicepresidentofindia.nic.in,Vice President of India,Central Portal,Central,011-23016422,2026-12-18
+sansad.in,Parliament of India,Central Portal,Central,011-23034292,2026-12-18
+cabsec.gov.in,Cabinet Secretariat,Central Portal,Central,011-23016696,2026-12-18
+niti.gov.in,NITI Aayog,Central Portal,Central,011-23096620,2026-12-18
+meity.gov.in,Ministry of Electronics & IT,Central Ministry,Central,011-24369191,2026-12-18
+mha.gov.in,Ministry of Home Affairs,Central Ministry,Central,011-23092462,2026-12-18
+finmin.nic.in,Ministry of Finance,Tax & Finance,Central,011-23092611,2026-12-18
+dea.gov.in,Department of Economic Affairs,Tax & Finance,Central,011-23092611,2026-12-18
+doe.gov.in,Department of Expenditure,Tax & Finance,Central,011-23092929,2026-12-18
+dor.gov.in,Department of Revenue,Tax & Finance,Central,011-23092653,2026-12-18
+financialservices.gov.in,Department of Financial Services,Tax & Finance,Central,011-23748787,2026-12-18
+mohfw.gov.in,Ministry of Health & Family Welfare,Health & Insurance,Central,1075,2026-12-18
+education.gov.in,Ministry of Education,Education,Central,011-23386451,2026-12-18
+morth.nic.in,Ministry of Road Transport & Highways,Transport,Central,1033,2026-12-18
+powermin.gov.in,Ministry of Power,Utilities,Central,1912,2026-12-18
+mnre.gov.in,Ministry of New & Renewable Energy,Utilities,Central,1800-180-3333,2026-12-18
+agriwelfare.gov.in,Ministry of Agriculture & Farmers Welfare,Agriculture,Central,1800-180-1551,2026-12-18
+labour.gov.in,Ministry of Labour & Employment,Welfare,Central,14434,2026-12-18
+rural.nic.in,Ministry of Rural Development,Welfare,Central,011-23382230,2026-12-18
+mohua.gov.in,Ministry of Housing & Urban Affairs,Citizen Services,Central,011-23062377,2026-12-18
+mea.gov.in,Ministry of External Affairs,Identity & Travel,Central,1800-258-1800,2026-12-18
+mod.gov.in,Ministry of Defence,Central Ministry,Central,011-23012380,2026-12-18
+lawmin.gov.in,Ministry of Law & Justice,Judiciary,Central,011-23384777,2026-12-18
+mca.gov.in,Ministry of Corporate Affairs,Tax & Finance,Central,0124-4832500,2026-12-18
+commerce.gov.in,Ministry of Commerce & Industry,Central Ministry,Central,011-23062261,2026-12-18
+consumeraffairs.nic.in,Department of Consumer Affairs,Consumer,Central,1915,2026-12-18
+dfpd.gov.in,Department of Food & Public Distribution,Welfare,Central,1967,2026-12-18
+wcd.nic.in,Ministry of Women & Child Development,Welfare,Central,181,2026-12-18
+socialjustice.gov.in,Ministry of Social Justice & Empowerment,Welfare,Central,14566,2026-12-18
+tribal.nic.in,Ministry of Tribal Affairs,Welfare,Central,011-23388482,2026-12-18
+minorityaffairs.gov.in,Ministry of Minority Affairs,Welfare,Central,1800-11-2001,2026-12-18
+msme.gov.in,Ministry of MSME,Citizen Services,Central,1800-11-1955,2026-12-18
+msde.gov.in,Ministry of Skill Development,Education,Central,1800-123-9626,2026-12-18
+moef.gov.in,"Ministry of Environment, Forest & Climate Change",Environment,Central,011-20819263,2026-12-18
+jalshakti-dowr.gov.in,Ministry of Jal Shakti,Utilities,Central,011-23710305,2026-12-18
+mopng.gov.in,Ministry of Petroleum & Natural Gas,Utilities,Central,1800-233-3555,2026-12-18
+coal.nic.in,Ministry of Coal,Central Ministry,Central,011-23384884,2026-12-18
+mines.gov.in,Ministry of Mines,Central Ministry,Central,011-23385173,2026-12-18
+steel.gov.in,Ministry of Steel,Central Ministry,Central,011-23063489,2026-12-18
+texmin.nic.in,Ministry of Textiles,Central Ministry,Central,011-23061769,2026-12-18
+civilaviation.gov.in,Ministry of Civil Aviation,Transport,Central,011-24610358,2026-12-18
+shipmin.gov.in,"Ministry of Ports, Shipping & Waterways",Transport,Central,011-23714938,2026-12-18
+mib.gov.in,Ministry of Information & Broadcasting,Central Ministry,Central,011-23382639,2026-12-18
+pib.gov.in,Press Information Bureau,Central Portal,Central,011-23389338,2026-12-18
+ayush.gov.in,Ministry of Ayush,Health & Insurance,Central,14443,2026-12-18
+dst.gov.in,Department of Science & Technology,Central Ministry,Central,011-26590200,2026-12-18
+dbtindia.gov.in,Department of Biotechnology,Central Ministry,Central,011-24362950,2026-12-18
+isro.gov.in,Indian Space Research Organisation,Central Portal,Central,080-22172294,2026-12-18
+drdo.gov.in,Defence Research & Development Organisation,Central Portal,Central,011-23011519,2026-12-18
+dae.gov.in,Department of Atomic Energy,Central Ministry,Central,022-22022543,2026-12-18
+dopt.gov.in,Department of Personnel & Training,Central Ministry,Central,011-23094848,2026-12-18
+darpg.gov.in,Dept of Administrative Reforms & Public Grievances,Citizen Services,Central,1800-11-1555,2026-12-18
+mospi.gov.in,Ministry of Statistics & Programme Implementation,Central Ministry,Central,011-23742150,2026-12-18
+mofpi.gov.in,Ministry of Food Processing Industries,Central Ministry,Central,011-26493225,2026-12-18
+dof.gov.in,Department of Fisheries,Agriculture,Central,011-23382608,2026-12-18
+dahd.nic.in,Dept of Animal Husbandry & Dairying,Agriculture,Central,011-23382608,2026-12-18
+cooperation.gov.in,Ministry of Cooperation,Central Ministry,Central,011-20849010,2026-12-18
+yas.nic.in,Ministry of Youth Affairs & Sports,Central Ministry,Central,011-23382897,2026-12-18
+indiaculture.gov.in,Ministry of Culture,Central Ministry,Central,011-23386995,2026-12-18
+tourism.gov.in,Ministry of Tourism,Central Ministry,Central,1800-11-1363,2026-12-18
+panchayat.gov.in,Ministry of Panchayati Raj,Welfare,Central,011-23389008,2026-12-18
+mdoner.gov.in,Ministry of Development of North Eastern Region,Central Ministry,Central,011-23022020,2026-12-18
+chemicals.gov.in,Department of Chemicals & Petrochemicals,Central Ministry,Central,011-23382467,2026-12-18
+fert.nic.in,Department of Fertilizers,Agriculture,Central,011-23381275,2026-12-18
+pharmaceuticals.gov.in,Department of Pharmaceuticals,Health & Insurance,Central,011-23381573,2026-12-18
+heavyindustries.gov.in,Ministry of Heavy Industries,Central Ministry,Central,011-23063633,2026-12-18
+dot.gov.in,Department of Telecommunications,Telecom,Central,1800-11-0420,2026-12-18
+trai.gov.in,Telecom Regulatory Authority of India (TRAI),Telecom,Central,011-23236308,2026-12-18
+sancharsaathi.gov.in,Sanchar Saathi Telecom Fraud Portal,Telecom,Central,1930,2026-12-18
+ceir.gov.in,Central Equipment Identity Register (CEIR),Telecom,Central,14422,2026-12-18
+tafcop.sancharsaathi.gov.in,TAFCOP Mobile Connection Check,Telecom,Central,1930,2026-12-18
+bsnl.co.in,Bharat Sanchar Nigam Limited (BSNL),Telecom,Central,1800-180-1503,2026-12-18
+mtnl.in,Mahanagar Telephone Nigam Limited,Telecom,Central,1500,2026-12-18
+nic.in,National Informatics Centre,Central Portal,Central,1800-11-1555,2026-12-18
+data.gov.in,Open Government Data Platform India,Central Portal,Central,1800-11-1555,2026-12-18
+services.india.gov.in,National Government Services Portal,Citizen Services,Central,1800-11-1555,2026-12-18
+incometax.gov.in,Income Tax Department e-Filing Portal,Tax & Finance,Central,1800-103-0025,2026-12-18
+incometaxindia.gov.in,Income Tax Department Official Portal,Tax & Finance,Central,1800-180-1961,2026-12-18
+eportal.incometax.gov.in,Income Tax e-Filing Login,Tax & Finance,Central,1800-103-0025,2026-12-18
+tdscpc.gov.in,TRACES TDS Reconciliation Portal,Tax & Finance,Central,1800-103-0344,2026-12-18
+gst.gov.in,Goods and Services Tax (GST) Portal,Tax & Finance,Central,1800-103-4786,2026-12-18
+ewaybillgst.gov.in,GST e-Way Bill System,Tax & Finance,Central,1800-103-4786,2026-12-18
+einvoice1.gst.gov.in,GST e-Invoice Portal,Tax & Finance,Central,1800-103-4786,2026-12-18
+cbic.gov.in,Central Board of Indirect Taxes & Customs,Tax & Finance,Central,1800-120-0232,2026-12-18
+icegate.gov.in,Indian Customs EDI Gateway,Tax & Finance,Central,1800-3010-1000,2026-12-18
+onlineservices.nsdl.com,Protean / NSDL PAN Services,Tax & Finance,Central,020-27218080,2026-12-18
+protean-tinpan.com,Protean TIN-PAN Portal,Tax & Finance,Central,020-27218080,2026-12-18
+pan.utiitsl.com,UTIITSL PAN Services,Tax & Finance,Central,033-40802999,2026-12-18
+rbi.org.in,Reserve Bank of India,Tax & Finance,Central,14448,2026-12-18
+cms.rbi.org.in,RBI Complaint Management System (Ombudsman),Tax & Finance,Central,14448,2026-12-18
+sachet.rbi.org.in,RBI Sachet Fraud Reporting Portal,Tax & Finance,Central,14448,2026-12-18
+udgam.rbi.org.in,RBI UDGAM Unclaimed Deposits Portal,Tax & Finance,Central,14448,2026-12-18
+sebi.gov.in,Securities and Exchange Board of India,Tax & Finance,Central,1800-266-7575,2026-12-18
+scores.sebi.gov.in,SEBI SCORES Investor Grievance Portal,Tax & Finance,Central,1800-266-7575,2026-12-18
+irdai.gov.in,Insurance Regulatory & Development Authority,Health & Insurance,Central,155255,2026-12-18
+bimabharosa.irdai.gov.in,IRDAI Bima Bharosa Grievance Portal,Health & Insurance,Central,155255,2026-12-18
+pfrda.org.in,Pension Fund Regulatory & Development Authority,Tax & Finance,Central,1800-110-708,2026-12-18
+enps.nsdl.com,National Pension System (eNPS),Tax & Finance,Central,1800-222-080,2026-12-18
+npci.org.in,National Payments Corporation of India,Tax & Finance,Central,1800-120-1740,2026-12-18
+bhimupi.org.in,BHIM UPI Official Portal,Tax & Finance,Central,1800-120-1740,2026-12-18
+epfindia.gov.in,Employees' Provident Fund Organisation (EPFO),Welfare,Central,14470,2026-12-18
+unifiedportal-mem.epfindia.gov.in,EPFO Member e-Sewa Portal,Welfare,Central,14470,2026-12-18
+passbook.epfindia.gov.in,EPFO Member Passbook,Welfare,Central,14470,2026-12-18
+esic.gov.in,Employees' State Insurance Corporation (ESIC),Health & Insurance,Central,1800-11-2526,2026-12-18
+licindia.in,Life Insurance Corporation of India (LIC),Health & Insurance,Central,022-68276827,2026-12-18
+newindia.co.in,The New India Assurance Co. Ltd.,Health & Insurance,Central,1800-209-1415,2026-12-18
+orientalinsurance.org.in,The Oriental Insurance Company,Health & Insurance,Central,1800-118-485,2026-12-18
+uiic.co.in,United India Insurance Company,Health & Insurance,Central,1800-425-33333,2026-12-18
+nationalinsurance.nic.co.in,National Insurance Company,Health & Insurance,Central,1800-345-0330,2026-12-18
+aicofindia.com,Agriculture Insurance Company of India,Agriculture,Central,1800-116-515,2026-12-18
+sbi.co.in,State Bank of India,Banking,Central,1800-1234,2026-12-18
+onlinesbi.sbi,State Bank of India Internet Banking,Banking,Central,1800-1234,2026-12-18
+pnbindia.in,Punjab National Bank,Banking,Central,1800-180-2222,2026-12-18
+bankofbaroda.in,Bank of Baroda,Banking,Central,1800-5700,2026-12-18
+canarabank.com,Canara Bank,Banking,Central,1800-1030,2026-12-18
+unionbankofindia.co.in,Union Bank of India,Banking,Central,1800-222-244,2026-12-18
+indianbank.in,Indian Bank,Banking,Central,1800-425-00000,2026-12-18
+bankofindia.co.in,Bank of India,Banking,Central,1800-103-1906,2026-12-18
+centralbankofindia.co.in,Central Bank of India,Banking,Central,1800-3030,2026-12-18
+iob.in,Indian Overseas Bank,Banking,Central,1800-890-4445,2026-12-18
+ucobank.com,UCO Bank,Banking,Central,1800-103-0123,2026-12-18
+bankofmaharashtra.in,Bank of Maharashtra,Banking,Central,1800-233-4526,2026-12-18
+punjabandsindbank.co.in,Punjab & Sind Bank,Banking,Central,1800-419-8300,2026-12-18
+indiapost.gov.in,India Post,Citizen Services,Central,1800-266-6868,2026-12-18
+ippbonline.com,India Post Payments Bank,Banking,Central,155299,2026-12-18
+nabard.org,NABARD,Banking,Central,022-26539895,2026-12-18
+sidbi.in,SIDBI,Banking,Central,1800-22-6753,2026-12-18
+nhb.org.in,National Housing Bank,Banking,Central,1800-11-3377,2026-12-18
+dicgc.org.in,Deposit Insurance & Credit Guarantee Corp,Banking,Central,1800-22-1199,2026-12-18
+jansamarth.in,JanSamarth Credit-Linked Govt Schemes,Tax & Finance,Central,1800-571-2345,2026-12-18
+mudra.org.in,Pradhan Mantri MUDRA Yojana,Tax & Finance,Central,1800-180-1111,2026-12-18
+pmjdy.gov.in,Pradhan Mantri Jan Dhan Yojana,Welfare,Central,1800-11-0001,2026-12-18
+jansuraksha.gov.in,Jan Suraksha (PMSBY / PMJJBY / APY),Health & Insurance,Central,1800-180-1111,2026-12-18
+bharatkosh.gov.in,Bharat Kosh Non-Tax Receipt Portal,Tax & Finance,Central,011-24665534,2026-12-18
+gem.gov.in,Government e-Marketplace (GeM),Citizen Services,Central,1800-419-3436,2026-12-18
+eprocure.gov.in,Central Public Procurement Portal,Citizen Services,Central,0120-4001002,2026-12-18
+cag.gov.in,Comptroller & Auditor General of India,Central Portal,Central,011-23509240,2026-12-18
+cgda.nic.in,Controller General of Defence Accounts,Tax & Finance,Central,011-25665500,2026-12-18
+sparsh.defencepension.gov.in,SPARSH Defence Pension Portal,Welfare,Central,1800-180-5325,2026-12-18
+jeevanpramaan.gov.in,Jeevan Pramaan Digital Life Certificate,Welfare,Central,1800-11-1555,2026-12-18
+pensionersportal.gov.in,Central Pensioners Portal,Welfare,Central,1800-11-1960,2026-12-18
+uidai.gov.in,Unique Identification Authority of India (Aadhaar),Identity,Central,1947,2026-12-18
+myaadhaar.uidai.gov.in,myAadhaar Citizen Portal,Identity,Central,1947,2026-12-18
+digilocker.gov.in,DigiLocker Digital Document Wallet,Identity,Central,1800-11-1555,2026-12-18
+umang.gov.in,UMANG Unified Mobile App for Governance,Citizen Services,Central,1800-11-5246,2026-12-18
+passportindia.gov.in,Passport Seva Portal,Identity & Travel,Central,1800-258-1800,2026-12-18
+indianvisaonline.gov.in,Indian Visa Online Portal,Identity & Travel,Central,011-24300666,2026-12-18
+boi.gov.in,Bureau of Immigration India,Identity & Travel,Central,011-26711443,2026-12-18
+eci.gov.in,Election Commission of India,Identity,Central,1950,2026-12-18
+voters.eci.gov.in,Voters' Service Portal (ECI),Identity,Central,1950,2026-12-18
+crsorgi.gov.in,Civil Registration System (Birth & Death),Identity,Central,011-23438284,2026-12-18
+censusindia.gov.in,Office of the Registrar General & Census,Identity,Central,011-23438284,2026-12-18
+pmjay.gov.in,Ayushman Bharat PM-JAY,Health & Insurance,Central,14555,2026-12-18
+nha.gov.in,National Health Authority,Health & Insurance,Central,14555,2026-12-18
+beneficiary.nha.gov.in,PM-JAY Beneficiary Portal,Health & Insurance,Central,14555,2026-12-18
+abdm.gov.in,Ayushman Bharat Digital Mission,Health & Insurance,Central,1800-11-4477,2026-12-18
+abha.abdm.gov.in,ABHA Health ID Portal,Health & Insurance,Central,1800-11-4477,2026-12-18
+cowin.gov.in,CoWIN Vaccination Portal,Health & Insurance,Central,1075,2026-12-18
+esanjeevani.mohfw.gov.in,eSanjeevani National Telemedicine,Health & Insurance,Central,104,2026-12-18
+ors.gov.in,Online Registration System (Govt Hospitals),Health & Insurance,Central,104,2026-12-18
+cghs.gov.in,Central Government Health Scheme,Health & Insurance,Central,1800-208-8900,2026-12-18
+nhm.gov.in,National Health Mission,Health & Insurance,Central,104,2026-12-18
+icmr.gov.in,Indian Council of Medical Research,Health & Insurance,Central,011-26588895,2026-12-18
+aiims.edu,All India Institute of Medical Sciences (AIIMS),Health & Insurance,Central,011-26588500,2026-12-18
+fssai.gov.in,Food Safety & Standards Authority of India,Health & Insurance,Central,1800-11-2100,2026-12-18
+cdsco.gov.in,Central Drugs Standard Control Organisation,Health & Insurance,Central,1800-11-1454,2026-12-18
+eraktkosh.mohfw.gov.in,e-RaktKosh Blood Bank Portal,Health & Insurance,Central,104,2026-12-18
+pmkisan.gov.in,PM-KISAN Samman Nidhi,Welfare,Central,155261,2026-12-18
+pmfby.gov.in,Pradhan Mantri Fasal Bima Yojana,Agriculture,Central,14447,2026-12-18
+enam.gov.in,National Agriculture Market (e-NAM),Agriculture,Central,1800-270-0224,2026-12-18
+mkisan.gov.in,mKisan Farmer Portal,Agriculture,Central,1800-180-1551,2026-12-18
+soilhealth.dac.gov.in,Soil Health Card Portal,Agriculture,Central,1800-180-1551,2026-12-18
+nfsa.gov.in,National Food Security Portal (Ration Card),Welfare,Central,1967,2026-12-18
+pmaymis.gov.in,PM Awas Yojana - Urban,Welfare,Central,1800-11-6163,2026-12-18
+pmayg.nic.in,PM Awas Yojana - Gramin,Welfare,Central,1800-11-6446,2026-12-18
+nrega.nic.in,MGNREGA Rural Employment Portal,Welfare,Central,1800-11-0707,2026-12-18
+nsap.nic.in,National Social Assistance Programme,Welfare,Central,011-23382230,2026-12-18
+eshram.gov.in,e-Shram Unorganised Workers Portal,Welfare,Central,14434,2026-12-18
+ncs.gov.in,National Career Service Portal,Welfare,Central,1514,2026-12-18
+udyamregistration.gov.in,Udyam MSME Registration Portal,Citizen Services,Central,1800-11-1955,2026-12-18
+pmvishwakarma.gov.in,PM Vishwakarma Scheme,Welfare,Central,1800-267-7777,2026-12-18
+pmsvanidhi.mohua.gov.in,PM SVANidhi Street Vendors Scheme,Welfare,Central,1800-11-1979,2026-12-18
+pmuy.gov.in,Pradhan Mantri Ujjwala Yojana,Welfare,Central,1800-266-6696,2026-12-18
+pmsuryaghar.gov.in,PM Surya Ghar Muft Bijli Yojana,Utilities,Central,15555,2026-12-18
+scholarships.gov.in,National Scholarship Portal (NSP),Education,Central,0120-6619540,2026-12-18
+swavlambancard.gov.in,Unique Disability ID (UDID) Portal,Welfare,Central,1800-11-4515,2026-12-18
+poshantracker.in,Poshan Tracker Nutrition Portal,Welfare,Central,14408,2026-12-18
+missionvatsalya.wcd.gov.in,Mission Vatsalya Child Protection,Welfare,Central,1098,2026-12-18
+dbtbharat.gov.in,Direct Benefit Transfer (DBT) Bharat,Welfare,Central,1800-11-1555,2026-12-18
+myscheme.gov.in,myScheme National Scheme Discovery,Welfare,Central,1800-11-1555,2026-12-18
+csc.gov.in,Common Services Centres (CSC),Citizen Services,Central,14599,2026-12-18
+digitalseva.csc.gov.in,CSC Digital Seva Portal,Citizen Services,Central,14599,2026-12-18
+parivahan.gov.in,Parivahan Sewa (MoRTH),Transport,Central,0120-4925505,2026-12-18
+echallan.parivahan.gov.in,National e-Challan Traffic Portal,Transport,Central,0120-4925505,2026-12-18
+vahan.parivahan.gov.in,Vahan Vehicle Registration Portal,Transport,Central,0120-4925505,2026-12-18
+sarathi.parivahan.gov.in,Sarathi Driving Licence Portal,Transport,Central,0120-4925505,2026-12-18
+irctc.co.in,IRCTC Railway Ticketing,Transport,Central,14646,2026-12-18
+indianrailways.gov.in,Ministry of Railways,Transport,Central,139,2026-12-18
+indianrail.gov.in,Indian Railways Passenger Enquiry,Transport,Central,139,2026-12-18
+enquiry.indianrail.gov.in,NTES Train Running Status,Transport,Central,139,2026-12-18
+railmadad.indianrailways.gov.in,RailMadad Passenger Grievance,Transport,Central,139,2026-12-18
+nhai.gov.in,National Highways Authority of India,Transport,Central,1033,2026-12-18
+ihmcl.co.in,IHMCL FASTag Official Portal,Transport,Central,1033,2026-12-18
+dgca.gov.in,Directorate General of Civil Aviation,Transport,Central,011-24622495,2026-12-18
+aai.aero,Airports Authority of India,Transport,Central,011-24632950,2026-12-18
+airsewa.gov.in,AirSewa Aviation Grievance Portal,Transport,Central,1800-11-0466,2026-12-18
+mylpg.in,MyLPG.in Gas Subsidy & Booking,Utilities,Central,1800-233-3555,2026-12-18
+iocl.com,Indian Oil Corporation (Indane),Utilities,Central,1800-233-3555,2026-12-18
+cx.indianoil.in,IndianOil Customer Portal,Utilities,Central,1800-233-3555,2026-12-18
+bharatpetroleum.in,Bharat Petroleum (Bharatgas),Utilities,Central,1800-22-4344,2026-12-18
+ebharatgas.com,e-Bharatgas Consumer Portal,Utilities,Central,1800-22-4344,2026-12-18
+hindustanpetroleum.com,Hindustan Petroleum (HP Gas),Utilities,Central,1800-233-3555,2026-12-18
+myhpgas.in,myHPgas Consumer Portal,Utilities,Central,1800-233-3555,2026-12-18
+gailonline.com,GAIL (India) Limited,Utilities,Central,1800-11-4245,2026-12-18
+ntpc.co.in,NTPC Limited,Utilities,Central,011-24360100,2026-12-18
+powergrid.in,Power Grid Corporation of India,Utilities,Central,0124-2571700,2026-12-18
+ongcindia.com,Oil & Natural Gas Corporation,Utilities,Central,011-26750998,2026-12-18
+coalindia.in,Coal India Limited,Utilities,Central,033-23245555,2026-12-18
+bhel.com,Bharat Heavy Electricals Limited,Central Portal,Central,011-66337000,2026-12-18
+sail.co.in,Steel Authority of India Limited,Central Portal,Central,011-24367481,2026-12-18
+cercind.gov.in,Central Electricity Regulatory Commission,Utilities,Central,011-23353503,2026-12-18
+cea.nic.in,Central Electricity Authority,Utilities,Central,011-26732200,2026-12-18
+beeindia.gov.in,Bureau of Energy Efficiency,Utilities,Central,011-26766700,2026-12-18
+cybercrime.gov.in,National Cyber Crime Reporting Portal,Law Enforcement,Central,1930,2026-12-18
+i4c.mha.gov.in,Indian Cyber Crime Coordination Centre (I4C),Law Enforcement,Central,1930,2026-12-18
+cert-in.org.in,Indian Computer Emergency Response Team,Law Enforcement,Central,1800-11-4949,2026-12-18
+ecourts.gov.in,eCourts Services India,Judiciary,Central,011-23072149,2026-12-18
+services.ecourts.gov.in,eCourts Case Status & Orders,Judiciary,Central,011-23072149,2026-12-18
+sci.gov.in,Supreme Court of India,Judiciary,Central,011-23388922,2026-12-18
+nalsa.gov.in,National Legal Services Authority,Judiciary,Central,15100,2026-12-18
+doj.gov.in,Department of Justice,Judiciary,Central,011-23383037,2026-12-18
+indiacode.nic.in,India Code Central Acts Repository,Judiciary,Central,011-23384777,2026-12-18
+consumerhelpline.gov.in,National Consumer Helpline,Consumer,Central,1915,2026-12-18
+edaakhil.nic.in,e-Daakhil Consumer Commission Filing,Consumer,Central,1915,2026-12-18
+ncdrc.nic.in,National Consumer Disputes Redressal Commission,Consumer,Central,011-24608801,2026-12-18
+pgportal.gov.in,CPGRAMS Public Grievances Portal,Citizen Services,Central,1800-11-1555,2026-12-18
+rtionline.gov.in,RTI Online Portal,Citizen Services,Central,011-24622461,2026-12-18
+cic.gov.in,Central Information Commission,Citizen Services,Central,011-26186535,2026-12-18
+cvc.gov.in,Central Vigilance Commission,Law Enforcement,Central,011-24600200,2026-12-18
+cbi.gov.in,Central Bureau of Investigation,Law Enforcement,Central,011-24362200,2026-12-18
+nia.gov.in,National Investigation Agency,Law Enforcement,Central,011-24368800,2026-12-18
+enforcementdirectorate.gov.in,Directorate of Enforcement (ED),Law Enforcement,Central,011-23339172,2026-12-18
+ncrb.gov.in,National Crime Records Bureau,Law Enforcement,Central,011-26735450,2026-12-18
+digitalpolice.gov.in,Digital Police CCTNS Citizen Portal,Law Enforcement,Central,112,2026-12-18
+nhrc.nic.in,National Human Rights Commission,Judiciary,Central,14433,2026-12-18
+ncw.nic.in,National Commission for Women,Welfare,Central,7827170170,2026-12-18
+ncpcr.gov.in,National Commission for Protection of Child Rights,Welfare,Central,1098,2026-12-18
+bis.gov.in,Bureau of Indian Standards,Consumer,Central,1800-11-2090,2026-12-18
+ipindia.gov.in,"Controller General of Patents, Designs & Trademarks",Citizen Services,Central,022-24132735,2026-12-18
+cci.gov.in,Competition Commission of India,Tax & Finance,Central,011-20815000,2026-12-18
+ibbi.gov.in,Insolvency and Bankruptcy Board of India,Tax & Finance,Central,011-23462900,2026-12-18
+nclt.gov.in,National Company Law Tribunal,Judiciary,Central,011-24363451,2026-12-18
+ngtribunal.gov.in,National Green Tribunal,Judiciary,Central,011-23043501,2026-12-18
+cpcb.nic.in,Central Pollution Control Board,Environment,Central,011-43102030,2026-12-18
+imd.gov.in,India Meteorological Department,Environment,Central,011-24611068,2026-12-18
+ndma.gov.in,National Disaster Management Authority,Citizen Services,Central,1078,2026-12-18
+sachet.ndma.gov.in,NDMA Sachet Disaster Alert Portal,Citizen Services,Central,1078,2026-12-18
+ugc.gov.in,University Grants Commission,Education,Central,011-23604446,2026-12-18
+aicte-india.org,All India Council for Technical Education,Education,Central,011-29581000,2026-12-18
+cbse.gov.in,Central Board of Secondary Education,Education,Central,1800-11-8002,2026-12-18
+cbseresults.nic.in,CBSE Results Portal,Education,Central,1800-11-8002,2026-12-18
+ncert.nic.in,NCERT,Education,Central,011-26560620,2026-12-18
+nios.ac.in,National Institute of Open Schooling,Education,Central,1800-180-9393,2026-12-18
+nta.ac.in,National Testing Agency,Education,Central,011-40759000,2026-12-18
+jeemain.nta.nic.in,JEE Main Official Portal,Education,Central,011-40759000,2026-12-18
+neet.nta.nic.in,NEET UG Official Portal,Education,Central,011-40759000,2026-12-18
+cuet.nta.nic.in,CUET Official Portal,Education,Central,011-40759000,2026-12-18
+josaa.nic.in,JoSAA Counselling Portal,Education,Central,011-26591785,2026-12-18
+mcc.nic.in,Medical Counselling Committee,Education,Central,1800-102-7637,2026-12-18
+nmc.org.in,National Medical Commission,Health & Insurance,Central,011-25367033,2026-12-18
+swayam.gov.in,SWAYAM Online Courses,Education,Central,1800-121-9025,2026-12-18
+nptel.ac.in,NPTEL Engineering Courses,Education,Central,044-22575905,2026-12-18
+diksha.gov.in,DIKSHA Digital Infrastructure for Knowledge,Education,Central,1800-11-1555,2026-12-18
+abc.gov.in,Academic Bank of Credits,Education,Central,1800-11-1555,2026-12-18
+nad.digilocker.gov.in,National Academic Depository,Education,Central,1800-11-1555,2026-12-18
+ignou.ac.in,Indira Gandhi National Open University,Education,Central,011-29572513,2026-12-18
+nirfindia.org,National Institutional Ranking Framework,Education,Central,011-24360654,2026-12-18
+naac.gov.in,National Assessment & Accreditation Council,Education,Central,080-23210261,2026-12-18
+upsc.gov.in,Union Public Service Commission,Recruitment,Central,011-23385271,2026-12-18
+upsconline.nic.in,UPSC Online Application Portal,Recruitment,Central,011-23385271,2026-12-18
+ssc.gov.in,Staff Selection Commission,Recruitment,Central,011-24363343,2026-12-18
+ibps.in,Institute of Banking Personnel Selection,Recruitment,Central,1800-222-366,2026-12-18
+rrbcdg.gov.in,Railway Recruitment Board Chandigarh,Recruitment,Central,0172-2730093,2026-12-18
+rrbsecunderabad.gov.in,Railway Recruitment Board Secunderabad,Recruitment,Telangana,040-27821663,2026-12-18
+joinindianarmy.nic.in,Join Indian Army,Recruitment,Central,011-26173215,2026-12-18
+joinindiannavy.gov.in,Join Indian Navy,Recruitment,Central,1800-419-2929,2026-12-18
+agnipathvayu.cdac.in,Indian Air Force Agniveer,Recruitment,Central,011-25694209,2026-12-18
+gate2026.iitg.ac.in,GATE Official Portal,Education,Central,0361-2582751,2026-12-18
+iitm.ac.in,IIT Madras,Education,Central,044-22578100,2026-12-18
+iitb.ac.in,IIT Bombay,Education,Central,022-25722545,2026-12-18
+iitd.ac.in,IIT Delhi,Education,Central,011-26597135,2026-12-18
+iitk.ac.in,IIT Kanpur,Education,Central,0512-2590151,2026-12-18
+iitkgp.ac.in,IIT Kharagpur,Education,Central,03222-255221,2026-12-18
+iith.ac.in,IIT Hyderabad,Education,Telangana,040-23016033,2026-12-18
+iittp.ac.in,IIT Tirupati,Education,Andhra Pradesh,0877-2503507,2026-12-18
+nitw.ac.in,NIT Warangal,Education,Telangana,0870-2459191,2026-12-18
+nitandhra.ac.in,NIT Andhra Pradesh,Education,Andhra Pradesh,08818-284710,2026-12-18
+iisc.ac.in,Indian Institute of Science Bengaluru,Education,Central,080-22932004,2026-12-18
+uohyd.ac.in,University of Hyderabad,Education,Telangana,040-23130000,2026-12-18
+andhrauniversity.edu.in,Andhra University,Education,Andhra Pradesh,0891-2844000,2026-12-18
+jntuk.edu.in,JNTU Kakinada,Education,Andhra Pradesh,0884-2300900,2026-12-18
+jntuh.ac.in,JNTU Hyderabad,Education,Telangana,040-23158661,2026-12-18
+osmania.ac.in,Osmania University,Education,Telangana,040-27682444,2026-12-18
+maharashtra.gov.in,Government of Maharashtra,State Portal,Maharashtra,1800-120-8040,2026-12-18
+aaplesarkar.mahaonline.gov.in,Aaple Sarkar Maharashtra Citizen Portal,Citizen Services,Maharashtra,1800-120-8040,2026-12-18
+mahadiscom.in,MSEDCL Mahavitaran Electricity,Utilities,Maharashtra,1912,2026-12-18
+mahagenco.in,Maharashtra State Power Generation,Utilities,Maharashtra,1912,2026-12-18
+mcgm.gov.in,Brihanmumbai Municipal Corporation (BMC),Municipal,Maharashtra,1916,2026-12-18
+mumbaipolice.gov.in,Mumbai Police,Law Enforcement,Maharashtra,100,2026-12-18
+mahapolice.gov.in,Maharashtra State Police,Law Enforcement,Maharashtra,112,2026-12-18
+bhulekh.mahabhumi.gov.in,Maharashtra 7/12 Land Records,Land & Revenue,Maharashtra,1800-120-8040,2026-12-18
+igrmaharashtra.gov.in,Maharashtra Registration & Stamps,Land & Revenue,Maharashtra,8888007777,2026-12-18
+mahadbt.maharashtra.gov.in,MahaDBT Scholarships & Schemes,Welfare,Maharashtra,022-49150800,2026-12-18
+mpsc.gov.in,Maharashtra Public Service Commission,Recruitment,Maharashtra,1800-1234-275,2026-12-18
+bombayhighcourt.nic.in,High Court of Bombay,Judiciary,Maharashtra,022-22673466,2026-12-18
+mahagst.gov.in,Maharashtra GST Department,Tax & Finance,Maharashtra,1800-225-900,2026-12-18
+transport.maharashtra.gov.in,Maharashtra Motor Vehicles Dept,Transport,Maharashtra,1800-120-8040,2026-12-18
+tn.gov.in,Government of Tamil Nadu,State Portal,Tamil Nadu,1100,2026-12-18
+tnesevai.tn.gov.in,Tamil Nadu e-Sevai Portal,Citizen Services,Tamil Nadu,1800-425-6000,2026-12-18
+tangedco.gov.in,TANGEDCO Tamil Nadu Electricity,Utilities,Tamil Nadu,9498794987,2026-12-18
+eservices.tn.gov.in,Tamil Nadu Land Records (Patta/Chitta),Land & Revenue,Tamil Nadu,1100,2026-12-18
+tnreginet.gov.in,Tamil Nadu Registration Department,Land & Revenue,Tamil Nadu,1800-102-5174,2026-12-18
+tnpds.gov.in,Tamil Nadu Public Distribution System,Welfare,Tamil Nadu,1967,2026-12-18
+eservices.tnpolice.gov.in,Tamil Nadu Police Citizen Portal,Law Enforcement,Tamil Nadu,100,2026-12-18
+chennaicorporation.gov.in,Greater Chennai Corporation,Municipal,Tamil Nadu,1913,2026-12-18
+chennaimetrowater.tn.gov.in,Chennai Metro Water Supply,Utilities,Tamil Nadu,044-45674567,2026-12-18
+tnpsc.gov.in,Tamil Nadu Public Service Commission,Recruitment,Tamil Nadu,1800-419-0958,2026-12-18
+hcmadras.tn.gov.in,Madras High Court,Judiciary,Tamil Nadu,044-25301333,2026-12-18
+tnsta.gov.in,Tamil Nadu State Transport Authority,Transport,Tamil Nadu,1800-425-6151,2026-12-18
+ctd.tn.gov.in,Tamil Nadu Commercial Taxes,Tax & Finance,Tamil Nadu,1800-103-6751,2026-12-18
+cmchistn.com,CM Comprehensive Health Insurance TN,Health & Insurance,Tamil Nadu,1800-425-3993,2026-12-18
+karnataka.gov.in,Government of Karnataka,State Portal,Karnataka,1902,2026-12-18
+sevasindhu.karnataka.gov.in,Seva Sindhu Karnataka Portal,Citizen Services,Karnataka,080-22279954,2026-12-18
+bescom.karnataka.gov.in,BESCOM Bangalore Electricity,Utilities,Karnataka,1912,2026-12-18
+hescom.karnataka.gov.in,HESCOM Hubli Electricity,Utilities,Karnataka,1912,2026-12-18
+mescom.karnataka.gov.in,MESCOM Mangalore Electricity,Utilities,Karnataka,1912,2026-12-18
+cescmysore.karnataka.gov.in,CESC Mysuru Electricity,Utilities,Karnataka,1912,2026-12-18
+gescom.karnataka.gov.in,GESCOM Gulbarga Electricity,Utilities,Karnataka,1912,2026-12-18
+landrecords.karnataka.gov.in,Bhoomi Karnataka Land Records,Land & Revenue,Karnataka,080-22113255,2026-12-18
+kaveri.karnataka.gov.in,Kaveri Online Property Registration,Land & Revenue,Karnataka,080-68265316,2026-12-18
+ahara.kar.nic.in,Karnataka Food & Civil Supplies (Ahara),Welfare,Karnataka,1967,2026-12-18
+ksp.karnataka.gov.in,Karnataka State Police,Law Enforcement,Karnataka,112,2026-12-18
+bbmp.gov.in,Bruhat Bengaluru Mahanagara Palike,Municipal,Karnataka,1533,2026-12-18
+bwssb.karnataka.gov.in,Bangalore Water Supply & Sewerage,Utilities,Karnataka,1916,2026-12-18
+kpsc.kar.nic.in,Karnataka Public Service Commission,Recruitment,Karnataka,080-30574957,2026-12-18
+karnatakajudiciary.kar.nic.in,High Court of Karnataka,Judiciary,Karnataka,080-22954700,2026-12-18
+transport.karnataka.gov.in,Karnataka Transport Department,Transport,Karnataka,080-22210994,2026-12-18
+gst.kar.nic.in,Karnataka Commercial Taxes,Tax & Finance,Karnataka,1800-425-6300,2026-12-18
+ssp.postmatric.karnataka.gov.in,Karnataka State Scholarship Portal,Education,Karnataka,1902,2026-12-18
+kerala.gov.in,Government of Kerala,State Portal,Kerala,155300,2026-12-18
+kseb.in,Kerala State Electricity Board (KSEB),Utilities,Kerala,1912,2026-12-18
+kwa.kerala.gov.in,Kerala Water Authority,Utilities,Kerala,1916,2026-12-18
+edistrict.kerala.gov.in,Kerala e-District Services,Citizen Services,Kerala,155300,2026-12-18
+akshaya.kerala.gov.in,Akshaya Citizen Centres Kerala,Citizen Services,Kerala,0471-2525444,2026-12-18
+keralapolice.gov.in,Kerala Police,Law Enforcement,Kerala,112,2026-12-18
+mvd.kerala.gov.in,Kerala Motor Vehicles Department,Transport,Kerala,0471-2333317,2026-12-18
+civilsupplieskerala.gov.in,Kerala Civil Supplies & Ration,Welfare,Kerala,1967,2026-12-18
+keralapsc.gov.in,Kerala Public Service Commission,Recruitment,Kerala,0471-2546400,2026-12-18
+hckerala.gov.in,High Court of Kerala,Judiciary,Kerala,0484-2562985,2026-12-18
+keralataxes.gov.in,Kerala State GST Department,Tax & Finance,Kerala,1800-425-1812,2026-12-18
+gujaratindia.gov.in,Government of Gujarat,State Portal,Gujarat,1800-233-5500,2026-12-18
+digitalgujarat.gov.in,Digital Gujarat Citizen Portal,Citizen Services,Gujarat,1800-233-5500,2026-12-18
+guvnl.com,Gujarat Urja Vikas Nigam,Utilities,Gujarat,19122,2026-12-18
+dgvcl.com,Dakshin Gujarat Vij Company,Utilities,Gujarat,1800-233-3003,2026-12-18
+mgvcl.com,Madhya Gujarat Vij Company,Utilities,Gujarat,19124,2026-12-18
+pgvcl.com,Paschim Gujarat Vij Company,Utilities,Gujarat,1800-233-155333,2026-12-18
+ugvcl.com,Uttar Gujarat Vij Company,Utilities,Gujarat,19121,2026-12-18
+anyror.gujarat.gov.in,AnyROR Gujarat Land Records,Land & Revenue,Gujarat,1800-233-5500,2026-12-18
+police.gujarat.gov.in,Gujarat Police,Law Enforcement,Gujarat,100,2026-12-18
+gpsc.gujarat.gov.in,Gujarat Public Service Commission,Recruitment,Gujarat,079-23258980,2026-12-18
+gujarathighcourt.nic.in,High Court of Gujarat,Judiciary,Gujarat,079-27664601,2026-12-18
+ahmedabadcity.gov.in,Ahmedabad Municipal Corporation,Municipal,Gujarat,155303,2026-12-18
+rajasthan.gov.in,Government of Rajasthan,State Portal,Rajasthan,181,2026-12-18
+sso.rajasthan.gov.in,Rajasthan Single Sign-On (SSO),Citizen Services,Rajasthan,0141-5153222,2026-12-18
+emitra.rajasthan.gov.in,e-Mitra Rajasthan Services,Citizen Services,Rajasthan,181,2026-12-18
+energy.rajasthan.gov.in,Rajasthan Energy & DISCOMs Portal,Utilities,Rajasthan,1912,2026-12-18
+apnakhata.rajasthan.gov.in,Apna Khata Rajasthan Land Records,Land & Revenue,Rajasthan,181,2026-12-18
+police.rajasthan.gov.in,Rajasthan Police,Law Enforcement,Rajasthan,100,2026-12-18
+rpsc.rajasthan.gov.in,Rajasthan Public Service Commission,Recruitment,Rajasthan,0145-2635212,2026-12-18
+hcraj.nic.in,Rajasthan High Court,Judiciary,Rajasthan,0291-2888100,2026-12-18
+janadhar.rajasthan.gov.in,Jan Aadhaar Rajasthan,Welfare,Rajasthan,181,2026-12-18
+up.gov.in,Government of Uttar Pradesh,State Portal,Uttar Pradesh,1076,2026-12-18
+edistrict.up.gov.in,Uttar Pradesh e-District Portal,Citizen Services,Uttar Pradesh,1076,2026-12-18
+uppcl.org,Uttar Pradesh Power Corporation (UPPCL),Utilities,Uttar Pradesh,1912,2026-12-18
+uppclonline.com,UPPCL Online Bill Payment,Utilities,Uttar Pradesh,1912,2026-12-18
+upbhulekh.gov.in,UP Bhulekh Land Records,Land & Revenue,Uttar Pradesh,1076,2026-12-18
+fcs.up.gov.in,UP Food & Civil Supplies,Welfare,Uttar Pradesh,1967,2026-12-18
+uppolice.gov.in,Uttar Pradesh Police,Law Enforcement,Uttar Pradesh,112,2026-12-18
+uppsc.up.nic.in,Uttar Pradesh Public Service Commission,Recruitment,Uttar Pradesh,0532-2407547,2026-12-18
+allahabadhighcourt.in,High Court of Judicature at Allahabad,Judiciary,Uttar Pradesh,0532-2422335,2026-12-18
+scholarship.up.gov.in,UP Scholarship & Fee Reimbursement,Education,Uttar Pradesh,1076,2026-12-18
+igrsup.gov.in,UP Stamps & Registration,Land & Revenue,Uttar Pradesh,1076,2026-12-18
+comtax.up.nic.in,UP Commercial Taxes,Tax & Finance,Uttar Pradesh,1800-180-5999,2026-12-18
+mp.gov.in,Government of Madhya Pradesh,State Portal,Madhya Pradesh,181,2026-12-18
+mpedistrict.gov.in,MP e-District Services,Citizen Services,Madhya Pradesh,181,2026-12-18
+mponline.gov.in,MPOnline Citizen Services,Citizen Services,Madhya Pradesh,0755-6720200,2026-12-18
+portal.mpcz.in,MP Madhya Kshetra Vidyut Vitaran,Utilities,Madhya Pradesh,1912,2026-12-18
+mpwz.co.in,MP Paschim Kshetra Vidyut Vitaran,Utilities,Madhya Pradesh,1912,2026-12-18
+mpez.co.in,MP Poorv Kshetra Vidyut Vitaran,Utilities,Madhya Pradesh,1912,2026-12-18
+mpbhulekh.gov.in,MP Bhulekh Land Records,Land & Revenue,Madhya Pradesh,181,2026-12-18
+mppolice.gov.in,Madhya Pradesh Police,Law Enforcement,Madhya Pradesh,100,2026-12-18
+mppsc.mp.gov.in,MP Public Service Commission,Recruitment,Madhya Pradesh,0731-2701983,2026-12-18
+mphc.gov.in,High Court of Madhya Pradesh,Judiciary,Madhya Pradesh,0761-2620380,2026-12-18
+samagra.gov.in,Samagra Social Security Mission MP,Welfare,Madhya Pradesh,181,2026-12-18
+state.bihar.gov.in,Government of Bihar,State Portal,Bihar,1800-345-6262,2026-12-18
+serviceonline.bihar.gov.in,RTPS Bihar Citizen Services,Citizen Services,Bihar,1800-345-6262,2026-12-18
+nbpdcl.co.in,North Bihar Power Distribution (NBPDCL),Utilities,Bihar,1912,2026-12-18
+sbpdcl.co.in,South Bihar Power Distribution (SBPDCL),Utilities,Bihar,1912,2026-12-18
+biharbhumi.bihar.gov.in,Bihar Land Records Portal,Land & Revenue,Bihar,1800-345-6215,2026-12-18
+epds.bihar.gov.in,Bihar Ration Card ePDS,Welfare,Bihar,1967,2026-12-18
+police.bihar.gov.in,Bihar Police,Law Enforcement,Bihar,112,2026-12-18
+bpsc.bih.nic.in,Bihar Public Service Commission,Recruitment,Bihar,0612-2215795,2026-12-18
+patnahighcourt.gov.in,Patna High Court,Judiciary,Bihar,0612-2504077,2026-12-18
+wb.gov.in,Government of West Bengal,State Portal,West Bengal,1800-345-5505,2026-12-18
+edistrict.wb.gov.in,West Bengal e-District,Citizen Services,West Bengal,1800-345-5505,2026-12-18
+wbsedcl.in,West Bengal State Electricity Distribution,Utilities,West Bengal,19121,2026-12-18
+banglarbhumi.gov.in,Banglarbhumi WB Land Records,Land & Revenue,West Bengal,1800-345-5505,2026-12-18
+food.wb.gov.in,West Bengal Food & Supplies,Welfare,West Bengal,1967,2026-12-18
+wbpolice.gov.in,West Bengal Police,Law Enforcement,West Bengal,100,2026-12-18
+kolkatapolice.gov.in,Kolkata Police,Law Enforcement,West Bengal,100,2026-12-18
+kmcgov.in,Kolkata Municipal Corporation,Municipal,West Bengal,1600-33-3375,2026-12-18

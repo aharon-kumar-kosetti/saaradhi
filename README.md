@@ -206,6 +206,30 @@ EXPO_PUBLIC_SUPABASE_URL=
 EXPO_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
+### Accounts, roles and audit (R4)
+
+The API protects data with three roles: `elderly_user`, `family_helper` and `admin`.
+
+```bash
+cd api
+npm run seed:users        # creates 3 demo accounts in api/.data/users.json (hashed passwords)
+npm run start:dev
+```
+
+Demo accounts (change them before real use):
+
+| Role | Email | Password | Can do | Cannot do |
+|---|---|---|---|---|
+| elderly user | elderly@saaradhi.local | elderly-demo-123 | scan notices, scam check, own activity (`/audit/me`) | open audit log, user list, helper view (403) |
+| family helper | helper@saaradhi.local | helper-demo-123 | all of the above + see linked elderly user (`/helper/elderly`) | open audit log, user list (403) |
+| admin | admin@saaradhi.local | admin-demo-123 | audit log (`/audit`), user list (`/admin/users`), review queue (`/admin/review`) | — |
+
+- Login: `POST /auth/login` returns a Bearer token. Put `JWT_SECRET` (16+ random characters) in `api/.env`.
+- Tokens expire after `AUTH_TOKEN_TTL_HOURS` (default 12 hours).
+- Rate limits: login 10, extract 30, speech 60, review 20, others 200 per IP per 15 minutes. Over the limit returns HTTP 429 with `code: rate_limited` and `Retry-After`. Change limits in `.env`.
+- Audit log: `api/.data/audit-log.json` holds user id, role, time and action for login, failed login, notice scan, review request and admin views. It never holds notice text, photos, emails or passwords.
+- The app has an Account screen in Settings. Sign in as admin to open the audit log.
+
 ## Repository layout
 
 ```

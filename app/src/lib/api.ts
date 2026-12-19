@@ -12,7 +12,19 @@ export type ApiErrorCode =
   | 'upstream_unavailable'
   | 'invalid_response'
   | 'offline'
-  | 'server_error';
+  | 'server_error'
+  | 'unauthorized'
+  | 'forbidden'
+  | 'rate_limited'
+  | 'invalid_credentials'
+  | 'auth_not_configured';
+
+/** Bearer token for the signed-in account, when there is one. Guests send no token. */
+let authToken: string | null = null;
+
+export function setAuthToken(token: string | null): void {
+  authToken = token;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -87,6 +99,11 @@ const KNOWN_CODES: ApiErrorCode[] = [
   'unsupported_type',
   'upstream_unavailable',
   'invalid_response',
+  'unauthorized',
+  'forbidden',
+  'rate_limited',
+  'invalid_credentials',
+  'auth_not_configured',
 ];
 
 function toApiError(status: number, payload: unknown): ApiError {
@@ -100,6 +117,9 @@ function toApiError(status: number, payload: unknown): ApiError {
   if (status === 415) return new ApiError('unsupported_type');
   if (status === 422) return new ApiError('unreadable');
   if (status === 502) return new ApiError('upstream_unavailable');
+  if (status === 401) return new ApiError('unauthorized');
+  if (status === 403) return new ApiError('forbidden');
+  if (status === 429) return new ApiError('rate_limited');
   return new ApiError('server_error');
 }
 
@@ -108,7 +128,9 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const response = await fetch(`${baseUrl()}${path}`, { ...init, signal: controller.signal });
+    const headers = new Headers(init?.headers);
+    if (authToken) headers.set('authorization', `Bearer ${authToken}`);
+    const response = await fetch(`${baseUrl()}${path}`, { ...init, headers, signal: controller.signal });
     const payload: unknown = await response.json().catch(() => null);
     if (!response.ok) throw toApiError(response.status, payload);
     if (payload === null) throw new ApiError('invalid_response');

@@ -8,11 +8,15 @@ import {
   HttpCode,
   PayloadTooLargeException,
   Post,
+  Req,
   ServiceUnavailableException,
   UnsupportedMediaTypeException,
   UnprocessableEntityException,
+  UseGuards,
 } from '@nestjs/common';
 
+import { AuditService } from '../audit/audit.service.js';
+import { OptionalAuthGuard, actorOf, type AuthedRequest } from '../auth/auth.guard.js';
 import { ExtractionService } from './extraction.service.js';
 import { ExtractionError, type ExtractionErrorCode } from './extraction.types.js';
 
@@ -20,7 +24,10 @@ const MAX_BASE64_LENGTH = Math.ceil((8 * 1024 * 1024 * 4) / 3) + 64;
 
 @Controller('extract')
 export class ExtractionController {
-  constructor(private readonly extraction: ExtractionService) {}
+  constructor(
+    private readonly extraction: ExtractionService,
+    private readonly audit: AuditService,
+  ) {}
 
   @Get('status')
   @Header('cache-control', 'no-store')
@@ -30,11 +37,19 @@ export class ExtractionController {
 
   @Post()
   @HttpCode(200)
+  @UseGuards(OptionalAuthGuard)
   @Header('cache-control', 'no-store')
-  async extract(@Body() body: unknown) {
+  async extract(@Body() body: unknown, @Req() req: AuthedRequest) {
     const input = parseBody(body);
     try {
       const result = await this.extraction.extractFile(input);
+      // Audit only the file kind and size. The notice text and the file name stay out of the log.
+      this.audit.record({
+        action: 'extract.notice',
+        actor: actorOf(req),
+        targetType: 'notice',
+        meta: { kind: input.mimeType, bytes: input.data.byteLength },
+      });
       return result;
     } catch (error) {
       throw toHttpError(error);

@@ -10,8 +10,8 @@ import {
   type ReactNode,
 } from 'react';
 
-import { useSettings } from '@/lib/settings-context';
 import { ensureProfile } from '@/lib/profile';
+import { useSettings } from '@/lib/settings-context';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 interface AuthContextValue {

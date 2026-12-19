@@ -1,9 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import * as Speech from 'expo-speech';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   Pressable,
   ScrollView,
@@ -14,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GuideLoadingAnimation } from '@/components/guide-loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES, type TKey } from '@/i18n/translations';
@@ -24,14 +23,15 @@ import {
   type ChecklistItem,
 } from '@/lib/checklist';
 import { FIELD_GUIDES } from '@/lib/form-guide';
+import { formFieldHint } from '@/lib/form-hints';
 import { formatAmount, formatDate } from '@/lib/format';
 import { findLocalNotice, saveLocalNotice, type LocalNotice } from '@/lib/local-notices';
 import { cancelReminders, REMINDER_OFFSETS, syncReminders } from '@/lib/reminders';
+import { speakAloud, stopSpeaking } from '@/lib/read-aloud';
 import { useSettings } from '@/lib/settings-context';
 import type { ExtractionFieldName } from '@/types/extraction';
-import type { Language } from '@/types/notice';
 
-const SPEECH_LANGUAGE: Record<Language, string> = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+const MIN_LOADING_MS = 1600;
 
 /** Text form of a field. Empty means "nothing to show for this field". */
 function fieldValue(
@@ -71,18 +71,26 @@ export default function GuideScreen() {
 
   useEffect(() => {
     let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const startedAt = Date.now();
     if (!id) {
       setLoading(false);
       return;
     }
     findLocalNotice(id).then((found) => {
       if (!active) return;
-      setNotice(found ?? null);
-      setLoading(false);
+      // Hold the guide animation briefly so it does not just flash on a fast phone.
+      const wait = Math.max(0, MIN_LOADING_MS - (Date.now() - startedAt));
+      timer = setTimeout(() => {
+        if (!active) return;
+        setNotice(found ?? null);
+        setLoading(false);
+      }, wait);
     });
     return () => {
       active = false;
-      void Speech.stop();
+      if (timer) clearTimeout(timer);
+      stopSpeaking();
     };
   }, [id]);
 
@@ -146,23 +154,32 @@ export default function GuideScreen() {
   const readAloud = () => {
     if (!notice) return;
     if (speaking) {
-      void Speech.stop();
+      stopSpeaking();
       setSpeaking(false);
       return;
     }
-    const parts: string[] = [t('guide.intro')];
-    for (const field of Object.keys(FIELD_GUIDES) as (keyof typeof FIELD_GUIDES)[]) {
-      const value = fieldValue(field, notice, t);
-      if (!value) continue;
-      parts.push(`${t(FIELD_GUIDES[field].labelKey)}: ${value}. ${t(FIELD_GUIDES[field].guideKey)}`);
+    const isForm = notice.fields.document_type === 'form';
+    const parts: string[] = [t(isForm ? 'form.readIntro' : 'guide.intro')];
+    if (isForm) {
+      const fallback = t('form.defaultHint');
+      for (const field of notice.fields.form_fields ?? []) {
+        parts.push(`${field.label}. ${formFieldHint(field, language, fallback)}`.trim());
+      }
+    } else {
+      for (const field of Object.keys(FIELD_GUIDES) as (keyof typeof FIELD_GUIDES)[]) {
+        const value = fieldValue(field, notice, t);
+        if (!value) continue;
+        // Label, value, explanation: each becomes its own sentence, so each gets a short pause.
+        parts.push(`${t(FIELD_GUIDES[field].labelKey)}. ${value}. ${t(FIELD_GUIDES[field].guideKey)}`);
+      }
     }
     if (notice.checklist.length > 0) {
-      parts.push(`${t('guide.checklist')}: ${notice.checklist.map((item) => item.label).join(', ')}`);
+      parts.push(
+        `${t('guide.checklist')}. ${notice.checklist.map((item) => item.label).join('. ')}`,
+      );
     }
-    Speech.speak(parts.join('. '), {
-      language: SPEECH_LANGUAGE[language],
+    speakAloud(parts.join('. '), language, {
       onDone: () => setSpeaking(false),
-      onStopped: () => setSpeaking(false),
       onError: () => setSpeaking(false),
     });
     setSpeaking(true);
@@ -171,8 +188,9 @@ export default function GuideScreen() {
   if (loading) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.content}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+        <View style={styles.loadingBox}>
+          <GuideLoadingAnimation />
+          <Text style={styles.hint}>{t('guide.opening')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -194,6 +212,8 @@ export default function GuideScreen() {
     .filter((row) => row.value.length > 0);
 
   const dueDate = notice.fields.due_date;
+  const isForm = notice.fields.document_type === 'form';
+  const formFields = notice.fields.form_fields ?? [];
   const doneCount = notice.checklist.filter((item) => item.done).length;
 
   return (
@@ -226,8 +246,23 @@ export default function GuideScreen() {
           <Text style={styles.readLabel}>{speaking ? t('guide.stopReading') : t('guide.readAloud')}</Text>
         </Pressable>
 
-        <Text style={styles.sectionTitle}>{t('guide.fields')}</Text>
-        {rows.length === 0 ? (
+        <Text style={styles.sectionTitle}>{t(isForm ? 'form.fillTitle' : 'guide.fields')}</Text>
+        {isForm ? (
+          formFields.length === 0 ? (
+            <Text style={styles.hint}>{t('form.noFields')}</Text>
+          ) : (
+            <View style={styles.card}>
+              {formFields.map((field, index) => (
+                <View key={`${field.label}-${index}`} style={styles.fieldRow}>
+                  <Text style={styles.fieldLabel}>{field.label}</Text>
+                  <Text style={styles.hint}>
+                    {formFieldHint(field, language, t('form.defaultHint'))}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )
+        ) : rows.length === 0 ? (
           <Text style={styles.hint}>{t('guide.noFields')}</Text>
         ) : (
           <View style={styles.card}>
@@ -340,6 +375,12 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: Spacing.xl,
+    gap: Spacing.lg,
+  },
+  loadingBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: Spacing.lg,
   },
   back: {

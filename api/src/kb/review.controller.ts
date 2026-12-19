@@ -1,5 +1,7 @@
-import { BadRequestException, Body, Controller, Get, Header, HttpCode, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Header, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
 
+import { AuditService } from '../audit/audit.service.js';
+import { OptionalAuthGuard, actorOf, type AuthedRequest } from '../auth/auth.guard.js';
 import { isLanguage } from '../extraction/extraction.types.js';
 import {
   enqueueReview,
@@ -11,6 +13,8 @@ import {
 
 @Controller('review')
 export class ReviewController {
+  constructor(private readonly audit: AuditService) {}
+
   @Get('status')
   @Header('cache-control', 'no-store')
   status() {
@@ -19,9 +23,19 @@ export class ReviewController {
 
   @Post()
   @HttpCode(201)
+  @UseGuards(OptionalAuthGuard)
   @Header('cache-control', 'no-store')
-  create(@Body() body: unknown) {
-    return enqueueReview(parseBody(body));
+  create(@Body() body: unknown, @Req() req: AuthedRequest) {
+    const entry = enqueueReview(parseBody(body));
+    // Codes only: the queue itself has no notice text, so the audit line does not either.
+    this.audit.record({
+      action: 'review.created',
+      actor: actorOf(req),
+      targetType: 'review',
+      targetId: entry.id,
+      meta: { reason: entry.reason },
+    });
+    return entry;
   }
 }
 

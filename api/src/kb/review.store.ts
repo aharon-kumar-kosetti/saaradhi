@@ -82,3 +82,8 @@ export function enqueueReview(input: ReviewInput): ReviewEntry {
 export function reviewCount(): number {
   return readQueue().length;
 }
+
+/** Newest first, capped so an admin screen stays small. Entries hold codes only, never notice text. */
+export function listReviews(limit = 100): ReviewEntry[] {
+  return readQueue().reverse().slice(0, limit);
+}

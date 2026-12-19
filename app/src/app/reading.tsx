@@ -1,12 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LoadingAnimation } from '@/components/loading-animation';
 import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { ApiError, extractFile, type ApiErrorCode } from '@/lib/api';
+import type { TKey } from '@/i18n/translations';
 import { peekPendingFile } from '@/lib/pending-file';
 import { setPendingExtraction } from '@/lib/pending-extraction';
 import { useSettings } from '@/lib/settings-context';
@@ -20,17 +22,36 @@ const ERROR_KEYS: Record<ApiErrorCode, Parameters<ReturnType<typeof useSettings>
   invalid_response: 'error.invalid_response',
   offline: 'error.offline',
   server_error: 'error.upstream_unavailable',
+  unauthorized: 'error.upstream_unavailable',
+  forbidden: 'error.upstream_unavailable',
+  rate_limited: 'error.upstream_unavailable',
+  invalid_credentials: 'error.upstream_unavailable',
+  auth_not_configured: 'error.upstream_unavailable',
 };
 
 type State =
   | { status: 'reading' }
   | { status: 'failed'; code: ApiErrorCode | 'no_file'; detail?: string };
 
+// Steps shown while waiting, so a long read feels alive rather than stuck.
+const STEP_KEYS: TKey[] = ['reading.step1', 'reading.step2', 'reading.step3', 'reading.step4'];
+const STEP_DELAY_MS = 2500;
+
 /** Uploads one notice, then hands the result to the confirm screen. Never stores the file. */
 export default function ReadingScreen() {
   const { t } = useSettings();
 
   const [state, setState] = useState<State>({ status: 'reading' });
+  const [step, setStep] = useState(0);
+  const isReading = state.status === 'reading';
+
+  useEffect(() => {
+    if (!isReading) return;
+    const timer = setInterval(() => {
+      setStep((current) => (current + 1) % STEP_KEYS.length);
+    }, STEP_DELAY_MS);
+    return () => clearInterval(timer);
+  }, [isReading]);
 
   useEffect(() => {
     let active = true;
@@ -69,8 +90,14 @@ export default function ReadingScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.content}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <LoadingAnimation />
           <Text style={styles.title}>{t('reading.reading')}</Text>
+          <Text style={styles.step}>{t(STEP_KEYS[step] ?? 'reading.step1')}</Text>
+          <View style={styles.dots}>
+            {STEP_KEYS.map((key, index) => (
+              <View key={key} style={[styles.dot, index === step && styles.dotActive]} />
+            ))}
+          </View>
           <Text style={styles.body}>{t('reading.readingHint')}</Text>
         </View>
         <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
@@ -121,6 +148,26 @@ const styles = StyleSheet.create({
     lineHeight: Type.bodyLineHeight,
     color: Colors.muted,
     textAlign: 'center',
+  },
+  step: {
+    fontSize: Type.body,
+    lineHeight: Type.bodyLineHeight,
+    fontWeight: '600',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  dots: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#C9CFDA',
+  },
+  dotActive: {
+    backgroundColor: Colors.primary,
   },
   detail: {
     fontSize: 12,
