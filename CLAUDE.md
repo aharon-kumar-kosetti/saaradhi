@@ -1,6 +1,6 @@
 # CLAUDE.md — Saaradhi (read this every session)
 
-**Status: Phase-2 R3 (voice-guided form filling, PDF export, family share link).** Update this line every milestone.
+**Status: Phase-2 R3 complete — voice-guided form filling, official AP/Telangana A4 PDF layouts, automatic deadline reminders from the confirmed due date, and family share links, verified on a built APK.** Update this line every milestone.
 Until `docs/PRD.md` is exported, the spec is `docs/MILESTONES.md` + `supabase/schema.sql` + `data/*`.
 
 ## What we're building
@@ -94,5 +94,5 @@ Scope: inside Saaradhi only. Never control other apps.
 - Scam label table: `cd api && npm run scam-report` (fake-set verdicts; lists every wrong label)
 - Domain candidates: `cd api && npm run import:domains` (imports 381 AP/Telangana/Central rows from `official_gov_domains_500.csv`, all `verified: false`)
 - Demo users (R4): `cd api && npm run seed:users` · Role/audit e2e: `cd api && npx vitest run --config ./vitest.config.e2e.ts test/access.e2e-spec.ts`
-- Voice form flow (R3): `POST /speech/stt` (Sarvam STT, `SARVAM_STT_MODEL=saaras:v4`) · `POST /share` then `GET /share/:id` and `GET /share/:id/form.pdf`
+- Voice form flow (R3): `POST /speech/stt` (Sarvam STT, `SARVAM_STT_MODEL=saaras:v4`) · `POST /forms/parse-answer` (Gemini structures a loose voice answer for one box) · `POST /share` then `GET /share/:id` and `GET /share/:id/form.pdf`
 - Share e2e: `cd api && npx vitest run --config ./vitest.config.e2e.ts test/share.e2e-spec.ts`

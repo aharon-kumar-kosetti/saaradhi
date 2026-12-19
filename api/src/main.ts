@@ -58,6 +58,12 @@ async function bootstrap() {
       max: positiveInt(process.env.RATE_LIMIT_SPEECH_MAX, 60),
     },
     {
+      name: 'formfill',
+      match: (req) => req.method === 'POST' && req.path === '/forms/parse-answer',
+      windowMs,
+      max: positiveInt(process.env.RATE_LIMIT_FORMFILL_MAX, 60),
+    },
+    {
       name: 'review',
       match: (req) => req.method === 'POST' && req.path === '/review',
       windowMs,

@@ -17,6 +17,59 @@ export const RATION_CARD_FORM: FormTemplate = {
     te: 'రేషన్ కార్డ్ — దరఖాస్తు / కుటుంబ వివరాలు',
     hi: 'राशन कार्ड — आवेदन / परिवार विवरण',
   },
+  letterhead: {
+    AP: {
+      stateEn: 'GOVERNMENT OF ANDHRA PRADESH',
+      stateTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వం',
+      departmentEn: 'CONSUMER AFFAIRS, FOOD & CIVIL SUPPLIES DEPARTMENT',
+      departmentTe: 'వినియోగదారుల వ్యవహారాలు, ఆహార మరియు పౌర సరఫరాల శాఖ',
+      formEn: 'APPLICATION FOR NEW RATION CARD / MODIFICATION',
+      formTe: 'కొత్త రేషన్ కార్డు / మార్పు కోసం దరఖాస్తు',
+    },
+    TG: {
+      stateEn: 'GOVERNMENT OF TELANGANA',
+      stateTe: 'తెలంగాణ ప్రభుత్వం',
+      departmentEn: 'CONSUMER AFFAIRS, FOOD & CIVIL SUPPLIES DEPARTMENT',
+      departmentTe: 'వినియోగదారుల వ్యవహారాలు, ఆహార మరియు పౌర సరఫరాల శాఖ',
+      formEn: 'APPLICATION FOR NEW RATION CARD / MODIFICATION',
+      formTe: 'కొత్త రేషన్ కార్డు / మార్పు కోసం దరఖాస్తు',
+    },
+  },
+  sections: [
+    {
+      id: 'head',
+      title: {
+        en: 'Head of family particulars',
+        te: 'కుటుంబ యజమాని వివరాలు',
+        hi: 'परिवार के मुखिया का विवरण',
+      },
+      titleEn: '1. Head of Family Particulars',
+      titleTe: '1. కుటుంబ యజమాని వివరాలు',
+      rows: [['head_name'], ['aadhaar', 'mobile']],
+    },
+    {
+      id: 'address',
+      title: {
+        en: 'Address',
+        te: 'చిరునామా',
+        hi: 'पता',
+      },
+      titleEn: '2. Address',
+      titleTe: '2. చిరునామా',
+      rows: [['address']],
+    },
+    {
+      id: 'card',
+      title: {
+        en: 'Family and card details',
+        te: 'కుటుంబ మరియు కార్డు వివరాలు',
+        hi: 'परिवार और कार्ड विवरण',
+      },
+      titleEn: '3. Family & Card Details',
+      titleTe: '3. కుటుంబ మరియు కార్డు వివరాలు',
+      rows: [['family_members', 'annual_income'], ['category', 'existing_card_no']],
+    },
+  ],
   fields: [
     {
       id: 'head_name',
@@ -118,6 +171,7 @@ export const RATION_CARD_FORM: FormTemplate = {
       required: true,
       maxLength: 30,
       uppercase: true,
+      options: ['APL', 'BPL', 'AAY'],
       label: {
         en: 'Card category (APL, BPL, AAY)',
         te: 'కార్డు విభాగం (APL, BPL, AAY)',

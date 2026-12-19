@@ -1,8 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import type { FormCode } from './types';
+import { isStateCode, type FormCode, type StateCode } from './types';
 
 const DRAFTS_KEY = 'saaradhi.formdrafts.v1';
+const FORM_STATE_KEY = 'saaradhi.formstate.v1';
 const DRAFT_RETENTION_DAYS = 90;
 
 interface StoredDraft {
@@ -57,4 +58,22 @@ export async function saveFormDraft(code: FormCode, answers: Record<string, stri
 export async function clearFormDraft(code: FormCode): Promise<void> {
   const drafts = await loadAll();
   await writeAll(drafts.filter((draft) => draft.code !== code));
+}
+
+/** Last chosen state for the official AP / Telangana layout, so it is not asked again. */
+export async function loadFormState(): Promise<StateCode> {
+  try {
+    const raw = await AsyncStorage.getItem(FORM_STATE_KEY);
+    return isStateCode(raw) ? raw : 'AP';
+  } catch {
+    return 'AP';
+  }
+}
+
+export async function saveFormState(state: StateCode): Promise<void> {
+  try {
+    await AsyncStorage.setItem(FORM_STATE_KEY, state);
+  } catch {
+    // The choice stays in memory for this session even if storage is unavailable.
+  }
 }

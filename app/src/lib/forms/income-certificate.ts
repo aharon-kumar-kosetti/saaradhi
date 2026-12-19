@@ -17,6 +17,70 @@ export const INCOME_CERTIFICATE_FORM: FormTemplate = {
     te: 'ఆదాయ ధృవపత్రం — దరఖాస్తు వివరాలు',
     hi: 'आय प्रमाण पत्र — आवेदन विवरण',
   },
+  letterhead: {
+    AP: {
+      stateEn: 'GOVERNMENT OF ANDHRA PRADESH',
+      stateTe: 'ఆంధ్రప్రదేశ్ ప్రభుత్వం',
+      departmentEn: 'REVENUE DEPARTMENT',
+      departmentTe: 'రెవెన్యూ శాఖ',
+      formEn: 'APPLICATION FOR ISSUE OF INCOME CERTIFICATE',
+      formTe: 'ఆదాయ ధృవపత్రం జారీ కోసం దరఖాస్తు',
+    },
+    TG: {
+      stateEn: 'GOVERNMENT OF TELANGANA',
+      stateTe: 'తెలంగాణ ప్రభుత్వం',
+      departmentEn: 'REVENUE DEPARTMENT',
+      departmentTe: 'రెవెన్యూ శాఖ',
+      formEn: 'APPLICATION FOR ISSUE OF INCOME CERTIFICATE',
+      formTe: 'ఆదాయ ధృవపత్రం జారీ కోసం దరఖాస్తు',
+    },
+  },
+  sections: [
+    {
+      id: 'applicant',
+      title: {
+        en: 'Applicant particulars',
+        te: 'దరఖాస్తుదారు వివరాలు',
+        hi: 'आवेदक का विवरण',
+      },
+      titleEn: '1. Applicant Particulars',
+      titleTe: '1. దరఖాస్తుదారు వివరాలు',
+      rows: [['applicant_name'], ['parent_name'], ['dob', 'aadhaar'], ['mobile']],
+    },
+    {
+      id: 'address',
+      title: {
+        en: 'Address',
+        te: 'చిరునామా',
+        hi: 'पता',
+      },
+      titleEn: '2. Address',
+      titleTe: '2. చిరునామా',
+      rows: [['address']],
+    },
+    {
+      id: 'income',
+      title: {
+        en: 'Annual income',
+        te: 'సంవత్సర ఆదాయం',
+        hi: 'वार्षिक आय',
+      },
+      titleEn: '3. Income Particulars',
+      titleTe: '3. ఆదాయ వివరాలు',
+      rows: [['annual_income']],
+    },
+    {
+      id: 'purpose',
+      title: {
+        en: 'Purpose of the certificate',
+        te: 'ధృవపత్రం ఉద్దేశం',
+        hi: 'प्रमाण पत्र का उद्देश्य',
+      },
+      titleEn: '4. Purpose of Certificate',
+      titleTe: '4. ధృవపత్రం ఉద్దేశం',
+      rows: [['purpose']],
+    },
+  ],
   fields: [
     {
       id: 'applicant_name',
