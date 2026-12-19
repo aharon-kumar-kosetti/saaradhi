@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomNavBar } from '@/components/bottom-nav-bar';
@@ -30,6 +30,7 @@ export default function SettingsScreen() {
   const { user: apiUser } = useApiAuth();
   const version = Constants.expoConfig?.version ?? '—';
   const [serverUrl, setServerUrl] = useState(() => currentApiBaseUrl());
+  const [deleting, setDeleting] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,14 +53,40 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const runDeleteAll = async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      await cancelAllReminders();
+      await deleteAllData();
+      router.replace('/language');
+    } catch {
+      Alert.alert(t('settings.deleteData'), t('account.errGeneric'));
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const confirmDelete = () => {
+    if (deleting) return;
+    if (Platform.OS === 'web') {
+      const confirmed =
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm(`${t('settings.deleteTitle')}\n\n${t('settings.deleteBody')}`)
+          : true;
+      if (confirmed) {
+        void runDeleteAll();
+      }
+      return;
+    }
+
     Alert.alert(t('settings.deleteTitle'), t('settings.deleteBody'), [
       { text: t('settings.cancel'), style: 'cancel' },
       {
         text: t('settings.delete'),
         style: 'destructive',
         onPress: () => {
-          void cancelAllReminders().then(() => deleteAllData()).then(() => router.replace('/language'));
+          void runDeleteAll();
         },
       },
     ]);
@@ -160,8 +187,9 @@ export default function SettingsScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('settings.deleteData')}
+          disabled={deleting}
           onPress={confirmDelete}
-          style={({ pressed }) => [styles.row, styles.danger, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.row, styles.danger, (pressed || deleting) && styles.pressed]}
         >
           <Ionicons name="trash-outline" size={24} color="#D32F2F" />
           <Text style={[styles.rowLabel, styles.dangerText]}>{t('settings.deleteData')}</Text>
