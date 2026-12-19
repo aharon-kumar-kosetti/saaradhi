@@ -8,7 +8,7 @@ import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import type { TKey } from '@/i18n/translations';
 import { fetchAudit } from '@/lib/auth';
-import { useAuth } from '@/lib/auth-context';
+import { useAuth } from '@/lib/api-auth-context';
 import { useSettings } from '@/lib/settings-context';
 import type { AuditEntry } from '@/types/auth';
 
@@ -21,6 +21,8 @@ const ACTION_KEYS: Record<string, TKey> = {
   'helper.viewed': 'audit.action.helper.viewed',
   'admin.users_viewed': 'audit.action.admin.users_viewed',
   'admin.review_viewed': 'audit.action.admin.review_viewed',
+  'share.created': 'audit.action.share.created',
+  'share.viewed': 'audit.action.share.viewed',
 };
 
 const ROLE_KEYS: Record<string, TKey> = {
@@ -32,7 +34,7 @@ const ROLE_KEYS: Record<string, TKey> = {
 
 export default function AuditScreen() {
   const { t, language } = useSettings();
-  const { apiUser: user, apiLoading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<TKey | null>(null);

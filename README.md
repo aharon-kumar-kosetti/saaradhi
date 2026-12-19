@@ -99,7 +99,7 @@ You do not need to download anything to understand Saaradhi. This page walks you
 | Plain-language explanation | What it is, what happens if ignored, what to do, with Read Aloud | 🎨 Designed |
 | Scam check | Safe / Suspicious / Dangerous with reasons, checked against the trusted registry | 🎨 Designed |
 | Form guide | Field-by-field help, document checklist, draft letters (Telugu, Hindi, English), prepare-only | 🎨 Designed |
-| Deadlines and reminders | Countdown dashboard and local reminders at 7, 3 and 1 days and on the due day | 🎨 Designed |
+| Deadlines and reminders | Local reminders set automatically from the confirmed due date at 7, 3 and 1 days before and on the due day | ✅ Working |
 | Voice guide | Speak in Telugu or Hindi and the app guides you step by step | 🗺️ Planned |
 | Human review | Send a summary to an admin queue, only with consent | 🗺️ Planned |
 
@@ -206,6 +206,40 @@ EXPO_PUBLIC_SUPABASE_URL=
 EXPO_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
+### Voice-guided forms, PDF and family share (R3)
+
+The app has three voice-guided forms: **pension**, **ration card** and **income certificate**.
+
+```bash
+cd api && npm run start:dev          # needs SARVAM_API_KEY for voice answers
+cd app && npx expo start             # open in Expo Go
+```
+
+1. Open **Fill a form by voice** on Home and choose a form.
+2. Each question is read aloud in Telugu, Hindi or English. Tap **Speak answer** to record. Saaradhi then structures the answer for the box — "my father name is Suresh Kumar" becomes `Suresh Kumar`, "15 August 1960" becomes `15/08/1960`, "forty five thousand" becomes `45000` — so you can check or edit a clean value instead of the raw speech. You can also type any answer.
+3. Review the answers and tap **Make the filled PDF**. Pick **Andhra Pradesh** or **Telangana** on the form screen; the PDF mirrors that state's official paper form on a single A4 page — bilingual (English + Telugu) government/department letterhead, numbered boxed sections, photograph box, declaration, signature/thumb-impression line and an office-use box — with a clear "not submitted, not an official document" footer.
+4. Tap **Send link to family** to create a share link (`POST /share`). A family member can open `GET /share/<id>` to read the explanation and download `GET /share/<id>/form.pdf`; links expire after `SHARE_TTL_DAYS` (default 7).
+
+Voice input uses Sarvam speech-to-text (`SARVAM_STT_MODEL`, default `saaras:v4`), then `POST /forms/parse-answer` (Gemini) to turn the loose speech into the value for the current box, formatting dates, numbers, Aadhaar, mobile numbers and names. If the voice or the structuring step is unavailable, the raw transcript stays in the box and typing still works. Draft answers stay on the phone for 90 days and are cleared by **Delete my data**. The app never submits the form anywhere.
+
+#### Deadline reminders
+
+When a notice with a due date is saved, reminders are scheduled automatically on the device for 7, 3 and 1 days before the due date and on the due day, at 9 in the morning (offsets already in the past are skipped). Saving asks for notification permission once; if it is refused the notice still saves without reminders, and they can be turned on from the notice's guide screen. Tapping a reminder notification opens the saved notice.
+
+#### APK build and server address
+
+- Set `EXPO_PUBLIC_API_URL` in `app/.env` to the computer's LAN address (for example `http://192.168.1.5:3000`) or a deployed HTTPS API URL before building the APK.
+- The APK can also change the server at runtime: **Settings → Server address → Save and test**. This is stored on the phone and survives app restarts. Home shows a red banner with a shortcut to this screen when the API cannot be reached, so an APK still works when the laptop IP changes.
+- The Android project allows HTTP (cleartext) traffic for LAN development and declares camera, microphone, photo and notification permissions. `expo-print`, `expo-sharing`, `expo-audio` and `expo-speech` are native modules, so an existing APK must be rebuilt after pulling this code.
+- Family links use the same API address: if the phone uses `http://192.168.x.x:3000`, the family member opens that URL on the same Wi-Fi; for anywhere access, deploy the API over HTTPS and set its URL as the server address (and `PUBLIC_API_URL` in `api/.env` if needed).
+
+Run API tests and e2e (includes STT validation and family share):
+
+```bash
+cd api && npm test
+cd api && npm run test:e2e
+```
+
 ### Accounts, roles and audit (R4)
 
 The API protects data with three roles: `elderly_user`, `family_helper` and `admin`.
@@ -226,9 +260,15 @@ Demo accounts (change them before real use):
 
 - Login: `POST /auth/login` returns a Bearer token. Put `JWT_SECRET` (16+ random characters) in `api/.env`.
 - Tokens expire after `AUTH_TOKEN_TTL_HOURS` (default 12 hours).
-- Rate limits: login 10, extract 30, speech 60, review 20, others 200 per IP per 15 minutes. Over the limit returns HTTP 429 with `code: rate_limited` and `Retry-After`. Change limits in `.env`.
+- Rate limits: login 10, extract 30, speech 60, review 20, share 20, others 200 per IP per 15 minutes. Over the limit returns HTTP 429 with `code: rate_limited` and `Retry-After`. Change limits in `.env`.
 - Audit log: `api/.data/audit-log.json` holds user id, role, time and action for login, failed login, notice scan, review request and admin views. It never holds notice text, photos, emails or passwords.
 - The app has an Account screen in Settings. Sign in as admin to open the audit log.
+
+### Trusted registry and official domains
+
+`data/trusted_registry.json` decides what is official. Its entries stay `verified: false` and `last_verified: null` until the owner checks the department site. Only the owner sets them to `true`.
+
+`official_gov_domains_500.csv` holds 500 candidate domains. Run `cd api && npm run import:domains` to import the Andhra Pradesh, Telangana and Central rows (381 entries) as unverified candidates. The importer never sets `verified: true` or `last_verified`.
 
 ## Repository layout
 

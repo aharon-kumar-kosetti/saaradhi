@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { API_URL_STORAGE_KEY } from '@/lib/api-config';
 import type { Language } from '@/types/notice';
 
 /** Bump when the consent text changes so everyone is asked again. */
@@ -53,6 +54,7 @@ export async function saveSettings(settings: Settings): Promise<void> {
  */
 export async function clearAllLocalData(): Promise<void> {
   const keys = await AsyncStorage.getAllKeys();
-  const removable = keys.filter((key) => key !== AUTH_STORAGE_KEY);
+  // The API address is app configuration, not personal data, so "delete my data" keeps it.
+  const removable = keys.filter((key) => key !== AUTH_STORAGE_KEY && key !== API_URL_STORAGE_KEY);
   if (removable.length > 0) await AsyncStorage.multiRemove(removable);
 }

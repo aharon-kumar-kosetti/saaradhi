@@ -26,10 +26,9 @@ describe('API (e2e)', () => {
 
   it('GET /extract/status says whether photo reading is configured', async () => {
     const response = await request(app.getHttpServer()).get('/extract/status').expect(200);
-    expect(response.body).toMatchObject({
-      configured: expect.any(Boolean),
-      model: expect.anything(),
-    });
+    expect(response.body.configured).toEqual(expect.any(Boolean));
+    if (response.body.configured) expect(response.body.model).toEqual(expect.any(String));
+    else expect(response.body.model).toBeNull();
     expect(response.headers['cache-control']).toBe('no-store');
   });
 
@@ -141,6 +140,33 @@ describe('API (e2e)', () => {
     expect(response.body).toMatchObject({ status: 'open', consent: true });
     expect(response.body.summary).toBe('APSPDCL / financial_utility');
   });
+
+  it('POST /speech/stt validates its body', async () => {
+    await request(app.getHttpServer()).post('/speech/stt').send({ mimeType: 'audio/mp4' }).expect(400);
+    await request(app.getHttpServer())
+      .post('/speech/stt')
+      .send({ audioBase64: 'not base64!', mimeType: 'audio/mp4', language: 'te' })
+      .expect(400);
+    await request(app.getHttpServer())
+      .post('/speech/stt')
+      .send({ audioBase64: Buffer.from('audio').toString('base64'), mimeType: 'text/plain' })
+      .expect(400);
+  });
+
+  it.skipIf(Boolean(process.env.SARVAM_API_KEY))(
+    'POST /speech/stt explains that voice input needs a key',
+    async () => {
+      await request(app.getHttpServer())
+        .post('/speech/stt')
+        .send({
+          audioBase64: Buffer.from('audio').toString('base64'),
+          mimeType: 'audio/mp4',
+          language: 'te',
+        })
+        .expect(503)
+        .expect((res) => expect(res.body.code).toBe('not_configured'));
+    },
+  );
 
   it.skipIf(Boolean(process.env.GEMINI_API_KEY))(
     'POST /extract explains that photos need a key',

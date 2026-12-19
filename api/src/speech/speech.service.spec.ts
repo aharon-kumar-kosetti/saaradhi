@@ -1,4 +1,4 @@
-import { ServiceUnavailableException } from '@nestjs/common';
+import { ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { SpeechService, splitForSpeech } from './speech.service.js';
@@ -103,5 +103,78 @@ describe('SpeechService', () => {
     await expect(service.synthesize('Hello', 'en', { fetch: fakeFetch })).rejects.toMatchObject({
       response: { code: 'upstream_unavailable' },
     });
+  });
+
+  it('reports not configured without a key and refuses to transcribe', async () => {
+    delete process.env.SARVAM_API_KEY;
+    const service = new SpeechService();
+    await expect(service.transcribe(Buffer.from('audio'), 'audio/mp4', 'te')).rejects.toBeInstanceOf(
+      ServiceUnavailableException,
+    );
+  });
+
+  it('sends audio, model and language code to Sarvam speech-to-text', async () => {
+    process.env.SARVAM_API_KEY = 'test-key';
+    const service = new SpeechService();
+    let seenUrl = '';
+    let seenKey = '';
+    let seenBody: FormData | undefined;
+
+    const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+      seenUrl = String(url);
+      seenKey = (init?.headers as Record<string, string>)['api-subscription-key'] ?? '';
+      if (init?.body instanceof FormData) seenBody = init.body;
+      return okResponse({ request_id: 'r1', transcript: '  Ravi Kumar  ' });
+    }) as typeof fetch;
+
+    const result = await service.transcribe(Buffer.from('audio-bytes'), 'audio/mp4', 'te', {
+      fetch: fakeFetch,
+    });
+
+    expect(seenUrl).toBe('https://api.sarvam.ai/speech-to-text');
+    expect(seenKey).toBe('test-key');
+    expect(seenBody).toBeInstanceOf(FormData);
+    expect((seenBody as FormData).get('language_code')).toBe('te-IN');
+    expect((seenBody as FormData).get('model')).toBe('saaras:v4');
+    expect((seenBody as FormData).get('file')).toBeInstanceOf(Blob);
+    expect(result).toEqual({ text: 'Ravi Kumar', language: 'te', model: 'saaras:v4' });
+  });
+
+  it('uses the configured STT model from the environment', async () => {
+    process.env.SARVAM_API_KEY = 'test-key';
+    process.env.SARVAM_STT_MODEL = 'saaras:v3';
+    const service = new SpeechService();
+    let model = '';
+    const fakeFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      model = String((init?.body as FormData).get('model'));
+      return okResponse({ transcript: 'नमस्ते' });
+    }) as typeof fetch;
+
+    const result = await service.transcribe(Buffer.from('audio'), 'audio/mp4', 'hi', {
+      fetch: fakeFetch,
+    });
+    expect(model).toBe('saaras:v3');
+    expect(result.text).toBe('नमस्ते');
+    delete process.env.SARVAM_STT_MODEL;
+  });
+
+  it('returns upstream_unavailable when speech-to-text fails', async () => {
+    process.env.SARVAM_API_KEY = 'test-key';
+    const service = new SpeechService();
+    const fakeFetch = (async () => new Response('nope', { status: 500 })) as typeof fetch;
+
+    await expect(
+      service.transcribe(Buffer.from('audio'), 'audio/mp4', 'en', { fetch: fakeFetch }),
+    ).rejects.toMatchObject({ response: { code: 'upstream_unavailable' } });
+  });
+
+  it('rejects an empty transcript as unreadable', async () => {
+    process.env.SARVAM_API_KEY = 'test-key';
+    const service = new SpeechService();
+    const fakeFetch = (async () => okResponse({ transcript: '   ' })) as typeof fetch;
+
+    await expect(
+      service.transcribe(Buffer.from('audio'), 'audio/mp4', 'en', { fetch: fakeFetch }),
+    ).rejects.toBeInstanceOf(UnprocessableEntityException);
   });
 });

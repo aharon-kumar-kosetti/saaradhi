@@ -1,11 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { LANGUAGE_NAMES } from '@/i18n/translations';
+import { currentApiBaseUrl } from '@/lib/api';
+import { useAuth as useApiAuth } from '@/lib/api-auth-context';
 import { useAuth } from '@/lib/auth-context';
 import { maskPhone } from '@/lib/countries';
 import { cancelAllReminders } from '@/lib/reminders';
@@ -14,8 +17,16 @@ import { displayAccountIdentifier } from '@/lib/username-auth';
 
 export default function SettingsScreen() {
   const { t, language, deleteAllData, setGuestMode } = useSettings();
-  const { session, user, signOut, configured, apiUser } = useAuth();
+  const { session, user, signOut, configured } = useAuth();
+  const { user: apiUser } = useApiAuth();
   const version = Constants.expoConfig?.version ?? '—';
+  const [serverUrl, setServerUrl] = useState(() => currentApiBaseUrl());
+
+  useFocusEffect(
+    useCallback(() => {
+      setServerUrl(currentApiBaseUrl());
+    }, []),
+  );
 
   const confirmSignOut = () => {
     Alert.alert(t('settings.signOutTitle'), t('settings.signOutBody'), [
@@ -84,6 +95,20 @@ export default function SettingsScreen() {
           <View style={styles.rowText}>
             <Text style={styles.rowLabel}>{t('settings.language')}</Text>
             <Text style={styles.rowValue}>{LANGUAGE_NAMES[language]}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('settings.server')}
+          onPress={() => router.push('/server')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="server-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('settings.server')}</Text>
+            <Text style={styles.rowValue}>{serverUrl}</Text>
           </View>
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>

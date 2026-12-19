@@ -73,24 +73,32 @@ export function levenshtein(a: string, b: string): number {
  * evidence that a link is imitating something, never evidence that it is genuine.
  */
 export function isLookalike(host: string, officialDomains: string[]): boolean {
-  for (const official of officialDomains) {
-    if (!official || isOfficial(host, [official])) continue;
+  // A domain listed as official is never a lookalike of another listed domain (e.g. two similar discoms).
+  if (isOfficial(host, officialDomains)) return false;
 
-    const officialLabel = official.split('.')[0] ?? '';
+  for (const official of officialDomains) {
+    if (!official) continue;
+
+    // "apspdcl.in.pay-now.xyz", "health.telangana.gov.in.evil.com": the full official host is buried inside.
+    if (host.includes(official)) return true;
+
+    // Compare brand labels of the registrable domain, not of a subdomain like "health".
+    const officialBase = registrableDomain(official);
+    const officialLabel = officialBase.split('.')[0] ?? '';
     if (officialLabel.length < 4) continue;
 
     const hostLabel = host.split('.')[0] ?? '';
-    // "apspdcl-bill.xyz", "apspdcl.in.pay-now.xyz": the real name is only a part of the host.
-    if (host.includes(officialLabel) && registrableDomain(host) !== registrableDomain(official)) {
-      return true;
-    }
     if (foldDigits(hostLabel) === foldDigits(officialLabel)) return true;
     if (
       officialLabel.length >= 5 &&
       hostLabel.length >= 5 &&
-      !hostLabel.includes(officialLabel) &&
+      Math.abs(hostLabel.length - officialLabel.length) <= 2 &&
       levenshtein(hostLabel, officialLabel) <= 2
     ) {
+      return true;
+    }
+    // "apspdcl-bill.xyz": the brand is one part of a hyphenated host label.
+    if (officialLabel.length >= 5 && (hostLabel.startsWith(`${officialLabel}-`) || hostLabel.endsWith(`-${officialLabel}`))) {
       return true;
     }
   }

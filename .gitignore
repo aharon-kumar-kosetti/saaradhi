@@ -11,6 +11,11 @@ data/notices/real/
 .DS_Store
 Thumbs.db
 *.swp
+.idea/
+
+# Android binaries
+*.apk
+*.aab
 
 # build & test caches
 coverage/

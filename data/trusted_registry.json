@@ -1,18 +1,4983 @@
 {
-  "_readme": "TEMPLATE. Every entry starts with verified=false. A human must confirm each domain from the department's official site before setting verified=true and filling last_verified. The app must NOT treat verified=false entries as official.",
+  "_readme": "Every entry starts with verified=false. Only the owner sets verified=true and last_verified after checking the department site. Entries imported from official_gov_domains_500.csv are unverified candidates and must not be treated as official.",
   "departments": [
-    {"department": "APSPDCL", "state": "AP", "domains": ["apspdcl.in"], "payment_gateways": [],
-     "ref_regex": "TODO: confirm service number format from a real bill", "helpline": "TODO",
-     "portal_url": "https://www.apspdcl.in", "verified": false, "last_verified": null},
-    {"department": "TGSPDCL", "state": "TS", "domains": ["TODO: confirm official domain"], "payment_gateways": [],
-     "ref_regex": "TODO", "helpline": "TODO", "portal_url": "TODO", "verified": false, "last_verified": null},
-    {"department": "EXAMPLE_PROPERTY_TAX_BODY", "state": "AP", "domains": ["TODO"], "payment_gateways": [],
-     "ref_regex": "TODO", "helpline": "TODO", "portal_url": "TODO", "verified": false, "last_verified": null}
+    {
+      "department": "APSPDCL",
+      "state": "AP",
+      "domains": [
+        "apspdcl.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": "TODO: confirm service number format from a real bill",
+      "helpline": "TODO",
+      "portal_url": "https://www.apspdcl.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bhagyanagar Gas Limited (AP/TS)",
+      "state": "TS",
+      "domains": [
+        "bglgas.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-5654",
+      "portal_url": "https://bglgas.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Godavari Gas Pvt Ltd (East/West Godavari)",
+      "state": "AP",
+      "domains": [
+        "godavarigas.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-9991",
+      "portal_url": "https://godavarigas.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Government of Andhra Pradesh",
+      "state": "AP",
+      "domains": [
+        "ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Government of Telangana",
+      "state": "TS",
+      "domains": [
+        "telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Eastern Power Distribution Company of AP (APEPDCL)",
+      "state": "AP",
+      "domains": [
+        "apepdcl.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://apepdcl.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "APEPDCL Consumer Portal",
+      "state": "AP",
+      "domains": [
+        "apeasternpower.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://apeasternpower.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Power Distribution Company of AP (APCPDCL)",
+      "state": "AP",
+      "domains": [
+        "apcpdcl.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://apcpdcl.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Transmission Corporation of Andhra Pradesh",
+      "state": "AP",
+      "domains": [
+        "aptransco.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://aptransco.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Power Generation Corporation",
+      "state": "AP",
+      "domains": [
+        "apgenco.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://apgenco.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Electricity Regulatory Commission",
+      "state": "AP",
+      "domains": [
+        "aperc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23397381",
+      "portal_url": "https://aperc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Southern Power Distribution Company of Telangana (TGSPDCL)",
+      "state": "TS",
+      "domains": [
+        "tgsouthernpower.org"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://tgsouthernpower.org",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Southern Power Portal",
+      "state": "TS",
+      "domains": [
+        "tssouthernpower.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://tssouthernpower.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Northern Power Distribution Company of Telangana (TGNPDCL)",
+      "state": "TS",
+      "domains": [
+        "tgnpdcl.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://tgnpdcl.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Northern Power Portal",
+      "state": "TS",
+      "domains": [
+        "tsnpdcl.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://tsnpdcl.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Transmission Corporation of Telangana",
+      "state": "TS",
+      "domains": [
+        "tstransco.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://tstransco.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Electricity Regulatory Commission",
+      "state": "TS",
+      "domains": [
+        "tgerc.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23397625",
+      "portal_url": "https://tgerc.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "MeeSeva Andhra Pradesh",
+      "state": "AP",
+      "domains": [
+        "ap.meeseva.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1100",
+      "portal_url": "https://ap.meeseva.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "MeeSeva Telangana",
+      "state": "TS",
+      "domains": [
+        "ts.meeseva.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://ts.meeseva.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Grama & Ward Sachivalayam",
+      "state": "AP",
+      "domains": [
+        "gramawardsachivalayam.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://gramawardsachivalayam.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Dr. NTR Vaidya Seva / AP Aarogyasri",
+      "state": "AP",
+      "domains": [
+        "ysraarogyasri.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://ysraarogyasri.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Aarogyasri Health Care Trust Telangana",
+      "state": "TS",
+      "domains": [
+        "aarogyasri.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://aarogyasri.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra Pradesh Transport Department",
+      "state": "AP",
+      "domains": [
+        "aptransport.org"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0866-2576201",
+      "portal_url": "https://aptransport.org",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Transport Department",
+      "state": "TS",
+      "domains": [
+        "transport.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23370081",
+      "portal_url": "https://transport.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Police e-Challan",
+      "state": "TS",
+      "domains": [
+        "echallan.tspolice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "100",
+      "portal_url": "https://echallan.tspolice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra Pradesh Police Citizen Portal",
+      "state": "AP",
+      "domains": [
+        "citizen.appolice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "100",
+      "portal_url": "https://citizen.appolice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana State Police",
+      "state": "TS",
+      "domains": [
+        "tspolice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "100",
+      "portal_url": "https://tspolice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra Pradesh Police",
+      "state": "AP",
+      "domains": [
+        "appolice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "100",
+      "portal_url": "https://appolice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Meebhoomi AP Land Records",
+      "state": "AP",
+      "domains": [
+        "meebhoomi.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://meebhoomi.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Registration & Stamps (IGRS)",
+      "state": "AP",
+      "domains": [
+        "registration.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://registration.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Land Records Portal (Dharani/Bhu Bharati)",
+      "state": "TS",
+      "domains": [
+        "dharani.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://dharani.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Registration & Stamps",
+      "state": "TS",
+      "domains": [
+        "registration.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://registration.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Civil Supplies & Ration Card (ePDS)",
+      "state": "AP",
+      "domains": [
+        "epdsap.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1967",
+      "portal_url": "https://epdsap.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Civil Supplies & Ration Card",
+      "state": "TS",
+      "domains": [
+        "epds.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1967",
+      "portal_url": "https://epds.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Jnanabhumi AP Scholarships",
+      "state": "AP",
+      "domains": [
+        "jnanabhumi.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://jnanabhumi.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana ePASS Scholarships",
+      "state": "TS",
+      "domains": [
+        "telanganaepass.cgg.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23390228",
+      "portal_url": "https://telanganaepass.cgg.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Social Security Pensions",
+      "state": "AP",
+      "domains": [
+        "sspensions.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://sspensions.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Aasara Pensions",
+      "state": "TS",
+      "domains": [
+        "aasara.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://aasara.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Hyderabad Metropolitan Water Supply (HMWS&SB)",
+      "state": "TS",
+      "domains": [
+        "hyderabadwater.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155313",
+      "portal_url": "https://hyderabadwater.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Greater Hyderabad Municipal Corporation",
+      "state": "TS",
+      "domains": [
+        "ghmc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-21111111",
+      "portal_url": "https://ghmc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Greater Visakhapatnam Municipal Corporation",
+      "state": "AP",
+      "domains": [
+        "gvmc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-00009",
+      "portal_url": "https://gvmc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Commissioner & Director of Municipal Admin",
+      "state": "AP",
+      "domains": [
+        "cdma.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://cdma.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Municipal Administration",
+      "state": "TS",
+      "domains": [
+        "cdma.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://cdma.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Commercial Taxes Department",
+      "state": "AP",
+      "domains": [
+        "apct.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-3787",
+      "portal_url": "https://apct.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Commercial Taxes Department",
+      "state": "TS",
+      "domains": [
+        "tgct.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-3787",
+      "portal_url": "https://tgct.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP State Road Transport Corporation",
+      "state": "AP",
+      "domains": [
+        "apsrtc.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0866-2570005",
+      "portal_url": "https://apsrtc.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana State Road Transport Corporation",
+      "state": "TS",
+      "domains": [
+        "tgsrtc.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-69440000",
+      "portal_url": "https://tgsrtc.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP State Council of Higher Education",
+      "state": "AP",
+      "domains": [
+        "apsche.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "08645-274410",
+      "portal_url": "https://apsche.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana State Council of Higher Education",
+      "state": "TS",
+      "domains": [
+        "tsche.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23331117",
+      "portal_url": "https://tsche.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Board of Secondary Education AP",
+      "state": "AP",
+      "domains": [
+        "bse.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0866-2974540",
+      "portal_url": "https://bse.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Board of Secondary Education Telangana",
+      "state": "TS",
+      "domains": [
+        "bse.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23230942",
+      "portal_url": "https://bse.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Board of Intermediate Education AP",
+      "state": "AP",
+      "domains": [
+        "bieap.apcfss.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0866-2974130",
+      "portal_url": "https://bieap.apcfss.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Board of Intermediate Education",
+      "state": "TS",
+      "domains": [
+        "tgbie.cgg.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-24655027",
+      "portal_url": "https://tgbie.cgg.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra Pradesh Public Service Commission",
+      "state": "AP",
+      "domains": [
+        "psc.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0866-2527820",
+      "portal_url": "https://psc.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana State Public Service Commission",
+      "state": "TS",
+      "domains": [
+        "tspsc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-22445566",
+      "portal_url": "https://tspsc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "High Court of Andhra Pradesh",
+      "state": "AP",
+      "domains": [
+        "aphc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0863-2372613",
+      "portal_url": "https://aphc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "High Court for the State of Telangana",
+      "state": "TS",
+      "domains": [
+        "tshc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23688320",
+      "portal_url": "https://tshc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Comprehensive Financial Management System",
+      "state": "AP",
+      "domains": [
+        "cfms.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://cfms.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Directorate of Treasuries",
+      "state": "TS",
+      "domains": [
+        "treasury.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-24756055",
+      "portal_url": "https://treasury.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Health, Medical & Family Welfare",
+      "state": "AP",
+      "domains": [
+        "hmfw.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://hmfw.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Health & Family Welfare",
+      "state": "TS",
+      "domains": [
+        "health.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://health.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Agriculture Department",
+      "state": "AP",
+      "domains": [
+        "apagrisnet.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155251",
+      "portal_url": "https://apagrisnet.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Agriculture Department",
+      "state": "TS",
+      "domains": [
+        "agri.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://agri.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Water Resources Department",
+      "state": "AP",
+      "domains": [
+        "irrigationap.cgg.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://irrigationap.cgg.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Irrigation & CAD",
+      "state": "TS",
+      "domains": [
+        "irrigation.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-1110",
+      "portal_url": "https://irrigation.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Industries & Commerce",
+      "state": "AP",
+      "domains": [
+        "apindustries.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://apindustries.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana TS-iPASS Industrial Approvals",
+      "state": "TS",
+      "domains": [
+        "tsipass.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23441636",
+      "portal_url": "https://tsipass.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Forest Department",
+      "state": "AP",
+      "domains": [
+        "apforests.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-5909",
+      "portal_url": "https://apforests.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Forest Department",
+      "state": "TS",
+      "domains": [
+        "forests.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-5364",
+      "portal_url": "https://forests.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra Pradesh Tourism",
+      "state": "AP",
+      "domains": [
+        "aptourism.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-45454",
+      "portal_url": "https://aptourism.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telangana Tourism",
+      "state": "TS",
+      "domains": [
+        "tourism.telangana.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-46464",
+      "portal_url": "https://tourism.telangana.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AP Endowments Department",
+      "state": "AP",
+      "domains": [
+        "apendowments.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1902",
+      "portal_url": "https://apendowments.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Tirumala Tirupati Devasthanams (TTD)",
+      "state": "AP",
+      "domains": [
+        "tirupatibalaji.ap.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155257",
+      "portal_url": "https://tirupatibalaji.ap.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Portal of India",
+      "state": "IN",
+      "domains": [
+        "india.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://india.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "MyGov Citizen Engagement Platform",
+      "state": "IN",
+      "domains": [
+        "mygov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-7800",
+      "portal_url": "https://mygov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Digital India Programme",
+      "state": "IN",
+      "domains": [
+        "digitalindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://digitalindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Prime Minister's Office",
+      "state": "IN",
+      "domains": [
+        "pmindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23012312",
+      "portal_url": "https://pmindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "President of India",
+      "state": "IN",
+      "domains": [
+        "presidentofindia.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23015321",
+      "portal_url": "https://presidentofindia.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Vice President of India",
+      "state": "IN",
+      "domains": [
+        "vicepresidentofindia.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23016422",
+      "portal_url": "https://vicepresidentofindia.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Parliament of India",
+      "state": "IN",
+      "domains": [
+        "sansad.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23034292",
+      "portal_url": "https://sansad.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Cabinet Secretariat",
+      "state": "IN",
+      "domains": [
+        "cabsec.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23016696",
+      "portal_url": "https://cabsec.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NITI Aayog",
+      "state": "IN",
+      "domains": [
+        "niti.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23096620",
+      "portal_url": "https://niti.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Electronics & IT",
+      "state": "IN",
+      "domains": [
+        "meity.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24369191",
+      "portal_url": "https://meity.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Home Affairs",
+      "state": "IN",
+      "domains": [
+        "mha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23092462",
+      "portal_url": "https://mha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Finance",
+      "state": "IN",
+      "domains": [
+        "finmin.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23092611",
+      "portal_url": "https://finmin.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Economic Affairs",
+      "state": "IN",
+      "domains": [
+        "dea.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23092611",
+      "portal_url": "https://dea.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Expenditure",
+      "state": "IN",
+      "domains": [
+        "doe.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23092929",
+      "portal_url": "https://doe.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Revenue",
+      "state": "IN",
+      "domains": [
+        "dor.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23092653",
+      "portal_url": "https://dor.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Financial Services",
+      "state": "IN",
+      "domains": [
+        "financialservices.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23748787",
+      "portal_url": "https://financialservices.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Health & Family Welfare",
+      "state": "IN",
+      "domains": [
+        "mohfw.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1075",
+      "portal_url": "https://mohfw.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Education",
+      "state": "IN",
+      "domains": [
+        "education.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23386451",
+      "portal_url": "https://education.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Road Transport & Highways",
+      "state": "IN",
+      "domains": [
+        "morth.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1033",
+      "portal_url": "https://morth.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Power",
+      "state": "IN",
+      "domains": [
+        "powermin.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1912",
+      "portal_url": "https://powermin.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of New & Renewable Energy",
+      "state": "IN",
+      "domains": [
+        "mnre.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-3333",
+      "portal_url": "https://mnre.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Agriculture & Farmers Welfare",
+      "state": "IN",
+      "domains": [
+        "agriwelfare.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1551",
+      "portal_url": "https://agriwelfare.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Labour & Employment",
+      "state": "IN",
+      "domains": [
+        "labour.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14434",
+      "portal_url": "https://labour.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Rural Development",
+      "state": "IN",
+      "domains": [
+        "rural.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382230",
+      "portal_url": "https://rural.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Housing & Urban Affairs",
+      "state": "IN",
+      "domains": [
+        "mohua.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23062377",
+      "portal_url": "https://mohua.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of External Affairs",
+      "state": "IN",
+      "domains": [
+        "mea.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-258-1800",
+      "portal_url": "https://mea.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Defence",
+      "state": "IN",
+      "domains": [
+        "mod.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23012380",
+      "portal_url": "https://mod.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Law & Justice",
+      "state": "IN",
+      "domains": [
+        "lawmin.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23384777",
+      "portal_url": "https://lawmin.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Corporate Affairs",
+      "state": "IN",
+      "domains": [
+        "mca.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0124-4832500",
+      "portal_url": "https://mca.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Commerce & Industry",
+      "state": "IN",
+      "domains": [
+        "commerce.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23062261",
+      "portal_url": "https://commerce.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Consumer Affairs",
+      "state": "IN",
+      "domains": [
+        "consumeraffairs.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1915",
+      "portal_url": "https://consumeraffairs.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Food & Public Distribution",
+      "state": "IN",
+      "domains": [
+        "dfpd.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1967",
+      "portal_url": "https://dfpd.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Women & Child Development",
+      "state": "IN",
+      "domains": [
+        "wcd.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "181",
+      "portal_url": "https://wcd.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Social Justice & Empowerment",
+      "state": "IN",
+      "domains": [
+        "socialjustice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14566",
+      "portal_url": "https://socialjustice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Tribal Affairs",
+      "state": "IN",
+      "domains": [
+        "tribal.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23388482",
+      "portal_url": "https://tribal.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Minority Affairs",
+      "state": "IN",
+      "domains": [
+        "minorityaffairs.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-2001",
+      "portal_url": "https://minorityaffairs.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of MSME",
+      "state": "IN",
+      "domains": [
+        "msme.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1955",
+      "portal_url": "https://msme.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Skill Development",
+      "state": "IN",
+      "domains": [
+        "msde.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-123-9626",
+      "portal_url": "https://msde.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Environment, Forest & Climate Change",
+      "state": "IN",
+      "domains": [
+        "moef.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-20819263",
+      "portal_url": "https://moef.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Jal Shakti",
+      "state": "IN",
+      "domains": [
+        "jalshakti-dowr.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23710305",
+      "portal_url": "https://jalshakti-dowr.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Petroleum & Natural Gas",
+      "state": "IN",
+      "domains": [
+        "mopng.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://mopng.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Coal",
+      "state": "IN",
+      "domains": [
+        "coal.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23384884",
+      "portal_url": "https://coal.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Mines",
+      "state": "IN",
+      "domains": [
+        "mines.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23385173",
+      "portal_url": "https://mines.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Steel",
+      "state": "IN",
+      "domains": [
+        "steel.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23063489",
+      "portal_url": "https://steel.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Textiles",
+      "state": "IN",
+      "domains": [
+        "texmin.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23061769",
+      "portal_url": "https://texmin.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Civil Aviation",
+      "state": "IN",
+      "domains": [
+        "civilaviation.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24610358",
+      "portal_url": "https://civilaviation.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Ports, Shipping & Waterways",
+      "state": "IN",
+      "domains": [
+        "shipmin.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23714938",
+      "portal_url": "https://shipmin.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Information & Broadcasting",
+      "state": "IN",
+      "domains": [
+        "mib.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382639",
+      "portal_url": "https://mib.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Press Information Bureau",
+      "state": "IN",
+      "domains": [
+        "pib.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23389338",
+      "portal_url": "https://pib.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Ayush",
+      "state": "IN",
+      "domains": [
+        "ayush.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14443",
+      "portal_url": "https://ayush.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Science & Technology",
+      "state": "IN",
+      "domains": [
+        "dst.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26590200",
+      "portal_url": "https://dst.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Biotechnology",
+      "state": "IN",
+      "domains": [
+        "dbtindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24362950",
+      "portal_url": "https://dbtindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Space Research Organisation",
+      "state": "IN",
+      "domains": [
+        "isro.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "080-22172294",
+      "portal_url": "https://isro.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Defence Research & Development Organisation",
+      "state": "IN",
+      "domains": [
+        "drdo.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23011519",
+      "portal_url": "https://drdo.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Atomic Energy",
+      "state": "IN",
+      "domains": [
+        "dae.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "022-22022543",
+      "portal_url": "https://dae.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Personnel & Training",
+      "state": "IN",
+      "domains": [
+        "dopt.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23094848",
+      "portal_url": "https://dopt.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Dept of Administrative Reforms & Public Grievances",
+      "state": "IN",
+      "domains": [
+        "darpg.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://darpg.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Statistics & Programme Implementation",
+      "state": "IN",
+      "domains": [
+        "mospi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23742150",
+      "portal_url": "https://mospi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Food Processing Industries",
+      "state": "IN",
+      "domains": [
+        "mofpi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26493225",
+      "portal_url": "https://mofpi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Fisheries",
+      "state": "IN",
+      "domains": [
+        "dof.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382608",
+      "portal_url": "https://dof.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Dept of Animal Husbandry & Dairying",
+      "state": "IN",
+      "domains": [
+        "dahd.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382608",
+      "portal_url": "https://dahd.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Cooperation",
+      "state": "IN",
+      "domains": [
+        "cooperation.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-20849010",
+      "portal_url": "https://cooperation.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Youth Affairs & Sports",
+      "state": "IN",
+      "domains": [
+        "yas.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382897",
+      "portal_url": "https://yas.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Culture",
+      "state": "IN",
+      "domains": [
+        "indiaculture.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23386995",
+      "portal_url": "https://indiaculture.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Tourism",
+      "state": "IN",
+      "domains": [
+        "tourism.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1363",
+      "portal_url": "https://tourism.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Panchayati Raj",
+      "state": "IN",
+      "domains": [
+        "panchayat.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23389008",
+      "portal_url": "https://panchayat.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Development of North Eastern Region",
+      "state": "IN",
+      "domains": [
+        "mdoner.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23022020",
+      "portal_url": "https://mdoner.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Chemicals & Petrochemicals",
+      "state": "IN",
+      "domains": [
+        "chemicals.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382467",
+      "portal_url": "https://chemicals.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Fertilizers",
+      "state": "IN",
+      "domains": [
+        "fert.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23381275",
+      "portal_url": "https://fert.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Pharmaceuticals",
+      "state": "IN",
+      "domains": [
+        "pharmaceuticals.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23381573",
+      "portal_url": "https://pharmaceuticals.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Heavy Industries",
+      "state": "IN",
+      "domains": [
+        "heavyindustries.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23063633",
+      "portal_url": "https://heavyindustries.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Telecommunications",
+      "state": "IN",
+      "domains": [
+        "dot.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-0420",
+      "portal_url": "https://dot.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Telecom Regulatory Authority of India (TRAI)",
+      "state": "IN",
+      "domains": [
+        "trai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23236308",
+      "portal_url": "https://trai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Sanchar Saathi Telecom Fraud Portal",
+      "state": "IN",
+      "domains": [
+        "sancharsaathi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1930",
+      "portal_url": "https://sancharsaathi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Equipment Identity Register (CEIR)",
+      "state": "IN",
+      "domains": [
+        "ceir.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14422",
+      "portal_url": "https://ceir.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "TAFCOP Mobile Connection Check",
+      "state": "IN",
+      "domains": [
+        "tafcop.sancharsaathi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1930",
+      "portal_url": "https://tafcop.sancharsaathi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bharat Sanchar Nigam Limited (BSNL)",
+      "state": "IN",
+      "domains": [
+        "bsnl.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1503",
+      "portal_url": "https://bsnl.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Mahanagar Telephone Nigam Limited",
+      "state": "IN",
+      "domains": [
+        "mtnl.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1500",
+      "portal_url": "https://mtnl.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Informatics Centre",
+      "state": "IN",
+      "domains": [
+        "nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Open Government Data Platform India",
+      "state": "IN",
+      "domains": [
+        "data.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://data.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Government Services Portal",
+      "state": "IN",
+      "domains": [
+        "services.india.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://services.india.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Income Tax Department e-Filing Portal",
+      "state": "IN",
+      "domains": [
+        "incometax.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-0025",
+      "portal_url": "https://incometax.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Income Tax Department Official Portal",
+      "state": "IN",
+      "domains": [
+        "incometaxindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1961",
+      "portal_url": "https://incometaxindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Income Tax e-Filing Login",
+      "state": "IN",
+      "domains": [
+        "eportal.incometax.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-0025",
+      "portal_url": "https://eportal.incometax.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "TRACES TDS Reconciliation Portal",
+      "state": "IN",
+      "domains": [
+        "tdscpc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-0344",
+      "portal_url": "https://tdscpc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Goods and Services Tax (GST) Portal",
+      "state": "IN",
+      "domains": [
+        "gst.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-4786",
+      "portal_url": "https://gst.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "GST e-Way Bill System",
+      "state": "IN",
+      "domains": [
+        "ewaybillgst.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-4786",
+      "portal_url": "https://ewaybillgst.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "GST e-Invoice Portal",
+      "state": "IN",
+      "domains": [
+        "einvoice1.gst.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-4786",
+      "portal_url": "https://einvoice1.gst.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Board of Indirect Taxes & Customs",
+      "state": "IN",
+      "domains": [
+        "cbic.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-120-0232",
+      "portal_url": "https://cbic.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Customs EDI Gateway",
+      "state": "IN",
+      "domains": [
+        "icegate.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-3010-1000",
+      "portal_url": "https://icegate.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Protean / NSDL PAN Services",
+      "state": "IN",
+      "domains": [
+        "onlineservices.nsdl.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "020-27218080",
+      "portal_url": "https://onlineservices.nsdl.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Protean TIN-PAN Portal",
+      "state": "IN",
+      "domains": [
+        "protean-tinpan.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "020-27218080",
+      "portal_url": "https://protean-tinpan.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "UTIITSL PAN Services",
+      "state": "IN",
+      "domains": [
+        "pan.utiitsl.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "033-40802999",
+      "portal_url": "https://pan.utiitsl.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Reserve Bank of India",
+      "state": "IN",
+      "domains": [
+        "rbi.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14448",
+      "portal_url": "https://rbi.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "RBI Complaint Management System (Ombudsman)",
+      "state": "IN",
+      "domains": [
+        "cms.rbi.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14448",
+      "portal_url": "https://cms.rbi.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "RBI Sachet Fraud Reporting Portal",
+      "state": "IN",
+      "domains": [
+        "sachet.rbi.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14448",
+      "portal_url": "https://sachet.rbi.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "RBI UDGAM Unclaimed Deposits Portal",
+      "state": "IN",
+      "domains": [
+        "udgam.rbi.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14448",
+      "portal_url": "https://udgam.rbi.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Securities and Exchange Board of India",
+      "state": "IN",
+      "domains": [
+        "sebi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-266-7575",
+      "portal_url": "https://sebi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "SEBI SCORES Investor Grievance Portal",
+      "state": "IN",
+      "domains": [
+        "scores.sebi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-266-7575",
+      "portal_url": "https://scores.sebi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Insurance Regulatory & Development Authority",
+      "state": "IN",
+      "domains": [
+        "irdai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155255",
+      "portal_url": "https://irdai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IRDAI Bima Bharosa Grievance Portal",
+      "state": "IN",
+      "domains": [
+        "bimabharosa.irdai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155255",
+      "portal_url": "https://bimabharosa.irdai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Pension Fund Regulatory & Development Authority",
+      "state": "IN",
+      "domains": [
+        "pfrda.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-110-708",
+      "portal_url": "https://pfrda.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Pension System (eNPS)",
+      "state": "IN",
+      "domains": [
+        "enps.nsdl.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-222-080",
+      "portal_url": "https://enps.nsdl.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Payments Corporation of India",
+      "state": "IN",
+      "domains": [
+        "npci.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-120-1740",
+      "portal_url": "https://npci.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "BHIM UPI Official Portal",
+      "state": "IN",
+      "domains": [
+        "bhimupi.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-120-1740",
+      "portal_url": "https://bhimupi.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Employees' Provident Fund Organisation (EPFO)",
+      "state": "IN",
+      "domains": [
+        "epfindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14470",
+      "portal_url": "https://epfindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "EPFO Member e-Sewa Portal",
+      "state": "IN",
+      "domains": [
+        "unifiedportal-mem.epfindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14470",
+      "portal_url": "https://unifiedportal-mem.epfindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "EPFO Member Passbook",
+      "state": "IN",
+      "domains": [
+        "passbook.epfindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14470",
+      "portal_url": "https://passbook.epfindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Employees' State Insurance Corporation (ESIC)",
+      "state": "IN",
+      "domains": [
+        "esic.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-2526",
+      "portal_url": "https://esic.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Life Insurance Corporation of India (LIC)",
+      "state": "IN",
+      "domains": [
+        "licindia.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "022-68276827",
+      "portal_url": "https://licindia.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "The New India Assurance Co. Ltd.",
+      "state": "IN",
+      "domains": [
+        "newindia.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-209-1415",
+      "portal_url": "https://newindia.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "The Oriental Insurance Company",
+      "state": "IN",
+      "domains": [
+        "orientalinsurance.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-118-485",
+      "portal_url": "https://orientalinsurance.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "United India Insurance Company",
+      "state": "IN",
+      "domains": [
+        "uiic.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-33333",
+      "portal_url": "https://uiic.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Insurance Company",
+      "state": "IN",
+      "domains": [
+        "nationalinsurance.nic.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-345-0330",
+      "portal_url": "https://nationalinsurance.nic.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Agriculture Insurance Company of India",
+      "state": "IN",
+      "domains": [
+        "aicofindia.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-116-515",
+      "portal_url": "https://aicofindia.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "State Bank of India",
+      "state": "IN",
+      "domains": [
+        "sbi.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-1234",
+      "portal_url": "https://sbi.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "State Bank of India Internet Banking",
+      "state": "IN",
+      "domains": [
+        "onlinesbi.sbi"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-1234",
+      "portal_url": "https://onlinesbi.sbi",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Punjab National Bank",
+      "state": "IN",
+      "domains": [
+        "pnbindia.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-2222",
+      "portal_url": "https://pnbindia.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bank of Baroda",
+      "state": "IN",
+      "domains": [
+        "bankofbaroda.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-5700",
+      "portal_url": "https://bankofbaroda.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Canara Bank",
+      "state": "IN",
+      "domains": [
+        "canarabank.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-1030",
+      "portal_url": "https://canarabank.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Union Bank of India",
+      "state": "IN",
+      "domains": [
+        "unionbankofindia.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-222-244",
+      "portal_url": "https://unionbankofindia.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Bank",
+      "state": "IN",
+      "domains": [
+        "indianbank.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-425-00000",
+      "portal_url": "https://indianbank.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bank of India",
+      "state": "IN",
+      "domains": [
+        "bankofindia.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-1906",
+      "portal_url": "https://bankofindia.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Bank of India",
+      "state": "IN",
+      "domains": [
+        "centralbankofindia.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-3030",
+      "portal_url": "https://centralbankofindia.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Overseas Bank",
+      "state": "IN",
+      "domains": [
+        "iob.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-890-4445",
+      "portal_url": "https://iob.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "UCO Bank",
+      "state": "IN",
+      "domains": [
+        "ucobank.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-103-0123",
+      "portal_url": "https://ucobank.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bank of Maharashtra",
+      "state": "IN",
+      "domains": [
+        "bankofmaharashtra.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-4526",
+      "portal_url": "https://bankofmaharashtra.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Punjab & Sind Bank",
+      "state": "IN",
+      "domains": [
+        "punjabandsindbank.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-419-8300",
+      "portal_url": "https://punjabandsindbank.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "India Post",
+      "state": "IN",
+      "domains": [
+        "indiapost.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-266-6868",
+      "portal_url": "https://indiapost.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "India Post Payments Bank",
+      "state": "IN",
+      "domains": [
+        "ippbonline.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155299",
+      "portal_url": "https://ippbonline.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NABARD",
+      "state": "IN",
+      "domains": [
+        "nabard.org"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "022-26539895",
+      "portal_url": "https://nabard.org",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "SIDBI",
+      "state": "IN",
+      "domains": [
+        "sidbi.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-22-6753",
+      "portal_url": "https://sidbi.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Housing Bank",
+      "state": "IN",
+      "domains": [
+        "nhb.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-3377",
+      "portal_url": "https://nhb.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Deposit Insurance & Credit Guarantee Corp",
+      "state": "IN",
+      "domains": [
+        "dicgc.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-22-1199",
+      "portal_url": "https://dicgc.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "JanSamarth Credit-Linked Govt Schemes",
+      "state": "IN",
+      "domains": [
+        "jansamarth.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-571-2345",
+      "portal_url": "https://jansamarth.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Pradhan Mantri MUDRA Yojana",
+      "state": "IN",
+      "domains": [
+        "mudra.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1111",
+      "portal_url": "https://mudra.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Pradhan Mantri Jan Dhan Yojana",
+      "state": "IN",
+      "domains": [
+        "pmjdy.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-0001",
+      "portal_url": "https://pmjdy.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Jan Suraksha (PMSBY / PMJJBY / APY)",
+      "state": "IN",
+      "domains": [
+        "jansuraksha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1111",
+      "portal_url": "https://jansuraksha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bharat Kosh Non-Tax Receipt Portal",
+      "state": "IN",
+      "domains": [
+        "bharatkosh.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24665534",
+      "portal_url": "https://bharatkosh.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Government e-Marketplace (GeM)",
+      "state": "IN",
+      "domains": [
+        "gem.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-419-3436",
+      "portal_url": "https://gem.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Public Procurement Portal",
+      "state": "IN",
+      "domains": [
+        "eprocure.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-4001002",
+      "portal_url": "https://eprocure.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Comptroller & Auditor General of India",
+      "state": "IN",
+      "domains": [
+        "cag.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23509240",
+      "portal_url": "https://cag.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Controller General of Defence Accounts",
+      "state": "IN",
+      "domains": [
+        "cgda.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-25665500",
+      "portal_url": "https://cgda.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "SPARSH Defence Pension Portal",
+      "state": "IN",
+      "domains": [
+        "sparsh.defencepension.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-5325",
+      "portal_url": "https://sparsh.defencepension.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Jeevan Pramaan Digital Life Certificate",
+      "state": "IN",
+      "domains": [
+        "jeevanpramaan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://jeevanpramaan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Pensioners Portal",
+      "state": "IN",
+      "domains": [
+        "pensionersportal.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1960",
+      "portal_url": "https://pensionersportal.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Unique Identification Authority of India (Aadhaar)",
+      "state": "IN",
+      "domains": [
+        "uidai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1947",
+      "portal_url": "https://uidai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "myAadhaar Citizen Portal",
+      "state": "IN",
+      "domains": [
+        "myaadhaar.uidai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1947",
+      "portal_url": "https://myaadhaar.uidai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "DigiLocker Digital Document Wallet",
+      "state": "IN",
+      "domains": [
+        "digilocker.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://digilocker.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "UMANG Unified Mobile App for Governance",
+      "state": "IN",
+      "domains": [
+        "umang.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-5246",
+      "portal_url": "https://umang.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Passport Seva Portal",
+      "state": "IN",
+      "domains": [
+        "passportindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-258-1800",
+      "portal_url": "https://passportindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Visa Online Portal",
+      "state": "IN",
+      "domains": [
+        "indianvisaonline.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24300666",
+      "portal_url": "https://indianvisaonline.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bureau of Immigration India",
+      "state": "IN",
+      "domains": [
+        "boi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26711443",
+      "portal_url": "https://boi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Election Commission of India",
+      "state": "IN",
+      "domains": [
+        "eci.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1950",
+      "portal_url": "https://eci.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Voters' Service Portal (ECI)",
+      "state": "IN",
+      "domains": [
+        "voters.eci.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1950",
+      "portal_url": "https://voters.eci.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Civil Registration System (Birth & Death)",
+      "state": "IN",
+      "domains": [
+        "crsorgi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23438284",
+      "portal_url": "https://crsorgi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Office of the Registrar General & Census",
+      "state": "IN",
+      "domains": [
+        "censusindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23438284",
+      "portal_url": "https://censusindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ayushman Bharat PM-JAY",
+      "state": "IN",
+      "domains": [
+        "pmjay.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14555",
+      "portal_url": "https://pmjay.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Health Authority",
+      "state": "IN",
+      "domains": [
+        "nha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14555",
+      "portal_url": "https://nha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM-JAY Beneficiary Portal",
+      "state": "IN",
+      "domains": [
+        "beneficiary.nha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14555",
+      "portal_url": "https://beneficiary.nha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ayushman Bharat Digital Mission",
+      "state": "IN",
+      "domains": [
+        "abdm.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-4477",
+      "portal_url": "https://abdm.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "ABHA Health ID Portal",
+      "state": "IN",
+      "domains": [
+        "abha.abdm.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-4477",
+      "portal_url": "https://abha.abdm.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "CoWIN Vaccination Portal",
+      "state": "IN",
+      "domains": [
+        "cowin.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1075",
+      "portal_url": "https://cowin.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "eSanjeevani National Telemedicine",
+      "state": "IN",
+      "domains": [
+        "esanjeevani.mohfw.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://esanjeevani.mohfw.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Online Registration System (Govt Hospitals)",
+      "state": "IN",
+      "domains": [
+        "ors.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://ors.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Government Health Scheme",
+      "state": "IN",
+      "domains": [
+        "cghs.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-208-8900",
+      "portal_url": "https://cghs.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Health Mission",
+      "state": "IN",
+      "domains": [
+        "nhm.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://nhm.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Council of Medical Research",
+      "state": "IN",
+      "domains": [
+        "icmr.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26588895",
+      "portal_url": "https://icmr.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "All India Institute of Medical Sciences (AIIMS)",
+      "state": "IN",
+      "domains": [
+        "aiims.edu"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26588500",
+      "portal_url": "https://aiims.edu",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Food Safety & Standards Authority of India",
+      "state": "IN",
+      "domains": [
+        "fssai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-2100",
+      "portal_url": "https://fssai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Drugs Standard Control Organisation",
+      "state": "IN",
+      "domains": [
+        "cdsco.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1454",
+      "portal_url": "https://cdsco.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "e-RaktKosh Blood Bank Portal",
+      "state": "IN",
+      "domains": [
+        "eraktkosh.mohfw.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "104",
+      "portal_url": "https://eraktkosh.mohfw.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM-KISAN Samman Nidhi",
+      "state": "IN",
+      "domains": [
+        "pmkisan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "155261",
+      "portal_url": "https://pmkisan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Pradhan Mantri Fasal Bima Yojana",
+      "state": "IN",
+      "domains": [
+        "pmfby.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14447",
+      "portal_url": "https://pmfby.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Agriculture Market (e-NAM)",
+      "state": "IN",
+      "domains": [
+        "enam.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-270-0224",
+      "portal_url": "https://enam.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "mKisan Farmer Portal",
+      "state": "IN",
+      "domains": [
+        "mkisan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1551",
+      "portal_url": "https://mkisan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Soil Health Card Portal",
+      "state": "IN",
+      "domains": [
+        "soilhealth.dac.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-1551",
+      "portal_url": "https://soilhealth.dac.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Food Security Portal (Ration Card)",
+      "state": "IN",
+      "domains": [
+        "nfsa.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1967",
+      "portal_url": "https://nfsa.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM Awas Yojana - Urban",
+      "state": "IN",
+      "domains": [
+        "pmaymis.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-6163",
+      "portal_url": "https://pmaymis.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM Awas Yojana - Gramin",
+      "state": "IN",
+      "domains": [
+        "pmayg.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-6446",
+      "portal_url": "https://pmayg.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "MGNREGA Rural Employment Portal",
+      "state": "IN",
+      "domains": [
+        "nrega.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-0707",
+      "portal_url": "https://nrega.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Social Assistance Programme",
+      "state": "IN",
+      "domains": [
+        "nsap.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23382230",
+      "portal_url": "https://nsap.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "e-Shram Unorganised Workers Portal",
+      "state": "IN",
+      "domains": [
+        "eshram.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14434",
+      "portal_url": "https://eshram.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Career Service Portal",
+      "state": "IN",
+      "domains": [
+        "ncs.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1514",
+      "portal_url": "https://ncs.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Udyam MSME Registration Portal",
+      "state": "IN",
+      "domains": [
+        "udyamregistration.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1955",
+      "portal_url": "https://udyamregistration.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM Vishwakarma Scheme",
+      "state": "IN",
+      "domains": [
+        "pmvishwakarma.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-267-7777",
+      "portal_url": "https://pmvishwakarma.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM SVANidhi Street Vendors Scheme",
+      "state": "IN",
+      "domains": [
+        "pmsvanidhi.mohua.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1979",
+      "portal_url": "https://pmsvanidhi.mohua.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Pradhan Mantri Ujjwala Yojana",
+      "state": "IN",
+      "domains": [
+        "pmuy.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-266-6696",
+      "portal_url": "https://pmuy.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "PM Surya Ghar Muft Bijli Yojana",
+      "state": "IN",
+      "domains": [
+        "pmsuryaghar.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "15555",
+      "portal_url": "https://pmsuryaghar.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Scholarship Portal (NSP)",
+      "state": "IN",
+      "domains": [
+        "scholarships.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-6619540",
+      "portal_url": "https://scholarships.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Unique Disability ID (UDID) Portal",
+      "state": "IN",
+      "domains": [
+        "swavlambancard.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-4515",
+      "portal_url": "https://swavlambancard.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Poshan Tracker Nutrition Portal",
+      "state": "IN",
+      "domains": [
+        "poshantracker.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14408",
+      "portal_url": "https://poshantracker.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Mission Vatsalya Child Protection",
+      "state": "IN",
+      "domains": [
+        "missionvatsalya.wcd.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1098",
+      "portal_url": "https://missionvatsalya.wcd.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Direct Benefit Transfer (DBT) Bharat",
+      "state": "IN",
+      "domains": [
+        "dbtbharat.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://dbtbharat.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "myScheme National Scheme Discovery",
+      "state": "IN",
+      "domains": [
+        "myscheme.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://myscheme.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Common Services Centres (CSC)",
+      "state": "IN",
+      "domains": [
+        "csc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14599",
+      "portal_url": "https://csc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "CSC Digital Seva Portal",
+      "state": "IN",
+      "domains": [
+        "digitalseva.csc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14599",
+      "portal_url": "https://digitalseva.csc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Parivahan Sewa (MoRTH)",
+      "state": "IN",
+      "domains": [
+        "parivahan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-4925505",
+      "portal_url": "https://parivahan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National e-Challan Traffic Portal",
+      "state": "IN",
+      "domains": [
+        "echallan.parivahan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-4925505",
+      "portal_url": "https://echallan.parivahan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Vahan Vehicle Registration Portal",
+      "state": "IN",
+      "domains": [
+        "vahan.parivahan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-4925505",
+      "portal_url": "https://vahan.parivahan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Sarathi Driving Licence Portal",
+      "state": "IN",
+      "domains": [
+        "sarathi.parivahan.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0120-4925505",
+      "portal_url": "https://sarathi.parivahan.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IRCTC Railway Ticketing",
+      "state": "IN",
+      "domains": [
+        "irctc.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14646",
+      "portal_url": "https://irctc.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Ministry of Railways",
+      "state": "IN",
+      "domains": [
+        "indianrailways.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "139",
+      "portal_url": "https://indianrailways.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Railways Passenger Enquiry",
+      "state": "IN",
+      "domains": [
+        "indianrail.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "139",
+      "portal_url": "https://indianrail.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NTES Train Running Status",
+      "state": "IN",
+      "domains": [
+        "enquiry.indianrail.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "139",
+      "portal_url": "https://enquiry.indianrail.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "RailMadad Passenger Grievance",
+      "state": "IN",
+      "domains": [
+        "railmadad.indianrailways.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "139",
+      "portal_url": "https://railmadad.indianrailways.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Highways Authority of India",
+      "state": "IN",
+      "domains": [
+        "nhai.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1033",
+      "portal_url": "https://nhai.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IHMCL FASTag Official Portal",
+      "state": "IN",
+      "domains": [
+        "ihmcl.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1033",
+      "portal_url": "https://ihmcl.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Directorate General of Civil Aviation",
+      "state": "IN",
+      "domains": [
+        "dgca.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24622495",
+      "portal_url": "https://dgca.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Airports Authority of India",
+      "state": "IN",
+      "domains": [
+        "aai.aero"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24632950",
+      "portal_url": "https://aai.aero",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "AirSewa Aviation Grievance Portal",
+      "state": "IN",
+      "domains": [
+        "airsewa.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-0466",
+      "portal_url": "https://airsewa.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "MyLPG.in Gas Subsidy & Booking",
+      "state": "IN",
+      "domains": [
+        "mylpg.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://mylpg.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Oil Corporation (Indane)",
+      "state": "IN",
+      "domains": [
+        "iocl.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://iocl.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IndianOil Customer Portal",
+      "state": "IN",
+      "domains": [
+        "cx.indianoil.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://cx.indianoil.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bharat Petroleum (Bharatgas)",
+      "state": "IN",
+      "domains": [
+        "bharatpetroleum.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-22-4344",
+      "portal_url": "https://bharatpetroleum.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "e-Bharatgas Consumer Portal",
+      "state": "IN",
+      "domains": [
+        "ebharatgas.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-22-4344",
+      "portal_url": "https://ebharatgas.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Hindustan Petroleum (HP Gas)",
+      "state": "IN",
+      "domains": [
+        "hindustanpetroleum.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://hindustanpetroleum.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "myHPgas Consumer Portal",
+      "state": "IN",
+      "domains": [
+        "myhpgas.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-233-3555",
+      "portal_url": "https://myhpgas.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "GAIL (India) Limited",
+      "state": "IN",
+      "domains": [
+        "gailonline.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-4245",
+      "portal_url": "https://gailonline.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NTPC Limited",
+      "state": "IN",
+      "domains": [
+        "ntpc.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24360100",
+      "portal_url": "https://ntpc.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Power Grid Corporation of India",
+      "state": "IN",
+      "domains": [
+        "powergrid.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0124-2571700",
+      "portal_url": "https://powergrid.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Oil & Natural Gas Corporation",
+      "state": "IN",
+      "domains": [
+        "ongcindia.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26750998",
+      "portal_url": "https://ongcindia.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Coal India Limited",
+      "state": "IN",
+      "domains": [
+        "coalindia.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "033-23245555",
+      "portal_url": "https://coalindia.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bharat Heavy Electricals Limited",
+      "state": "IN",
+      "domains": [
+        "bhel.com"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-66337000",
+      "portal_url": "https://bhel.com",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Steel Authority of India Limited",
+      "state": "IN",
+      "domains": [
+        "sail.co.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24367481",
+      "portal_url": "https://sail.co.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Electricity Regulatory Commission",
+      "state": "IN",
+      "domains": [
+        "cercind.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23353503",
+      "portal_url": "https://cercind.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Electricity Authority",
+      "state": "IN",
+      "domains": [
+        "cea.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26732200",
+      "portal_url": "https://cea.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bureau of Energy Efficiency",
+      "state": "IN",
+      "domains": [
+        "beeindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26766700",
+      "portal_url": "https://beeindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Cyber Crime Reporting Portal",
+      "state": "IN",
+      "domains": [
+        "cybercrime.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1930",
+      "portal_url": "https://cybercrime.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Cyber Crime Coordination Centre (I4C)",
+      "state": "IN",
+      "domains": [
+        "i4c.mha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1930",
+      "portal_url": "https://i4c.mha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Computer Emergency Response Team",
+      "state": "IN",
+      "domains": [
+        "cert-in.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-4949",
+      "portal_url": "https://cert-in.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "eCourts Services India",
+      "state": "IN",
+      "domains": [
+        "ecourts.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23072149",
+      "portal_url": "https://ecourts.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "eCourts Case Status & Orders",
+      "state": "IN",
+      "domains": [
+        "services.ecourts.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23072149",
+      "portal_url": "https://services.ecourts.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Supreme Court of India",
+      "state": "IN",
+      "domains": [
+        "sci.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23388922",
+      "portal_url": "https://sci.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Legal Services Authority",
+      "state": "IN",
+      "domains": [
+        "nalsa.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "15100",
+      "portal_url": "https://nalsa.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Department of Justice",
+      "state": "IN",
+      "domains": [
+        "doj.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23383037",
+      "portal_url": "https://doj.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "India Code Central Acts Repository",
+      "state": "IN",
+      "domains": [
+        "indiacode.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23384777",
+      "portal_url": "https://indiacode.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Consumer Helpline",
+      "state": "IN",
+      "domains": [
+        "consumerhelpline.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1915",
+      "portal_url": "https://consumerhelpline.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "e-Daakhil Consumer Commission Filing",
+      "state": "IN",
+      "domains": [
+        "edaakhil.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1915",
+      "portal_url": "https://edaakhil.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Consumer Disputes Redressal Commission",
+      "state": "IN",
+      "domains": [
+        "ncdrc.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24608801",
+      "portal_url": "https://ncdrc.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "CPGRAMS Public Grievances Portal",
+      "state": "IN",
+      "domains": [
+        "pgportal.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://pgportal.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "RTI Online Portal",
+      "state": "IN",
+      "domains": [
+        "rtionline.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24622461",
+      "portal_url": "https://rtionline.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Information Commission",
+      "state": "IN",
+      "domains": [
+        "cic.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26186535",
+      "portal_url": "https://cic.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Vigilance Commission",
+      "state": "IN",
+      "domains": [
+        "cvc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24600200",
+      "portal_url": "https://cvc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Bureau of Investigation",
+      "state": "IN",
+      "domains": [
+        "cbi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24362200",
+      "portal_url": "https://cbi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Investigation Agency",
+      "state": "IN",
+      "domains": [
+        "nia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24368800",
+      "portal_url": "https://nia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Directorate of Enforcement (ED)",
+      "state": "IN",
+      "domains": [
+        "enforcementdirectorate.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23339172",
+      "portal_url": "https://enforcementdirectorate.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Crime Records Bureau",
+      "state": "IN",
+      "domains": [
+        "ncrb.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26735450",
+      "portal_url": "https://ncrb.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Digital Police CCTNS Citizen Portal",
+      "state": "IN",
+      "domains": [
+        "digitalpolice.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "112",
+      "portal_url": "https://digitalpolice.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Human Rights Commission",
+      "state": "IN",
+      "domains": [
+        "nhrc.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "14433",
+      "portal_url": "https://nhrc.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Commission for Women",
+      "state": "IN",
+      "domains": [
+        "ncw.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "7827170170",
+      "portal_url": "https://ncw.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Commission for Protection of Child Rights",
+      "state": "IN",
+      "domains": [
+        "ncpcr.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1098",
+      "portal_url": "https://ncpcr.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Bureau of Indian Standards",
+      "state": "IN",
+      "domains": [
+        "bis.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-2090",
+      "portal_url": "https://bis.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Controller General of Patents, Designs & Trademarks",
+      "state": "IN",
+      "domains": [
+        "ipindia.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "022-24132735",
+      "portal_url": "https://ipindia.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Competition Commission of India",
+      "state": "IN",
+      "domains": [
+        "cci.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-20815000",
+      "portal_url": "https://cci.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Insolvency and Bankruptcy Board of India",
+      "state": "IN",
+      "domains": [
+        "ibbi.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23462900",
+      "portal_url": "https://ibbi.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Company Law Tribunal",
+      "state": "IN",
+      "domains": [
+        "nclt.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24363451",
+      "portal_url": "https://nclt.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Green Tribunal",
+      "state": "IN",
+      "domains": [
+        "ngtribunal.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23043501",
+      "portal_url": "https://ngtribunal.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Pollution Control Board",
+      "state": "IN",
+      "domains": [
+        "cpcb.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-43102030",
+      "portal_url": "https://cpcb.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "India Meteorological Department",
+      "state": "IN",
+      "domains": [
+        "imd.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24611068",
+      "portal_url": "https://imd.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Disaster Management Authority",
+      "state": "IN",
+      "domains": [
+        "ndma.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1078",
+      "portal_url": "https://ndma.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NDMA Sachet Disaster Alert Portal",
+      "state": "IN",
+      "domains": [
+        "sachet.ndma.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1078",
+      "portal_url": "https://sachet.ndma.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "University Grants Commission",
+      "state": "IN",
+      "domains": [
+        "ugc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23604446",
+      "portal_url": "https://ugc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "All India Council for Technical Education",
+      "state": "IN",
+      "domains": [
+        "aicte-india.org"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-29581000",
+      "portal_url": "https://aicte-india.org",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Central Board of Secondary Education",
+      "state": "IN",
+      "domains": [
+        "cbse.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-8002",
+      "portal_url": "https://cbse.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "CBSE Results Portal",
+      "state": "IN",
+      "domains": [
+        "cbseresults.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-8002",
+      "portal_url": "https://cbseresults.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NCERT",
+      "state": "IN",
+      "domains": [
+        "ncert.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26560620",
+      "portal_url": "https://ncert.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Institute of Open Schooling",
+      "state": "IN",
+      "domains": [
+        "nios.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-180-9393",
+      "portal_url": "https://nios.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Testing Agency",
+      "state": "IN",
+      "domains": [
+        "nta.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-40759000",
+      "portal_url": "https://nta.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "JEE Main Official Portal",
+      "state": "IN",
+      "domains": [
+        "jeemain.nta.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-40759000",
+      "portal_url": "https://jeemain.nta.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NEET UG Official Portal",
+      "state": "IN",
+      "domains": [
+        "neet.nta.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-40759000",
+      "portal_url": "https://neet.nta.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "CUET Official Portal",
+      "state": "IN",
+      "domains": [
+        "cuet.nta.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-40759000",
+      "portal_url": "https://cuet.nta.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "JoSAA Counselling Portal",
+      "state": "IN",
+      "domains": [
+        "josaa.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26591785",
+      "portal_url": "https://josaa.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Medical Counselling Committee",
+      "state": "IN",
+      "domains": [
+        "mcc.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-102-7637",
+      "portal_url": "https://mcc.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Medical Commission",
+      "state": "IN",
+      "domains": [
+        "nmc.org.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-25367033",
+      "portal_url": "https://nmc.org.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "SWAYAM Online Courses",
+      "state": "IN",
+      "domains": [
+        "swayam.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-121-9025",
+      "portal_url": "https://swayam.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NPTEL Engineering Courses",
+      "state": "IN",
+      "domains": [
+        "nptel.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "044-22575905",
+      "portal_url": "https://nptel.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "DIKSHA Digital Infrastructure for Knowledge",
+      "state": "IN",
+      "domains": [
+        "diksha.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://diksha.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Academic Bank of Credits",
+      "state": "IN",
+      "domains": [
+        "abc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://abc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Academic Depository",
+      "state": "IN",
+      "domains": [
+        "nad.digilocker.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-11-1555",
+      "portal_url": "https://nad.digilocker.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indira Gandhi National Open University",
+      "state": "IN",
+      "domains": [
+        "ignou.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-29572513",
+      "portal_url": "https://ignou.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Institutional Ranking Framework",
+      "state": "IN",
+      "domains": [
+        "nirfindia.org"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24360654",
+      "portal_url": "https://nirfindia.org",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "National Assessment & Accreditation Council",
+      "state": "IN",
+      "domains": [
+        "naac.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "080-23210261",
+      "portal_url": "https://naac.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Union Public Service Commission",
+      "state": "IN",
+      "domains": [
+        "upsc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23385271",
+      "portal_url": "https://upsc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "UPSC Online Application Portal",
+      "state": "IN",
+      "domains": [
+        "upsconline.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-23385271",
+      "portal_url": "https://upsconline.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Staff Selection Commission",
+      "state": "IN",
+      "domains": [
+        "ssc.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-24363343",
+      "portal_url": "https://ssc.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Institute of Banking Personnel Selection",
+      "state": "IN",
+      "domains": [
+        "ibps.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-222-366",
+      "portal_url": "https://ibps.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Railway Recruitment Board Chandigarh",
+      "state": "IN",
+      "domains": [
+        "rrbcdg.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0172-2730093",
+      "portal_url": "https://rrbcdg.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Railway Recruitment Board Secunderabad",
+      "state": "TS",
+      "domains": [
+        "rrbsecunderabad.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-27821663",
+      "portal_url": "https://rrbsecunderabad.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Join Indian Army",
+      "state": "IN",
+      "domains": [
+        "joinindianarmy.nic.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26173215",
+      "portal_url": "https://joinindianarmy.nic.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Join Indian Navy",
+      "state": "IN",
+      "domains": [
+        "joinindiannavy.gov.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "1800-419-2929",
+      "portal_url": "https://joinindiannavy.gov.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Air Force Agniveer",
+      "state": "IN",
+      "domains": [
+        "agnipathvayu.cdac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-25694209",
+      "portal_url": "https://agnipathvayu.cdac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "GATE Official Portal",
+      "state": "IN",
+      "domains": [
+        "gate2026.iitg.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0361-2582751",
+      "portal_url": "https://gate2026.iitg.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Madras",
+      "state": "IN",
+      "domains": [
+        "iitm.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "044-22578100",
+      "portal_url": "https://iitm.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Bombay",
+      "state": "IN",
+      "domains": [
+        "iitb.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "022-25722545",
+      "portal_url": "https://iitb.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Delhi",
+      "state": "IN",
+      "domains": [
+        "iitd.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "011-26597135",
+      "portal_url": "https://iitd.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Kanpur",
+      "state": "IN",
+      "domains": [
+        "iitk.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0512-2590151",
+      "portal_url": "https://iitk.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Kharagpur",
+      "state": "IN",
+      "domains": [
+        "iitkgp.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "03222-255221",
+      "portal_url": "https://iitkgp.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Hyderabad",
+      "state": "TS",
+      "domains": [
+        "iith.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23016033",
+      "portal_url": "https://iith.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "IIT Tirupati",
+      "state": "AP",
+      "domains": [
+        "iittp.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0877-2503507",
+      "portal_url": "https://iittp.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NIT Warangal",
+      "state": "TS",
+      "domains": [
+        "nitw.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0870-2459191",
+      "portal_url": "https://nitw.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "NIT Andhra Pradesh",
+      "state": "AP",
+      "domains": [
+        "nitandhra.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "08818-284710",
+      "portal_url": "https://nitandhra.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Indian Institute of Science Bengaluru",
+      "state": "IN",
+      "domains": [
+        "iisc.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "080-22932004",
+      "portal_url": "https://iisc.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "University of Hyderabad",
+      "state": "TS",
+      "domains": [
+        "uohyd.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23130000",
+      "portal_url": "https://uohyd.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Andhra University",
+      "state": "AP",
+      "domains": [
+        "andhrauniversity.edu.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0891-2844000",
+      "portal_url": "https://andhrauniversity.edu.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "JNTU Kakinada",
+      "state": "AP",
+      "domains": [
+        "jntuk.edu.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "0884-2300900",
+      "portal_url": "https://jntuk.edu.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "JNTU Hyderabad",
+      "state": "TS",
+      "domains": [
+        "jntuh.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-23158661",
+      "portal_url": "https://jntuh.ac.in",
+      "verified": false,
+      "last_verified": null
+    },
+    {
+      "department": "Osmania University",
+      "state": "TS",
+      "domains": [
+        "osmania.ac.in"
+      ],
+      "payment_gateways": [],
+      "ref_regex": null,
+      "helpline": "040-27682444",
+      "portal_url": "https://osmania.ac.in",
+      "verified": false,
+      "last_verified": null
+    }
   ],
   "global_rules": {
-    "shortener_domains": ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rb.gy", "is.gd"],
-    "suspicious_tlds": [".xyz", ".top", ".click", ".icu", ".buzz", ".rest"],
-    "lookalike_checks": ["digit-for-letter (1/l, 0/o)", "extra hyphens", "official domain buried in a longer subdomain", "homoglyph characters"],
+    "shortener_domains": [
+      "bit.ly",
+      "tinyurl.com",
+      "t.co",
+      "cutt.ly",
+      "rb.gy",
+      "is.gd"
+    ],
+    "suspicious_tlds": [
+      ".xyz",
+      ".top",
+      ".click",
+      ".icu",
+      ".buzz",
+      ".rest"
+    ],
+    "lookalike_checks": [
+      "digit-for-letter (1/l, 0/o)",
+      "extra hyphens",
+      "official domain buried in a longer subdomain",
+      "homoglyph characters"
+    ],
     "urgency_phrases_note": "Detected by the LLM in te/hi/en: pay immediately, today only, supply will be cut in X hours, arrest, blocked."
   }
 }

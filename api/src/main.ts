@@ -53,15 +53,27 @@ async function bootstrap() {
     },
     {
       name: 'speech',
-      match: (req) => req.method === 'POST' && req.path === '/speech/tts',
+      match: (req) => req.method === 'POST' && (req.path === '/speech/tts' || req.path === '/speech/stt'),
       windowMs,
       max: positiveInt(process.env.RATE_LIMIT_SPEECH_MAX, 60),
+    },
+    {
+      name: 'formfill',
+      match: (req) => req.method === 'POST' && req.path === '/forms/parse-answer',
+      windowMs,
+      max: positiveInt(process.env.RATE_LIMIT_FORMFILL_MAX, 60),
     },
     {
       name: 'review',
       match: (req) => req.method === 'POST' && req.path === '/review',
       windowMs,
       max: positiveInt(process.env.RATE_LIMIT_REVIEW_MAX, 20),
+    },
+    {
+      name: 'share',
+      match: (req) => req.method === 'POST' && req.path === '/share',
+      windowMs,
+      max: positiveInt(process.env.RATE_LIMIT_SHARE_MAX, 20),
     },
   ];
 

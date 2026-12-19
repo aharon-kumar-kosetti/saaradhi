@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { File } from 'expo-file-system';
 import { readAsStringAsync } from 'expo-file-system/legacy';
 
+import { getApiUrlOverride, normalizeApiUrl } from '@/lib/api-config';
 import type { ExtractionResult, ExtractorStatus } from '@/types/extraction';
 
 export type ApiErrorCode =
@@ -69,10 +70,32 @@ function withReachableHost(url: string): string {
 }
 
 function baseUrl(): string {
+  const override = getApiUrlOverride();
   const fromEnv = (process.env.EXPO_PUBLIC_API_URL ?? '').trim();
   const configured = Constants.expoConfig?.extra?.apiUrl;
-  const value = fromEnv || (typeof configured === 'string' ? configured.trim() : '');
+  const value = override || fromEnv || (typeof configured === 'string' ? configured.trim() : '');
   return withReachableHost((value.length > 0 ? value : DEFAULT_BASE_URL).replace(/\/+$/, ''));
+}
+
+/** The address currently used for API calls, shown in Settings → Server address. */
+export function currentApiBaseUrl(): string {
+  return baseUrl();
+}
+
+/** Checks a candidate server address without changing the saved one. */
+export async function testApiUrl(raw: string): Promise<boolean> {
+  const clean = normalizeApiUrl(raw);
+  if (!clean) return false;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(`${clean}/health`, { signal: controller.signal });
+    return response.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** The API only accepts these; anything else is refused before upload. */
@@ -150,8 +173,8 @@ export function fetchExtractorStatus(): Promise<ExtractorStatus> {
   return apiRequest<ExtractorStatus>('/extract/status');
 }
 
-/** Reads the picked photo or PDF as base64. Tries the current Expo file API first, then the legacy one. */
-async function readAsBase64(uri: string): Promise<string> {
+/** Reads a picked or recorded file as base64. Tries the current Expo file API first, then the legacy one. */
+export async function readFileAsBase64(uri: string): Promise<string> {
   try {
     return await new File(uri).base64();
   } catch (first) {
@@ -168,7 +191,7 @@ async function readAsBase64(uri: string): Promise<string> {
 }
 
 export async function extractFile(file: PickedFile): Promise<ExtractionResult> {
-  const dataBase64 = file.base64 || (await readAsBase64(file.uri));
+  const dataBase64 = file.base64 || (await readFileAsBase64(file.uri));
   return apiRequest<ExtractionResult>('/extract', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

@@ -1,12 +1,20 @@
-import { BadGatewayException, BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  Injectable,
+  ServiceUnavailableException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 
 import type { Language } from '../extraction/extraction.types.js';
 
 const ENDPOINT = 'https://api.sarvam.ai/text-to-speech';
+const STT_ENDPOINT = 'https://api.sarvam.ai/speech-to-text';
 const TIMEOUT_MS = 30_000;
 /** Sarvam accepts up to 2,500 characters per request. */
 const CHUNK_LIMIT = 2500;
 const DEFAULT_MODEL = 'bulbul:v3';
+const DEFAULT_STT_MODEL = 'saaras:v4';
 const DEFAULT_SPEAKER = 'shubh';
 /** Slightly slower speech helps older listeners. */
 const PACE = 0.9;
@@ -29,14 +37,26 @@ export interface SpeechOptions {
   fetch?: typeof fetch;
 }
 
+export interface SpeechToTextResult {
+  text: string;
+  language: Language;
+  model: string;
+}
+
 @Injectable()
 export class SpeechService {
   private readonly apiKey = (process.env.SARVAM_API_KEY ?? '').trim();
   private readonly model = (process.env.SARVAM_TTS_MODEL ?? '').trim() || DEFAULT_MODEL;
+  private readonly sttModel = (process.env.SARVAM_STT_MODEL ?? '').trim() || DEFAULT_STT_MODEL;
   private readonly speaker = (process.env.SARVAM_TTS_SPEAKER ?? '').trim() || DEFAULT_SPEAKER;
 
   status() {
-    return { configured: this.apiKey.length > 0, provider: 'sarvam', model: this.model };
+    return {
+      configured: this.apiKey.length > 0,
+      provider: 'sarvam',
+      model: this.model,
+      stt_model: this.sttModel,
+    };
   }
 
   /**
@@ -63,6 +83,67 @@ export class SpeechService {
     }
 
     return { audios, mime_type: 'audio/wav', model: this.model, language };
+  }
+
+  /**
+   * Transcribes a short voice answer with Sarvam. The API key never leaves this process, and
+   * the audio is not logged or stored.
+   */
+  async transcribe(
+    audio: Buffer,
+    mimeType: string,
+    language: Language,
+    options: SpeechOptions = {},
+  ): Promise<SpeechToTextResult> {
+    if (!this.apiKey) {
+      throw new ServiceUnavailableException({
+        code: 'not_configured',
+        message: 'SARVAM_API_KEY is not set. Type the answer instead.',
+      });
+    }
+    if (audio.byteLength === 0) {
+      throw new BadRequestException({ code: 'invalid_body', message: 'Audio is empty.' });
+    }
+
+    const doFetch = options.fetch ?? fetch;
+    const body = new FormData();
+    body.append('file', new Blob([new Uint8Array(audio)], { type: mimeType }), audioFileName(mimeType));
+    body.append('model', this.sttModel);
+    body.append('language_code', LANGUAGE_CODES[language]);
+
+    const request = () =>
+      doFetch(STT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'api-subscription-key': this.apiKey },
+        body,
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      }).catch(() => null);
+
+    let response = await request();
+    if (response && (response.status === 429 || response.status === 503)) {
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      response = await request();
+    }
+    if (!response || !response.ok) {
+      throw new BadGatewayException({
+        code: 'upstream_unavailable',
+        message: `Sarvam speech-to-text failed (${response ? response.status : 'network error'}).`,
+      });
+    }
+
+    const payload = (await response.json().catch(() => null)) as
+      | { transcript?: unknown; text?: unknown }
+      | null;
+    const raw = typeof payload?.transcript === 'string' ? payload.transcript : payload?.text;
+    const text = typeof raw === 'string' ? raw.trim() : '';
+    if (!text) {
+      throw new UnprocessableEntityException({
+        code: 'unreadable',
+        message: 'No speech was recognised. Please try again.',
+      });
+    }
+
+    return { text: text.slice(0, 2000), language, model: this.sttModel };
   }
 
   private async requestChunk(chunk: string, language: Language, doFetch: typeof fetch): Promise<string> {
@@ -107,6 +188,16 @@ export class SpeechService {
     }
     return audio;
   }
+}
+
+function audioFileName(mimeType: string): string {
+  const type = mimeType.toLowerCase();
+  if (type.includes('webm')) return 'answer.webm';
+  if (type.includes('wav')) return 'answer.wav';
+  if (type.includes('mpeg') || type.includes('mp3')) return 'answer.mp3';
+  if (type.includes('3gp') || type.includes('3gpp')) return 'answer.3gp';
+  if (type.includes('ogg')) return 'answer.ogg';
+  return 'answer.m4a';
 }
 
 /**
