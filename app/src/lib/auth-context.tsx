@@ -14,6 +14,7 @@ import { loadSession, signIn as apiSignInRequest, signOut as apiSignOutRequest }
 import { ensureProfile } from '@/lib/profile';
 import { useSettings } from '@/lib/settings-context';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { SYNTHETIC_EMAIL_DOMAIN, displayAccountIdentifier } from '@/lib/username-auth';
 import type { AuthUser } from '@/types/auth';
 
 interface AuthContextValue {
@@ -74,7 +75,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(nextSession);
       setInitializing(false);
       if (nextSession?.user) {
-        void ensureProfile(languageRef.current).catch(() => {
+        const email = nextSession.user.email;
+        const syntheticUsername = email?.toLowerCase().endsWith(SYNTHETIC_EMAIL_DOMAIN)
+          ? (displayAccountIdentifier(email) ?? undefined)
+          : undefined;
+        void ensureProfile(languageRef.current, syntheticUsername).catch(() => {
           // The account is valid without a profile row; retried on next launch.
         });
       }

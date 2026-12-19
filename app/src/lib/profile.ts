@@ -43,5 +43,17 @@ export async function ensureProfile(language: Language, username?: string): Prom
     .from('profiles')
     .insert(payload)
     .select('id');
-  if (insertError && insertError.code !== UNIQUE_VIOLATION) throw insertError;
+  if (insertError) {
+    if (insertError.code !== UNIQUE_VIOLATION) throw insertError;
+    // Another concurrent ensureProfile() call (e.g. from onAuthStateChange) may have inserted the
+    // row without the username; backfill it if still null.
+    if (username) {
+      const { error: updateError } = await client
+        .from('profiles')
+        .update({ username })
+        .eq('id', user.id)
+        .is('username', null);
+      if (updateError) throw updateError;
+    }
+  }
 }
