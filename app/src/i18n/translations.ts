@@ -151,6 +151,8 @@ const en = {
   'confirm.save': 'Save this notice',
   'confirm.saving': 'Saving…',
   'confirm.saveFailed': 'This notice could not be saved on your phone. Please try again.',
+  'confirm.remindersSkipped':
+    'The notice will be saved, but reminders need notifications. Allow notifications for Saaradhi in phone settings.',
   'confirm.nothing': 'Nothing to check. Please choose a notice again.',
   'confirm.unreadNote': 'Some details were not found. Please fill them in if you can see them.',
 
@@ -166,6 +168,7 @@ const en = {
   'myNotice.delete': 'Delete this notice',
   'myNotice.deleteBody': 'This notice will be removed from this phone.',
   'myNotice.saved': 'Saved on this phone',
+  'myNotice.reminders': 'Reminders',
 
   'scam.safe': 'Safe',
   'scam.suspicious': 'Suspicious',
@@ -315,7 +318,8 @@ const en = {
   'guide.readAloud': 'Read aloud',
   'guide.stopReading': 'Stop reading',
   'guide.notFound': 'This notice is no longer on this phone.',
-  'guide.alarmTime': 'Reminders arrive at 9 in the morning.',
+  'guide.alarmTime':
+    'Reminders are set automatically for 7, 3 and 1 days before the due date and on the due date, at 9 in the morning.',
 
   'reminder.title': 'Notice due date',
   'reminder.today': 'The last date is today:',
@@ -419,6 +423,12 @@ const en = {
   'formFlow.openPdf': 'Open or print PDF',
   'formFlow.openLink': 'Open family link',
   'formFlow.goHome': 'Go to home',
+  'formFlow.state': 'Which state form?',
+  'formFlow.stateLabel': 'State',
+  'formFlow.stateAP': 'Andhra Pradesh',
+  'formFlow.stateTG': 'Telangana',
+  'formFlow.officialLayout':
+    'The PDF follows the official Andhra Pradesh / Telangana paper form layout, in English and Telugu.',
   'formFlow.err.required': 'Please answer this question, or skip it if it is not needed.',
   'formFlow.err.too_long': 'This answer is too long.',
   'formFlow.err.digits': 'Please enter only the required digits.',
@@ -581,6 +591,8 @@ const te: Record<TKey, string> = {
   'confirm.save': 'ఈ నోటీసును సేవ్ చేయండి',
   'confirm.saving': 'సేవ్ అవుతోంది…',
   'confirm.saveFailed': 'ఈ నోటీసు మీ ఫోన్‌లో సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.',
+  'confirm.remindersSkipped':
+    'నోటీసు సేవ్ అవుతుంది, కానీ గుర్తుచేయడాలకు నోటిఫికేషన్‌లు కావాలి. ఫోన్ సెట్టింగ్‌లో సారథికి నోటిఫికేషన్‌లు అనుమతించండి.',
   'confirm.nothing': 'చూడడానికి ఏమీ లేదు. మళ్లీ నోటీసు ఎంచుకోండి.',
   'confirm.unreadNote': 'కొన్ని వివరాలు కనిపించలేదు. కనిపిస్తే మీరు నింపండి.',
 
@@ -596,6 +608,7 @@ const te: Record<TKey, string> = {
   'myNotice.delete': 'ఈ నోటీసును తొలగించండి',
   'myNotice.deleteBody': 'ఈ నోటీసు ఈ ఫోన్ నుండి తొలగిపోతుంది.',
   'myNotice.saved': 'ఈ ఫోన్‌లో సేవ్ అయింది',
+  'myNotice.reminders': 'గుర్తుచేయడాలు',
 
   'scam.safe': 'సురక్షితం',
   'scam.suspicious': 'అనుమానాస్పదం',
@@ -745,7 +758,8 @@ const te: Record<TKey, string> = {
   'guide.readAloud': 'చదివి వినిపించు',
   'guide.stopReading': 'ఆపు',
   'guide.notFound': 'ఈ నోటీసు ఇప్పుడు ఈ ఫోన్‌లో లేదు.',
-  'guide.alarmTime': 'గుర్తుచేయడాలు ఉదయం 9 గంటలకు వస్తాయి.',
+  'guide.alarmTime':
+    'చివరి తేదీకి 7, 3, 1 రోజుల ముందు మరియు చివరి తేదీ రోజున గుర్తుచేయడాలు ఉదయం 9 గంటలకు ఆటోమేటిక్‌గా సెట్ అవుతాయి.',
 
   'reminder.title': 'నోటీసు చివరి తేదీ',
   'reminder.today': 'చివరి తేదీ ఈరోజే:',
@@ -849,6 +863,12 @@ const te: Record<TKey, string> = {
   'formFlow.openPdf': 'PDF తెరవండి లేదా ప్రింట్ చేయండి',
   'formFlow.openLink': 'కుటుంబ లింక్ తెరవండి',
   'formFlow.goHome': 'హోమ్‌కు వెళ్లండి',
+  'formFlow.state': 'ఏ రాష్ట్ర ఫారం?',
+  'formFlow.stateLabel': 'రాష్ట్రం',
+  'formFlow.stateAP': 'ఆంధ్రప్రదేశ్',
+  'formFlow.stateTG': 'తెలంగాణ',
+  'formFlow.officialLayout':
+    'PDF అధికారిక ఆంధ్రప్రదేశ్ / తెలంగాణ కాగితపు ఫారం లేఅవుట్‌ను ఇంగ్లీష్ మరియు తెలుగులో అనుసరిస్తుంది.',
   'formFlow.err.required': 'దయచేసి ఈ ప్రశ్నకు సమాధానం ఇవ్వండి, అవసరం లేకపోతే దాటవేయండి.',
   'formFlow.err.too_long': 'ఈ సమాధానం చాలా పొడవుగా ఉంది.',
   'formFlow.err.digits': 'దయచేసి అవసరమైన అంకెలు మాత్రమే రాయండి.',
@@ -1009,6 +1029,8 @@ const hi: Record<TKey, string> = {
   'confirm.save': 'यह नोटिस सहेजें',
   'confirm.saving': 'सहेजा जा रहा है…',
   'confirm.saveFailed': 'यह नोटिस आपके फ़ोन में सहेजा नहीं जा सका। फिर कोशिश करें।',
+  'confirm.remindersSkipped':
+    'नोटिस सहेजा जाएगा, पर याद दिलाने के लिए सूचनाएँ चाहिए। फ़ोन सेटिंग्स में सारथी को सूचनाएँ अनुमत करें।',
   'confirm.nothing': 'जाँचने के लिए कुछ नहीं। फिर से नोटिस चुनें।',
   'confirm.unreadNote': 'कुछ विवरण नहीं मिले। दिख रहे हों तो आप भर दें।',
 
@@ -1024,6 +1046,7 @@ const hi: Record<TKey, string> = {
   'myNotice.delete': 'यह नोटिस हटाएँ',
   'myNotice.deleteBody': 'यह नोटिस इस फ़ोन से हट जाएगा।',
   'myNotice.saved': 'इस फ़ोन में सहेजा गया',
+  'myNotice.reminders': 'याद दिलाना',
 
   'scam.safe': 'सुरक्षित',
   'scam.suspicious': 'संदिग्ध',
@@ -1172,7 +1195,8 @@ const hi: Record<TKey, string> = {
   'guide.readAloud': 'पढ़कर सुनाएँ',
   'guide.stopReading': 'रोकें',
   'guide.notFound': 'यह नोटिस अब इस फ़ोन में नहीं है।',
-  'guide.alarmTime': 'याद दिलाना सुबह 9 बजे आता है।',
+  'guide.alarmTime':
+    'अंतिम तिथि से 7, 3 और 1 दिन पहले तथा अंतिम तिथि वाले दिन याद दिलाना सुबह 9 बजे अपने आप सेट हो जाता है।',
 
   'reminder.title': 'नोटिस की अंतिम तिथि',
   'reminder.today': 'अंतिम तिथि आज है:',
@@ -1276,6 +1300,12 @@ const hi: Record<TKey, string> = {
   'formFlow.openPdf': 'PDF खोलें या प्रिंट करें',
   'formFlow.openLink': 'परिवार लिंक खोलें',
   'formFlow.goHome': 'होम पर जाएँ',
+  'formFlow.state': 'किस राज्य का फ़ॉर्म?',
+  'formFlow.stateLabel': 'राज्य',
+  'formFlow.stateAP': 'आंध्र प्रदेश',
+  'formFlow.stateTG': 'तेलंगाना',
+  'formFlow.officialLayout':
+    'PDF आधिकारिक आंध्र प्रदेश / तेलंगाना कागज़ी फ़ॉर्म के लेआउट को अंग्रेज़ी और तेलुगु में दिखाता है।',
   'formFlow.err.required': 'कृपया इस सवाल का जवाब दें, ज़रूरत न हो तो छोड़ दें।',
   'formFlow.err.too_long': 'यह जवाब बहुत लंबा है।',
   'formFlow.err.digits': 'कृपया सिर्फ़ ज़रूरी अंक लिखें।',

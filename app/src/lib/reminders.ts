@@ -117,6 +117,38 @@ function reminderDate(dueDate: string, daysBefore: number): Date | null {
 }
 
 /**
+ * The default reminder offsets that still fall in the future for a due date. Past offsets are
+ * skipped so a notice due tomorrow does not silently fail or ask for a pointless notification.
+ */
+export function upcomingReminderOffsets(dueDate: string | null, now = new Date()): number[] {
+  if (!dueDate) return [];
+  return REMINDER_OFFSETS.filter((daysBefore) => {
+    const date = reminderDate(dueDate, daysBefore);
+    return date !== null && date.getTime() > now.getTime();
+  });
+}
+
+export interface AutoScheduleInput {
+  noticeId: string;
+  dueDate: string | null;
+  previousIds: string[];
+  content: (daysBefore: number, dueDate: string) => ReminderContent;
+}
+
+/**
+ * Automatic deadline reminders: T-7, T-3, T-1 and the due day at 9 in the morning, derived from
+ * the due date the user confirmed. Returns null when notification permission was refused.
+ */
+export async function autoScheduleReminders(input: AutoScheduleInput): Promise<ReminderSchedule | null> {
+  const offsets = upcomingReminderOffsets(input.dueDate);
+  if (!input.dueDate || offsets.length === 0) {
+    await cancelReminders(input.previousIds);
+    return { offsets: [], ids: [] };
+  }
+  return syncReminders({ ...input, offsets });
+}
+
+/**
  * Replaces this notice's reminders with exactly `offsets`. Returns null when permission was
  * refused, and keeps only the offsets that actually got a notification (past dates are dropped).
  */
@@ -146,7 +178,11 @@ export async function syncReminders(input: SyncRemindersInput): Promise<Reminder
     if (!date || date.getTime() <= Date.now()) continue;
     try {
       const id = await Notifications.scheduleNotificationAsync({
-        content: { ...input.content(daysBefore, dueDate), sound: false, data: { noticeId: input.noticeId } },
+        content: {
+          ...input.content(daysBefore, dueDate),
+          sound: false,
+          data: { noticeId: input.noticeId, url: `/my-notice/${encodeURIComponent(input.noticeId)}` },
+        },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL_ID },
       });
       ids.push(id);
@@ -157,4 +193,32 @@ export async function syncReminders(input: SyncRemindersInput): Promise<Reminder
   }
 
   return { offsets, ids };
+}
+
+/**
+ * Opens the saved notice when the user taps a due-date reminder. The module stays lazy-loaded so
+ * Expo Go does not warn about push support at startup. Returns a cleanup function.
+ */
+export async function subscribeNotificationResponses(
+  onNoticeId: (noticeId: string) => void,
+): Promise<() => void> {
+  let Notifications: NotificationsModule;
+  try {
+    Notifications = await notifications();
+  } catch {
+    return () => {};
+  }
+
+  const handle = (response: import('expo-notifications').NotificationResponse | null) => {
+    if (!response) return;
+    const data = response.notification.request.content.data as { noticeId?: unknown } | undefined;
+    const noticeId = typeof data?.noticeId === 'string' ? data.noticeId : null;
+    // Clear first so a cold start does not open the same notice again on every re-render.
+    Notifications.clearLastNotificationResponse();
+    if (noticeId) onNoticeId(noticeId);
+  };
+
+  handle(Notifications.getLastNotificationResponse());
+  const subscription = Notifications.addNotificationResponseReceivedListener((response) => handle(response));
+  return () => subscription.remove();
 }
