@@ -46,6 +46,10 @@ const en = {
   'auth.passwordsDoNotMatch': 'Passwords do not match.',
   'auth.usernameTaken': 'This username is already taken. Please choose another.',
   'auth.invalidCredentials': 'Invalid username or password.',
+  'auth.showPassword': 'Show password',
+  'auth.hidePassword': 'Hide password',
+  'auth.showConfirmPassword': 'Show confirm password',
+  'auth.hideConfirmPassword': 'Hide confirm password',
 
   'phone.title': 'Your phone number',
   'phone.subtitle': 'We will send a one-time code by SMS. Standard SMS charges may apply.',
@@ -70,12 +74,47 @@ const en = {
   'otp.expired': 'That code has expired. Ask for a new one.',
   'otp.rateLimited': 'Too many attempts. Please wait a few minutes and try again.',
   'otp.resent': 'A new code has been sent.',
+  'otp.secondsShort': 's',
 
   'error.network': 'No internet connection. Please check and try again.',
   'error.generic': 'Something went wrong. Please try again.',
 
   'language.title': 'Choose your language',
   'language.subtitle': 'You can change this at any time',
+
+  'onboarding.skip': 'Skip',
+  'onboarding.next': 'Next',
+  'onboarding.done': 'Done',
+  'onboarding.getStarted': 'Continue',
+  'onboarding.stepOf': 'Step',
+  'onboarding.stopAudio': 'Stop',
+  'onboarding.replay': 'How Saaradhi works',
+  'onboarding.replaySub': 'Replay the 5-step guide',
+  'onboarding.s1.title': 'Take a photo of your notice',
+  'onboarding.s1.body':
+    'Snap a government letter, bill, or message — or pick a photo or PDF. You can check and confirm the details first.',
+  'onboarding.s1.noteTitle': 'Your confirmation comes first',
+  'onboarding.s1.noteBody': 'Nothing is assumed without your approval.',
+  'onboarding.s2.title': 'Know if a message is genuine',
+  'onboarding.s2.body':
+    'We check links and numbers against known official patterns and explain why a notice looks safe, suspicious, or risky.',
+  'onboarding.s2.noteTitle': 'Clear labels with reasons',
+  'onboarding.s2.noteBody': 'Safe, Suspicious, Dangerous, or Unsure — never by color alone.',
+  'onboarding.s3.title': 'Read or listen in your language',
+  'onboarding.s3.body':
+    'Get a plain summary of what the notice says, what to do next, and what to carry. Tap Read aloud to hear it.',
+  'onboarding.s3.noteTitle': 'Built for Telugu, Hindi & English',
+  'onboarding.s3.noteBody': 'If an answer is unclear, we show a helpline instead of guessing.',
+  'onboarding.s4.title': 'Fill forms just by speaking',
+  'onboarding.s4.body':
+    'Answer simple questions by voice for pension, ration card, or income forms. Get an A4 PDF or share it with family.',
+  'onboarding.s4.noteTitle': 'Easy for family to review',
+  'onboarding.s4.noteBody': 'Official AP & Telangana A4 layouts ready to print or share.',
+  'onboarding.s5.title': 'Never miss a date',
+  'onboarding.s5.body':
+    'We remind you 7, 3, and 1 days before your due date and on the due day. You always stay in control.',
+  'onboarding.s5.noteTitle': 'Prepare-only promise',
+  'onboarding.s5.noteBody': 'Saaradhi never submits forms or takes payments.',
 
   'consent.title': 'Your privacy matters',
   'consent.body':
@@ -102,6 +141,10 @@ const en = {
   'notice.category': 'Type',
   'notice.whatToNotice': 'What to notice',
   'notice.cameraOff': 'Camera permission is off. Turn it on in phone settings.',
+  'notice.openSettings': 'Open settings',
+  'notice.cameraUnavailable': 'The camera could not open on this phone. Try picking a photo from the gallery.',
+  'notice.fileEmpty': 'This file is empty. Please choose another photo or PDF.',
+  'notice.filePickFailed': 'We could not open that file. Please try again.',
 
   'documentType.notice': 'Notice',
   'documentType.form': 'Form',
@@ -171,6 +214,10 @@ const en = {
   'myNotice.notFound': 'This notice is no longer on this phone.',
   'myNotice.delete': 'Delete this notice',
   'myNotice.deleteBody': 'This notice will be removed from this phone.',
+  'confirm.remindersPreview': 'Reminders will be set for:',
+  'confirm.remindersPast': 'This due date has passed. No reminders will be set.',
+  'myNotice.editDueDate': 'Edit due date',
+  'myNotice.saveDueDate': 'Save date',
   'myNotice.saved': 'Saved on this phone',
   'myNotice.reminders': 'Reminders',
 
@@ -280,6 +327,10 @@ const en = {
     'Saved, but the server did not answer. Check that the API is running and on the same Wi-Fi.',
   'server.invalid': 'Enter a full address starting with http:// or https://.',
   'server.keepOpen': 'Keep the API running while using the app. Family links use this address too.',
+  'server.find': 'Find the computer on this Wi-Fi',
+  'server.finding': 'Searching the Wi-Fi…',
+  'server.notFound':
+    'No computer found. Make sure it is switched on and both are on the same Wi-Fi, then type its address.',
 
   'disclaimer': 'Document comprehension, not legal advice.',
 
@@ -428,6 +479,12 @@ const en = {
   'formFlow.pdfLabel': 'Filled form PDF',
   'formFlow.openPdf': 'Open or print PDF',
   'formFlow.openLink': 'Open family link',
+  'formFlow.checkFamilyEdits': 'Check family edits',
+  'formFlow.noFamilyEdits': 'No suggested edits from family yet.',
+  'formFlow.familyEditorFallback': 'Family member suggestion',
+  'formFlow.applyFamilyEdit': 'Apply changes',
+  'formFlow.dismissFamilyEdit': 'Dismiss',
+  'formFlow.editApplied': 'Changes applied to your form draft.',
   'formFlow.goHome': 'Go to home',
   'formFlow.state': 'Which state form?',
   'formFlow.stateLabel': 'State',
@@ -493,6 +550,10 @@ const te: Record<TKey, string> = {
   'auth.passwordsDoNotMatch': 'పాస్‌వర్డ్‌లు సరిపోలడం లేదు.',
   'auth.usernameTaken': 'ఈ యూజర్ నేమ్ ఇప్పటికే ఉపయోగంలో ఉంది. మరొకటి ఎంచుకోండి.',
   'auth.invalidCredentials': 'చెల్లని యూజర్ నేమ్ లేదా పాస్‌వర్డ్.',
+  'auth.showPassword': 'పాస్‌వర్డ్ చూపు',
+  'auth.hidePassword': 'పాస్‌వర్డ్ దాచు',
+  'auth.showConfirmPassword': 'నిర్ధారణ పాస్‌వర్డ్ చూపు',
+  'auth.hideConfirmPassword': 'నిర్ధారణ పాస్‌వర్డ్ దాచు',
 
   'phone.title': 'మీ ఫోన్ నంబర్',
   'phone.subtitle': 'SMS ద్వారా ఒకసారి వాడే కోడ్ పంపుతాము. సాధారణ SMS ఛార్జీలు వర్తించవచ్చు.',
@@ -517,12 +578,47 @@ const te: Record<TKey, string> = {
   'otp.expired': 'ఆ కోడ్ గడువు ముగిసింది. కొత్తది అడగండి.',
   'otp.rateLimited': 'చాలా ప్రయత్నాలు అయ్యాయి. కొన్ని నిమిషాలు వేచి మళ్లీ ప్రయత్నించండి.',
   'otp.resent': 'కొత్త కోడ్ పంపబడింది.',
+  'otp.secondsShort': 'సె.',
 
   'error.network': 'ఇంటర్నెట్ కనెక్షన్ లేదు. తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.',
   'error.generic': 'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.',
 
   'language.title': 'మీ భాషను ఎంచుకోండి',
   'language.subtitle': 'మీరు ఎప్పుడైనా మార్చుకోవచ్చు',
+
+  'onboarding.skip': 'దాటవేయి',
+  'onboarding.next': 'తర్వాత',
+  'onboarding.done': 'పూర్తి',
+  'onboarding.getStarted': 'కొనసాగించు',
+  'onboarding.stepOf': 'దశ',
+  'onboarding.stopAudio': 'ఆపు',
+  'onboarding.replay': 'సారథి ఎలా పనిచేస్తుంది',
+  'onboarding.replaySub': '5-దశల గైడ్ మళ్లీ చూడండి',
+  'onboarding.s1.title': 'మీ నోటీసు ఫోటో తీయండి',
+  'onboarding.s1.body':
+    'ప్రభుత్వ లేఖ, బిల్లు లేదా సందేశాన్ని ఫోటో తీయండి — లేదా గ్యాలరీ, PDF నుండి ఎంచుకోండి. ముందుగా వివరాలను సరిచూసుకోండి.',
+  'onboarding.s1.noteTitle': 'ముందు మీ నిర్ధారణే',
+  'onboarding.s1.noteBody': 'మీ ఆమోదం లేకుండా ఏదీ నిర్ణయించబడదు.',
+  'onboarding.s2.title': 'సందేశం నిజమైనదో తెలుసుకోండి',
+  'onboarding.s2.body':
+    'లింకులు మరియు నంబర్లను తెలిసిన అధికారిక నమూనాలతో పోల్చి, నోటీసు సురక్షితమా లేదా అనుమానాస్పదమా కారణాలతో చూపుతాము.',
+  'onboarding.s2.noteTitle': 'కారణాలతో స్పష్టమైన లేబుళ్లు',
+  'onboarding.s2.noteBody': 'సురక్షితం, అనుమానాస్పదం, ప్రమాదకరం లేదా ఖచ్చితం కాదు — కేవలం రంగుతో కాదు.',
+  'onboarding.s3.title': 'మీ భాషలో చదవండి లేదా వినండి',
+  'onboarding.s3.body':
+    'నోటీసులో ఏముంది, తర్వాత ఏం చేయాలి, ఏ పత్రాలు తీసుకువెళ్లాలి అనేది సులభంగా తెలుసుకోండి. చదివి వినిపించు బటన్ నొక్కండి.',
+  'onboarding.s3.noteTitle': 'తెలుగు, హిందీ & ఇంగ్లీషు కోసం',
+  'onboarding.s3.noteBody': 'సమాధానం స్పష్టంగా లేకపోతే ఊహించకుండా హెల్ప్‌లైన్ చూపుతాము.',
+  'onboarding.s4.title': 'మాట్లాడి ఫారమ్‌లు నింపండి',
+  'onboarding.s4.body':
+    'పెన్షన్, రేషన్ కార్డ్ లేదా ఆదాయ ధృవీకరణ ఫారమ్‌లకు గొంతుతో సమాధానం చెప్పండి. A4 PDF పొందండి లేదా కుటుంబంతో పంచుకోండి.',
+  'onboarding.s4.noteTitle': 'కుటుంబ సభ్యులు సులభంగా చూసుకోవచ్చు',
+  'onboarding.s4.noteBody': 'AP & తెలంగాణ అధికారిక A4 ఫారమ్‌లు ప్రింట్ లేదా షేర్ చేయడానికి సిద్ధంగా ఉంటాయి.',
+  'onboarding.s5.title': 'చివరి తేదీ ఎప్పుడూ మర్చిపోకండి',
+  'onboarding.s5.body':
+    'చివరి తేదీకి 7, 3, 1 రోజుల ముందు మరియు ఆ రోజున గుర్తు చేస్తాము. నియంత్రణ ఎప్పుడూ మీ చేతిలోనే ఉంటుంది.',
+  'onboarding.s5.noteTitle': 'సిద్ధం చేయడానికి మాత్రమే',
+  'onboarding.s5.noteBody': 'సారథి ఎప్పుడూ ఫారమ్‌లు సబ్మిట్ చేయదు లేదా పేమెంట్‌లు తీసుకోదు.',
 
   'consent.title': 'మీ గోప్యత ముఖ్యం',
   'consent.body': 'మీ నోటీసు ఫోటోను చదవడానికి మాత్రమే వాడతాము. మేము ఏదీ సబ్మిట్ చేయము.',
@@ -548,6 +644,10 @@ const te: Record<TKey, string> = {
   'notice.category': 'రకం',
   'notice.whatToNotice': 'గమనించవలసినవి',
   'notice.cameraOff': 'కెమెరా అనుమతి లేదు. ఫోన్ సెట్టింగ్‌లో ఆన్ చేయండి.',
+  'notice.openSettings': 'సెట్టింగ్‌లు తెరవండి',
+  'notice.cameraUnavailable': 'ఈ ఫోన్‌లో కెమెరా తెరవలేకపోయాము. గ్యాలరీ నుండి ఫోటో ఎంచుకోండి.',
+  'notice.fileEmpty': 'ఈ ఫైల్ ఖాళీగా ఉంది. దయచేసి వేరే ఫోటో లేదా PDF ఎంచుకోండి.',
+  'notice.filePickFailed': 'ఆ ఫైల్ తెరవలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.',
 
   'documentType.notice': 'నోటీసు',
   'documentType.form': 'ఫారం',
@@ -617,6 +717,10 @@ const te: Record<TKey, string> = {
   'myNotice.notFound': 'ఈ నోటీసు ఇప్పుడు ఈ ఫోన్‌లో లేదు.',
   'myNotice.delete': 'ఈ నోటీసును తొలగించండి',
   'myNotice.deleteBody': 'ఈ నోటీసు ఈ ఫోన్ నుండి తొలగిపోతుంది.',
+  'confirm.remindersPreview': 'ఈ సమయాలకు గుర్తుచేయడాలు సెట్ అవుతాయి:',
+  'confirm.remindersPast': 'ఈ చివరి తేదీ గడిచిపోయింది. గుర్తుచేయడాలు సెట్ కావు.',
+  'myNotice.editDueDate': 'చివరి తేదీని మార్చండి',
+  'myNotice.saveDueDate': 'తేదీని సేవ్ చేయండి',
   'myNotice.saved': 'ఈ ఫోన్‌లో సేవ్ అయింది',
   'myNotice.reminders': 'గుర్తుచేయడాలు',
 
@@ -726,6 +830,10 @@ const te: Record<TKey, string> = {
     'సేవ్ అయింది కానీ సర్వర్ సమాధానం ఇవ్వలేదు. API నడుస్తోందా, అదే Wi-Fi లో ఉందా చూడండి.',
   'server.invalid': 'http:// లేదా https:// తో మొదలయ్యే పూర్తి చిరునామా రాయండి.',
   'server.keepOpen': 'యాప్ వాడేటప్పుడు API నడుస్తూనే ఉండాలి. కుటుంబ లింక్‌లు కూడా ఈ చిరునామానే వాడతాయి.',
+  'server.find': 'ఈ Wi-Fi లో కంప్యూటర్‌ను కనుగొనండి',
+  'server.finding': 'Wi-Fi లో వెతుకుతోంది…',
+  'server.notFound':
+    'కంప్యూటర్ దొరకలేదు. అది ఆన్‌లో ఉందో, రెండూ ఒకే Wi-Fi లో ఉన్నాయో చూసి దాని చిరునామా రాయండి.',
 
   'disclaimer': 'పత్రం అర్థం చేసుకోవడం కోసం మాత్రమే, చట్టపరమైన సలహా కాదు.',
 
@@ -874,6 +982,12 @@ const te: Record<TKey, string> = {
   'formFlow.pdfLabel': 'నింపిన ఫారం PDF',
   'formFlow.openPdf': 'PDF తెరవండి లేదా ప్రింట్ చేయండి',
   'formFlow.openLink': 'కుటుంబ లింక్ తెరవండి',
+  'formFlow.checkFamilyEdits': 'కుటుంబ మార్పులు చూడండి',
+  'formFlow.noFamilyEdits': 'కుటుంబ సభ్యుల నుండి ఇంకా మార్పు సూచనలు లేవు.',
+  'formFlow.familyEditorFallback': 'కుటుంబ సభ్యుడి సూచన',
+  'formFlow.applyFamilyEdit': 'మార్పులను వర్తింపజేయండి',
+  'formFlow.dismissFamilyEdit': 'రద్దు చేయండి',
+  'formFlow.editApplied': 'మార్పులు మీ ఫారం డ్రాఫ్ట్‌లో వర్తింపజేయబడ్డాయి.',
   'formFlow.goHome': 'హోమ్‌కు వెళ్లండి',
   'formFlow.state': 'ఏ రాష్ట్ర ఫారం?',
   'formFlow.stateLabel': 'రాష్ట్రం',
@@ -937,6 +1051,10 @@ const hi: Record<TKey, string> = {
   'auth.passwordsDoNotMatch': 'पासवर्ड मेल नहीं खाते।',
   'auth.usernameTaken': 'यह यूज़र नेम पहले से लिया गया है। कृपया दूसरा चुनें।',
   'auth.invalidCredentials': 'अमान्य यूज़र नेम या पासवर्ड।',
+  'auth.showPassword': 'पासवर्ड दिखाएँ',
+  'auth.hidePassword': 'पासवर्ड छिपाएँ',
+  'auth.showConfirmPassword': 'पुष्टि पासवर्ड दिखाएँ',
+  'auth.hideConfirmPassword': 'पुष्टि पासवर्ड छिपाएँ',
 
   'phone.title': 'आपका फ़ोन नंबर',
   'phone.subtitle': 'हम SMS से एक बार इस्तेमाल होने वाला कोड भेजेंगे। सामान्य SMS शुल्क लग सकता है।',
@@ -961,12 +1079,47 @@ const hi: Record<TKey, string> = {
   'otp.expired': 'उस कोड की समय-सीमा खत्म हो गई। नया कोड माँगें।',
   'otp.rateLimited': 'बहुत बार कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।',
   'otp.resent': 'नया कोड भेज दिया गया।',
+  'otp.secondsShort': 'से.',
 
   'error.network': 'इंटरनेट कनेक्शन नहीं है। जाँच कर फिर कोशिश करें।',
   'error.generic': 'कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।',
 
   'language.title': 'अपनी भाषा चुनें',
   'language.subtitle': 'आप इसे कभी भी बदल सकते हैं',
+
+  'onboarding.skip': 'छोड़ें',
+  'onboarding.next': 'आगे',
+  'onboarding.done': 'हो गया',
+  'onboarding.getStarted': 'जारी रखें',
+  'onboarding.stepOf': 'चरण',
+  'onboarding.stopAudio': 'रोकें',
+  'onboarding.replay': 'सारथि कैसे काम करता है',
+  'onboarding.replaySub': '5-चरण गाइड फिर से देखें',
+  'onboarding.s1.title': 'अपने नोटिस की फ़ोटो लें',
+  'onboarding.s1.body':
+    'सरकारी पत्र, बिल या संदेश की फ़ोटो लें — या गैलरी या PDF चुनें। आप पहले जानकारी देखकर उसकी पुष्टि कर सकते हैं।',
+  'onboarding.s1.noteTitle': 'पहले आपकी पुष्टि',
+  'onboarding.s1.noteBody': 'आपकी मंज़ूरी के बिना कुछ भी मान नहीं लिया जाता।',
+  'onboarding.s2.title': 'जानें कि संदेश असली है या नहीं',
+  'onboarding.s2.body':
+    'हम लिंक और नंबर की जाँच ज्ञात आधिकारिक पैटर्न से करते हैं और कारण सहित बताते हैं कि नोटिस सुरक्षित है या संदिग्ध।',
+  'onboarding.s2.noteTitle': 'कारण के साथ साफ़ लेबल',
+  'onboarding.s2.noteBody': 'सुरक्षित, संदिग्ध, खतरनाक या अनिश्चित — सिर्फ़ रंग के भरोसे नहीं।',
+  'onboarding.s3.title': 'अपनी भाषा में पढ़ें या सुनें',
+  'onboarding.s3.body':
+    'आसान भाषा में जानें कि नोटिस में क्या लिखा है, आगे क्या करना है और क्या साथ ले जाएँ। सुनने के लिए पढ़कर सुनाएँ दबाएँ।',
+  'onboarding.s3.noteTitle': 'तेलुगु, हिंदी और अंग्रेज़ी के लिए',
+  'onboarding.s3.noteBody': 'जवाब साफ़ न होने पर अंदाज़ा लगाने के बजाय हेल्पलाइन दिखाते हैं।',
+  'onboarding.s4.title': 'बोलकर फ़ॉर्म भरें',
+  'onboarding.s4.body':
+    'पेंशन, राशन कार्ड या आय प्रमाण पत्र के लिए बोलकर जवाब दें। A4 PDF पाएँ या परिवार के साथ शेयर करें।',
+  'onboarding.s4.noteTitle': 'परिवार आसानी से देख सकता है',
+  'onboarding.s4.noteBody': 'AP और तेलंगाना के आधिकारिक A4 फ़ॉर्म प्रिंट या शेयर करने के लिए तैयार।',
+  'onboarding.s5.title': 'कोई भी तारीख़ न चूकें',
+  'onboarding.s5.body':
+    'अंतिम तिथि से 7, 3 और 1 दिन पहले तथा उसी दिन याद दिलाते हैं। नियंत्रण हमेशा आपके पास रहता है।',
+  'onboarding.s5.noteTitle': 'सिर्फ़ तैयारी के लिए',
+  'onboarding.s5.noteBody': 'सारथि कभी फ़ॉर्म जमा नहीं करता और न ही भुगतान लेता है।',
 
   'consent.title': 'आपकी गोपनीयता ज़रूरी है',
   'consent.body': 'हम आपका नोटिस फ़ोटो सिर्फ़ पढ़ने के लिए उपयोग करते हैं। हम कुछ भी जमा नहीं करते।',
@@ -992,6 +1145,10 @@ const hi: Record<TKey, string> = {
   'notice.category': 'प्रकार',
   'notice.whatToNotice': 'ध्यान देने योग्य बातें',
   'notice.cameraOff': 'कैमरा अनुमति बंद है। फ़ोन सेटिंग्स में चालू करें।',
+  'notice.openSettings': 'सेटिंग्स खोलें',
+  'notice.cameraUnavailable': 'इस फ़ोन में कैमरा नहीं खुल सका। गैलरी से फ़ोटो चुनकर देखें।',
+  'notice.fileEmpty': 'यह फ़ाइल खाली है। कृपया दूसरी फ़ोटो या PDF चुनें।',
+  'notice.filePickFailed': 'यह फ़ाइल नहीं खुल सकी। कृपया फिर कोशिश करें।',
 
   'documentType.notice': 'नोटिस',
   'documentType.form': 'फ़ॉर्म',
@@ -1061,6 +1218,10 @@ const hi: Record<TKey, string> = {
   'myNotice.notFound': 'यह नोटिस अब इस फ़ोन में नहीं है।',
   'myNotice.delete': 'यह नोटिस हटाएँ',
   'myNotice.deleteBody': 'यह नोटिस इस फ़ोन से हट जाएगा।',
+  'confirm.remindersPreview': 'इन समयों पर याद दिलाया जाएगा:',
+  'confirm.remindersPast': 'यह अंतिम तिथि निकल चुकी है। कोई रिमाइंडर सेट नहीं होगा।',
+  'myNotice.editDueDate': 'अंतिम तिथि बदलें',
+  'myNotice.saveDueDate': 'तिथि सहेजें',
   'myNotice.saved': 'इस फ़ोन में सहेजा गया',
   'myNotice.reminders': 'याद दिलाना',
 
@@ -1103,6 +1264,10 @@ const hi: Record<TKey, string> = {
     'सेव हो गया, पर सर्वर ने जवाब नहीं दिया। देखें कि API चल रहा है और उसी Wi-Fi पर है।',
   'server.invalid': 'http:// या https:// से शुरू होने वाला पूरा पता लिखें।',
   'server.keepOpen': 'ऐप इस्तेमाल करते समय API चलता रहे। परिवार के लिंक भी यही पता इस्तेमाल करते हैं।',
+  'server.find': 'इस Wi-Fi पर कंप्यूटर खोजें',
+  'server.finding': 'Wi-Fi में खोजा जा रहा है…',
+  'server.notFound':
+    'कंप्यूटर नहीं मिला। देखें कि वह चालू है और दोनों एक ही Wi-Fi पर हैं, फिर उसका पता लिखें।',
 
   'disclaimer': 'दस्तावेज़ समझने के लिए, कानूनी सलाह नहीं।',
 
@@ -1317,6 +1482,12 @@ const hi: Record<TKey, string> = {
   'formFlow.pdfLabel': 'भरा हुआ फ़ॉर्म PDF',
   'formFlow.openPdf': 'PDF खोलें या प्रिंट करें',
   'formFlow.openLink': 'परिवार लिंक खोलें',
+  'formFlow.checkFamilyEdits': 'परिवार के बदलाव देखें',
+  'formFlow.noFamilyEdits': 'अभी परिवार से कोई सुझाव नहीं आया है।',
+  'formFlow.familyEditorFallback': 'परिवार के सदस्य का सुझाव',
+  'formFlow.applyFamilyEdit': 'बदलाव लागू करें',
+  'formFlow.dismissFamilyEdit': 'हटाएँ',
+  'formFlow.editApplied': 'बदलाव आपके फ़ॉर्म ड्राफ़्ट में लागू हो गए।',
   'formFlow.goHome': 'होम पर जाएँ',
   'formFlow.state': 'किस राज्य का फ़ॉर्म?',
   'formFlow.stateLabel': 'राज्य',

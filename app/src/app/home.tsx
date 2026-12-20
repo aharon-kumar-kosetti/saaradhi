@@ -1,8 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import * as DocumentPicker from 'expo-document-picker';
-import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,10 +12,16 @@ import { PrimaryButton } from '@/components/primary-button';
 import { SkeletonList } from '@/components/skeleton-card';
 import { GENTLE_FADE_OUT, SMOOTH_LAYOUT, STAGGER_ENTER } from '@/constants/motion';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
-import { currentApiBaseUrl, mimeTypeFor, testApiUrl, type PickedFile } from '@/lib/api';
+import { currentApiBaseUrl, testApiUrl, type PickedFile } from '@/lib/api';
 import { formatDate } from '@/lib/format';
 import { loadLocalNotices, type LocalNotice } from '@/lib/local-notices';
-import { setPendingFile } from '@/lib/pending-file';
+import { clearPendingFile, setPendingFile } from '@/lib/pending-file';
+import {
+  openAppSettings,
+  pickImageFile,
+  pickPdfFile,
+  type PickerFailureReason,
+} from '@/lib/pick-file';
 import { useSettings } from '@/lib/settings-context';
 import { CURRENT_CONSENT_VERSION } from '@/lib/storage';
 
@@ -27,17 +31,27 @@ export default function HomeScreen() {
   const [notices, setNotices] = useState<LocalNotice[]>([]);
   const [noticesLoading, setNoticesLoading] = useState(true);
   const [serverReachable, setServerReachable] = useState<boolean | null>(null);
+  const [picking, setPicking] = useState(false);
+  const pickingRef = useRef(false);
 
-  // Reload on focus so a notice saved or deleted on another screen shows up immediately.
+  // Release any leftover picked file buffer and reload saved notices whenever Home gains focus.
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      loadLocalNotices().then((loaded) => {
-        if (active) {
-          setNotices(loaded);
-          setNoticesLoading(false);
-        }
-      });
+      clearPendingFile();
+      loadLocalNotices()
+        .then((loaded) => {
+          if (active) {
+            setNotices(loaded);
+            setNoticesLoading(false);
+          }
+        })
+        .catch(() => {
+          if (active) {
+            setNotices([]);
+            setNoticesLoading(false);
+          }
+        });
       return () => {
         active = false;
       };
@@ -48,64 +62,66 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      testApiUrl(currentApiBaseUrl()).then((ok) => {
-        if (active) setServerReachable(ok);
-      });
+      testApiUrl(currentApiBaseUrl())
+        .then((ok) => {
+          if (active) setServerReachable(ok);
+        })
+        .catch(() => {
+          if (active) setServerReachable(false);
+        });
       return () => {
         active = false;
       };
     }, []),
   );
 
+  const showPickFailure = (reason: PickerFailureReason) => {
+    if (reason === 'permission_blocked') {
+      Alert.alert(t('notice.cameraOff'), undefined, [
+        { text: t('common.close'), style: 'cancel' },
+        { text: t('notice.openSettings'), onPress: () => void openAppSettings() },
+      ]);
+      return;
+    }
+    const messageKey = {
+      permission_denied: 'notice.cameraOff',
+      camera_unavailable: 'notice.cameraUnavailable',
+      empty: 'notice.fileEmpty',
+      too_large: 'error.too_large',
+      unsupported_type: 'error.unsupported_type',
+      unreadable: 'error.unreadable',
+      picker_error: 'notice.filePickFailed',
+    } as const;
+    Alert.alert(t(messageKey[reason]));
+  };
+
   const goToReading = (file: PickedFile) => {
     setPendingFile(file);
     router.push('/reading');
   };
 
-  const pickPhoto = async (fromCamera: boolean) => {
+  const runPicker = async (picker: () => ReturnType<typeof pickPdfFile>) => {
     if (!consented) {
       router.push('/consent');
       return;
     }
-
-    if (fromCamera) {
-      const permission = await ImagePicker.requestCameraPermissionsAsync();
-      if (!permission.granted) {
-        Alert.alert(t('notice.cameraOff'));
+    if (pickingRef.current) return;
+    pickingRef.current = true;
+    setPicking(true);
+    try {
+      const result = await picker();
+      if ('canceled' in result) return;
+      if (!result.ok) {
+        showPickFailure(result.reason);
         return;
       }
+      goToReading(result.file);
+    } catch {
+      showPickFailure('picker_error');
+    } finally {
+      pickingRef.current = false;
+      setPicking(false);
     }
-
-    // base64 comes from the picker itself, so the app does not need to re-read the image file.
-    const options = { quality: 0.7, mediaTypes: ['images' as const], base64: true };
-    const result = fromCamera
-      ? await ImagePicker.launchCameraAsync(options)
-      : await ImagePicker.launchImageLibraryAsync(options);
-
-    if (result.canceled) return;
-    const asset = result.assets[0];
-    if (!asset) return;
-    const name = asset.fileName ?? 'photo.jpg';
-    const base64 = asset.base64 ?? undefined;
-    // The picker encodes the processed image as JPEG when base64 is asked for.
-    const mimeType = base64 ? 'image/jpeg' : (asset.mimeType ?? mimeTypeFor(name));
-    goToReading({ uri: asset.uri, name, mimeType, base64 });
-  };
-
-  const pickPdf = async () => {
-    if (!consented) {
-      router.push('/consent');
-      return;
-    }
-
-    const result = await DocumentPicker.getDocumentAsync({
-      type: 'application/pdf',
-      copyToCacheDirectory: true,
-    });
-    if (result.canceled) return;
-    const asset = result.assets?.[0];
-    if (!asset) return;
-    goToReading({ uri: asset.uri, name: asset.name, mimeType: asset.mimeType ?? 'application/pdf' });
   };
 
   return (
@@ -129,7 +145,8 @@ export default function HomeScreen() {
           <PrimaryButton
             label={t('home.scan')}
             icon="camera"
-            onPress={() => void pickPhoto(true)}
+            disabled={picking}
+            onPress={() => void runPicker(() => pickImageFile(true))}
             accessibilityHint={t('consent.point1')}
           />
           {!consented ? <Text style={styles.noticeBanner}>{t('consent.needed')}</Text> : null}
@@ -140,7 +157,8 @@ export default function HomeScreen() {
                 label={t('home.gallery')}
                 icon="images-outline"
                 variant="secondary"
-                onPress={() => void pickPhoto(false)}
+                disabled={picking}
+                onPress={() => void runPicker(() => pickImageFile(false))}
               />
             </View>
             <View style={styles.secondaryItem}>
@@ -148,7 +166,8 @@ export default function HomeScreen() {
                 label={t('home.pdf')}
                 icon="document-text-outline"
                 variant="secondary"
-                onPress={() => void pickPdf()}
+                disabled={picking}
+                onPress={() => void runPicker(pickPdfFile)}
               />
             </View>
           </View>

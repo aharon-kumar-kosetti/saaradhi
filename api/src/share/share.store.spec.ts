@@ -7,9 +7,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createShare,
   isShareId,
+  listShareEdits,
   pruneExpiredShares,
   readShare,
   readSharePdf,
+  resolveShareEdit,
+  saveShareEdit,
 } from './share.store.js';
 import type { ShareInput } from './share.types.js';
 
@@ -76,5 +79,26 @@ describe('share store', () => {
     const meta = createShare(input());
     const days = (Date.parse(meta.expires_at) - Date.parse(meta.created_at)) / 86_400_000;
     expect(Math.round(days)).toBe(7);
+  });
+
+  it('stores, lists, resolves, and prunes family edit suggestions', () => {
+    const meta = createShare(input());
+    const saved = saveShareEdit(meta.id, {
+      editor_name: 'Daughter',
+      note: 'Corrected spelling',
+      fields: [{ label: 'Name', value: 'Ravi Kumar' }],
+    });
+    expect(saved).not.toBeNull();
+    expect(saved?.status).toBe('pending');
+    expect(listShareEdits(meta.id)).toHaveLength(1);
+    // Owner snapshot stays unchanged until explicitly accepted.
+    expect(readShare(meta.id)?.fields).toEqual([{ label: 'Name', value: 'Ravi' }]);
+
+    const resolved = resolveShareEdit(meta.id, saved!.id, 'accepted');
+    expect(resolved?.status).toBe('accepted');
+    expect(readShare(meta.id)?.fields).toEqual([{ label: 'Name', value: 'Ravi Kumar' }]);
+
+    const expiredNow = Date.now() + 8 * 24 * 60 * 60 * 1000;
+    expect(listShareEdits(meta.id, expiredNow)).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 /**
  * Indian notices write dates day-first, so 03/04/2026 is 3 April, never 4 March.
- * Returns an ISO yyyy-mm-dd date, or null when the text is not a real date.
+ * Strips ISO time suffixes (e.g. 2026-12-25T00:00:00Z) and returns yyyy-mm-dd, or null when invalid.
  */
 export function parseDateInput(raw: string): string | null {
   const text = raw.trim();
@@ -10,7 +10,7 @@ export function parseDateInput(raw: string): string | null {
   let month: number;
   let day: number;
 
-  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/.exec(text);
   if (iso) {
     year = Number(iso[1]);
     month = Number(iso[2]);

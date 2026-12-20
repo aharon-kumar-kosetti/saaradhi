@@ -13,3 +13,14 @@ export function setPendingFile(value: PickedFile): void {
 export function peekPendingFile(): PickedFile | null {
   return pending;
 }
+
+export function takePendingFile(): PickedFile | null {
+  const value = pending;
+  pending = null;
+  return value;
+}
+
+/** Releases any in-memory base64 photo or PDF reference so GC can reclaim heap memory. */
+export function clearPendingFile(): void {
+  pending = null;
+}

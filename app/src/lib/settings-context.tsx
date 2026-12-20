@@ -26,6 +26,7 @@ interface SettingsContextValue {
   language: Language;
   t: (key: TKey) => string;
   setLanguage: (language: Language) => Promise<void>;
+  completeOnboarding: () => Promise<void>;
   acceptConsent: () => Promise<void>;
   deleteAllData: () => Promise<void>;
   setGuestMode: (guest: boolean) => Promise<void>;
@@ -54,6 +55,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const setLanguage = useCallback(async (next: Language) => {
     setSettings((current) => {
       const updated = { ...current, language: next };
+      void saveSettings(updated);
+      return updated;
+    });
+  }, []);
+
+  const completeOnboarding = useCallback(async () => {
+    setSettings((current) => {
+      const updated: Settings = { ...current, onboardingDone: true };
       void saveSettings(updated);
       return updated;
     });
@@ -93,11 +102,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       language,
       t: (key: TKey) => translate(language, key),
       setLanguage,
+      completeOnboarding,
       acceptConsent,
       deleteAllData,
       setGuestMode,
     }),
-    [settings, loading, language, setLanguage, acceptConsent, deleteAllData, setGuestMode],
+    [settings, loading, language, setLanguage, completeOnboarding, acceptConsent, deleteAllData, setGuestMode],
   );
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

@@ -35,7 +35,13 @@ import {
   saveFormState,
 } from '@/lib/forms/drafts';
 import { createFormPdf, sharePdfFile, type GeneratedPdf } from '@/lib/forms/pdf';
-import { createFamilyShare, type FamilyShareLink } from '@/lib/forms/share';
+import {
+  createFamilyShare,
+  fetchFamilyShareEdits,
+  resolveFamilyShareEdit,
+  type FamilyShareEdit,
+  type FamilyShareLink,
+} from '@/lib/forms/share';
 import { structureAnswer, transcribeAnswer } from '@/lib/forms/stt';
 import { templateFor } from '@/lib/forms/templates';
 import { localized, type StateCode } from '@/lib/forms/types';
@@ -83,6 +89,8 @@ export default function FormFillScreen() {
   const [errorKey, setErrorKey] = useState<TKey | null>(null);
   const [pdf, setPdf] = useState<GeneratedPdf | null>(null);
   const [link, setLink] = useState<FamilyShareLink | null>(null);
+  const [suggestedEdits, setSuggestedEdits] = useState<FamilyShareEdit[]>([]);
+  const [checkingEdits, setCheckingEdits] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -321,6 +329,47 @@ export default function FormFillScreen() {
     }
   };
 
+  const checkFamilyEdits = async () => {
+    if (!link || checkingEdits) return;
+    setCheckingEdits(true);
+    setErrorKey(null);
+    try {
+      const edits = await fetchFamilyShareEdits(link.id);
+      const pending = edits.filter((item) => item.status === 'pending');
+      setSuggestedEdits(pending);
+      if (pending.length === 0) Alert.alert(t('formFlow.noFamilyEdits'));
+    } catch {
+      setErrorKey('formFlow.linkFailed');
+    } finally {
+      setCheckingEdits(false);
+    }
+  };
+
+  const decideFamilyEdit = async (edit: FamilyShareEdit, status: 'accepted' | 'dismissed') => {
+    if (!link || checkingEdits) return;
+    setCheckingEdits(true);
+    setErrorKey(null);
+    try {
+      await resolveFamilyShareEdit(link.id, edit.id, status);
+      setSuggestedEdits((list) => list.filter((item) => item.id !== edit.id));
+      if (status === 'accepted') {
+        const nextAnswers: Record<string, string> = { ...answers };
+        for (const field of template.fields) {
+          const label = localized(field.label, language);
+          const match = edit.fields.find((item) => item.label === label);
+          if (match) nextAnswers[field.id] = match.value === '—' ? '' : match.value;
+        }
+        setAnswers(nextAnswers);
+        void saveFormDraft(template.code, nextAnswers).catch(() => {});
+        Alert.alert(t('formFlow.editApplied'));
+      }
+    } catch {
+      setErrorKey('formFlow.linkFailed');
+    } finally {
+      setCheckingEdits(false);
+    }
+  };
+
   const confirmStartOver = () => {
     Alert.alert(t('formFlow.startOverTitle'), t('formFlow.startOverBody'), [
       { text: t('settings.cancel'), style: 'cancel' },
@@ -336,6 +385,7 @@ export default function FormFillScreen() {
           setPhase('fill');
           setPdf(null);
           setLink(null);
+          setSuggestedEdits([]);
           setErrorKey(null);
         },
       },
@@ -591,6 +641,40 @@ export default function FormFillScreen() {
                   <Ionicons name="open-outline" size={22} color={Colors.primary} />
                   <Text style={styles.inlineLabel}>{t('formFlow.openLink')}</Text>
                 </Pressable>
+                <PrimaryButton
+                  label={t('formFlow.checkFamilyEdits')}
+                  icon="create-outline"
+                  variant="secondary"
+                  busy={checkingEdits}
+                  disabled={checkingEdits}
+                  onPress={() => void checkFamilyEdits()}
+                />
+                {suggestedEdits.map((edit) => (
+                  <View key={edit.id} style={styles.editSuggestion}>
+                    <Text style={styles.fieldLabel}>
+                      {edit.editor_name || t('formFlow.familyEditorFallback')}
+                    </Text>
+                    {edit.note ? <Text style={styles.note}>{edit.note}</Text> : null}
+                    {edit.fields.map((field) => (
+                      <Text key={field.label} style={styles.note}>
+                        {field.label}: {field.value || '—'}
+                      </Text>
+                    ))}
+                    <PrimaryButton
+                      label={t('formFlow.applyFamilyEdit')}
+                      icon="checkmark-outline"
+                      disabled={checkingEdits}
+                      onPress={() => void decideFamilyEdit(edit, 'accepted')}
+                    />
+                    <PrimaryButton
+                      label={t('formFlow.dismissFamilyEdit')}
+                      icon="close-outline"
+                      variant="secondary"
+                      disabled={checkingEdits}
+                      onPress={() => void decideFamilyEdit(edit, 'dismissed')}
+                    />
+                  </View>
+                ))}
               </View>
             ) : null}
 
@@ -798,6 +882,12 @@ const styles = StyleSheet.create({
     fontSize: Type.small,
     color: Colors.primary,
     fontWeight: '600',
+  },
+  editSuggestion: {
+    gap: Spacing.sm,
+    paddingTop: Spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: '#E3E6EE',
   },
   disclaimer: {
     fontSize: Type.small,

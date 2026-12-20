@@ -61,7 +61,12 @@ async function write(notices: LocalNotice[]): Promise<void> {
 }
 
 export async function loadLocalNotices(): Promise<LocalNotice[]> {
-  const raw = await AsyncStorage.getItem(NOTICES_KEY);
+  let raw: string | null;
+  try {
+    raw = await AsyncStorage.getItem(NOTICES_KEY);
+  } catch {
+    return [];
+  }
   if (!raw) return [];
 
   let parsed: unknown;
@@ -97,7 +102,14 @@ export async function loadLocalNotices(): Promise<LocalNotice[]> {
   }));
   const fresh = all.filter((notice) => isFresh(notice, now));
   // Drop expired entries now so the 90-day promise holds even if nobody opens the app for months.
-  if (fresh.length !== all.length) await write(fresh);
+  // A disk-full error during opportunistic pruning must not block reading saved notices.
+  if (fresh.length !== all.length) {
+    try {
+      await write(fresh);
+    } catch {
+      if (__DEV__) console.warn('[local-notices] failed to prune expired notices');
+    }
+  }
   return fresh;
 }
 

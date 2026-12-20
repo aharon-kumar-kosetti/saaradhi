@@ -6,12 +6,17 @@ import { dataDir } from '../common/data-file.js';
 import { isLanguage } from '../extraction/extraction.types.js';
 import {
   isShareFormCode,
+  type ShareEditInput,
+  type ShareEditStatus,
+  type ShareEditSuggestion,
   type ShareField,
   type ShareInput,
   type ShareMeta,
 } from './share.types.js';
 
 const SHARE_ID = /^[A-Za-z0-9_-]{12,40}$/;
+const EDIT_ID = /^[A-Za-z0-9_-]{8,32}$/;
+const MAX_EDITS_PER_SHARE = 10;
 const DEFAULT_TTL_DAYS = 7;
 
 function sharesDir(): string {
@@ -30,6 +35,10 @@ function metaPath(id: string): string {
 
 function pdfPath(id: string): string {
   return path.join(sharesDir(), `${id}.pdf`);
+}
+
+function editsPath(id: string): string {
+  return path.join(sharesDir(), `${id}.edits.json`);
 }
 
 function ttlDays(): number {
@@ -109,13 +118,90 @@ function readMetaFile(id: string): ShareMeta | null {
 }
 
 function removeShareFiles(id: string): void {
-  for (const file of [metaPath(id), pdfPath(id)]) {
+  for (const file of [metaPath(id), pdfPath(id), editsPath(id)]) {
     try {
       rmSync(file, { force: true });
     } catch {
       // Already gone; nothing to clean up.
     }
   }
+}
+
+export function isShareEditId(value: string): boolean {
+  return EDIT_ID.test(value);
+}
+
+export function listShareEdits(shareId: string, now = Date.now()): ShareEditSuggestion[] {
+  if (!readShare(shareId, now)) return [];
+  const file = editsPath(shareId);
+  if (!existsSync(file)) return [];
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isShareEditSuggestion);
+  } catch {
+    return [];
+  }
+}
+
+/** Stores a family member's suggested edit separately; never modifies the owner's form automatically. */
+export function saveShareEdit(
+  shareId: string,
+  input: ShareEditInput,
+  now = Date.now(),
+): ShareEditSuggestion | null {
+  if (!readShare(shareId, now)) return null;
+  const existing = listShareEdits(shareId, now);
+  const suggestion: ShareEditSuggestion = {
+    id: randomBytes(6).toString('base64url'),
+    submitted_at: new Date(now).toISOString(),
+    editor_name: input.editor_name,
+    note: input.note,
+    fields: input.fields,
+    status: 'pending',
+  };
+  const next = [suggestion, ...existing].slice(0, MAX_EDITS_PER_SHARE);
+  writeFileSync(editsPath(shareId), JSON.stringify(next, null, 2), 'utf8');
+  return suggestion;
+}
+
+/** Marks a suggested edit accepted or dismissed. Accepted edits also update the share snapshot. */
+export function resolveShareEdit(
+  shareId: string,
+  editId: string,
+  status: Exclude<ShareEditStatus, 'pending'>,
+  now = Date.now(),
+): ShareEditSuggestion | null {
+  const meta = readShare(shareId, now);
+  if (!meta || !isShareEditId(editId)) return null;
+  const existing = listShareEdits(shareId, now);
+  const target = existing.find((item) => item.id === editId);
+  if (!target) return null;
+
+  const updated = existing.map((item) => (item.id === editId ? { ...item, status } : item));
+  writeFileSync(editsPath(shareId), JSON.stringify(updated, null, 2), 'utf8');
+
+  if (status === 'accepted') {
+    const nextMeta: ShareMeta = { ...meta, fields: target.fields };
+    writeFileSync(metaPath(shareId), JSON.stringify(nextMeta, null, 2), 'utf8');
+  }
+
+  return { ...target, status };
+}
+
+function isShareEditSuggestion(value: unknown): value is ShareEditSuggestion {
+  if (!value || typeof value !== 'object') return false;
+  const record = value as Partial<ShareEditSuggestion>;
+  return (
+    typeof record.id === 'string' &&
+    EDIT_ID.test(record.id) &&
+    typeof record.submitted_at === 'string' &&
+    typeof record.editor_name === 'string' &&
+    typeof record.note === 'string' &&
+    (record.status === 'pending' || record.status === 'accepted' || record.status === 'dismissed') &&
+    Array.isArray(record.fields) &&
+    record.fields.every(isShareField)
+  );
 }
 
 function isShareMeta(value: unknown): value is ShareMeta {

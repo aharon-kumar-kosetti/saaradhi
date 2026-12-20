@@ -159,7 +159,7 @@ export default function OtpScreen() {
 
           {secondsLeft > 0 ? (
             <Text style={styles.resendWait}>
-              {t('otp.resendWait')} {secondsLeft}s
+              {t('otp.resendWait')} {secondsLeft} {t('otp.secondsShort')}
             </Text>
           ) : null}
 

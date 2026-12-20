@@ -32,3 +32,20 @@ export interface ShareMeta {
   expires_at: string;
   pdf_bytes: number;
 }
+
+export type ShareEditStatus = 'pending' | 'accepted' | 'dismissed';
+
+export interface ShareEditSuggestion {
+  id: string;
+  submitted_at: string;
+  editor_name: string;
+  note: string;
+  fields: ShareField[];
+  status: ShareEditStatus;
+}
+
+export interface ShareEditInput {
+  editor_name: string;
+  note: string;
+  fields: ShareField[];
+}

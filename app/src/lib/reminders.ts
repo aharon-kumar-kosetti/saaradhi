@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 
+import { parseDateInput } from '@/lib/date-input';
+
 /** Days before the due date, largest first, so the screen reads in time order. */
 export const REMINDER_OFFSETS = [7, 3, 1, 0] as const;
 
@@ -106,11 +108,10 @@ export interface ReminderSchedule {
 }
 
 function reminderDate(dueDate: string, daysBefore: number): Date | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(dueDate);
-  if (!match) return null;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
+  const normalized = parseDateInput(dueDate);
+  if (!normalized) return null;
+  const [year, month, day] = normalized.split('-').map(Number);
+  if (!year || !month || !day) return null;
   // Local time, because a reminder at 09:00 UTC would be the middle of the night here.
   const date = new Date(year, month - 1, day - daysBefore, REMINDER_HOUR, 0, 0, 0);
   return Number.isNaN(date.getTime()) ? null : date;

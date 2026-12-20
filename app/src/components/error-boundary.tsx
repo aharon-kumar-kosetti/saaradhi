@@ -12,6 +12,7 @@ interface Props {
   title: string;
   body: string;
   retryLabel: string;
+  onReset?: () => void;
 }
 
 interface State {
@@ -33,7 +34,14 @@ class Boundary extends Component<Props, State> {
     if (__DEV__) console.warn('[error-boundary]', error?.name ?? 'Error');
   }
 
-  private reset = () => this.setState({ hasError: false });
+  private reset = () => {
+    try {
+      this.props.onReset?.();
+    } catch {
+      // Never let recovery cleanup throw a second render error.
+    }
+    this.setState({ hasError: false });
+  };
 
   render() {
     if (!this.state.hasError) return this.props.children;
@@ -51,10 +59,21 @@ class Boundary extends Component<Props, State> {
   }
 }
 
-export function ErrorBoundary({ children }: { children: ReactNode }) {
+export function ErrorBoundary({
+  children,
+  onReset,
+}: {
+  children: ReactNode;
+  onReset?: () => void;
+}) {
   const { t } = useSettings();
   return (
-    <Boundary title={t('crash.title')} body={t('crash.body')} retryLabel={t('crash.retry')}>
+    <Boundary
+      title={t('crash.title')}
+      body={t('crash.body')}
+      retryLabel={t('crash.retry')}
+      onReset={onReset}
+    >
       {children}
     </Boundary>
   );
