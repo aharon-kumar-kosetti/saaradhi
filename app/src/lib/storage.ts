@@ -13,6 +13,7 @@ export const AUTH_STORAGE_KEY = 'saaradhi.auth.v1';
 
 export interface Settings {
   language: Language | null;
+  onboardingDone: boolean;
   consentVersion: number;
   consentedAt: string | null;
   /** True once the user chose "Continue as Guest", so we stop asking on every launch. */
@@ -21,6 +22,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   language: null,
+  onboardingDone: false,
   consentVersion: 0,
   consentedAt: null,
   guestMode: false,
@@ -34,6 +36,7 @@ export async function loadSettings(): Promise<Settings> {
     const parsed = JSON.parse(raw) as Partial<Settings>;
     return {
       language: parsed.language ?? null,
+      onboardingDone: parsed.onboardingDone === true,
       consentVersion: typeof parsed.consentVersion === 'number' ? parsed.consentVersion : 0,
       consentedAt: parsed.consentedAt ?? null,
       guestMode: parsed.guestMode === true,

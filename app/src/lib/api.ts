@@ -3,6 +3,15 @@ import { File } from 'expo-file-system';
 import { readAsStringAsync } from 'expo-file-system/legacy';
 
 import { getApiUrlOverride, normalizeApiUrl } from '@/lib/api-config';
+import {
+  ALLOWED_MIME_TYPES,
+  estimateBase64Bytes,
+  isLikelyMemoryError,
+  isSafeUri,
+  MAX_BASE64_LENGTH,
+  MAX_FILE_BYTES,
+  normalizeMimeType,
+} from '@/lib/file-guard';
 import type { ExtractionResult, ExtractorStatus } from '@/types/extraction';
 
 export type ApiErrorCode =
@@ -149,6 +158,15 @@ function toApiError(status: number, payload: unknown): ApiError {
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const callerSignal = init?.signal ?? null;
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      clearTimeout(timer);
+      throw new ApiError('offline', 'aborted');
+    }
+    callerSignal.addEventListener('abort', onCallerAbort, { once: true });
+  }
 
   try {
     const headers = new Headers(init?.headers);
@@ -166,6 +184,7 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<T
     throw new ApiError('offline', reason);
   } finally {
     clearTimeout(timer);
+    if (callerSignal) callerSignal.removeEventListener('abort', onCallerAbort);
   }
 }
 
@@ -173,29 +192,81 @@ export function fetchExtractorStatus(): Promise<ExtractorStatus> {
   return apiRequest<ExtractorStatus>('/extract/status');
 }
 
-/** Reads a picked or recorded file as base64. Tries the current Expo file API first, then the legacy one. */
-export async function readFileAsBase64(uri: string): Promise<string> {
+/**
+ * Reads a picked or recorded file as base64 after checking its size when exposed.
+ * Tries the current Expo file API first, then the legacy one.
+ */
+export async function readFileAsBase64(uri: string, maxBytes: number = MAX_FILE_BYTES): Promise<string> {
+  if (!isSafeUri(uri)) {
+    throw new ApiError('unreadable', 'empty uri');
+  }
+
+  let knownSize: number | undefined;
   try {
-    return await new File(uri).base64();
+    const size = new File(uri).size;
+    if (typeof size === 'number' && Number.isFinite(size) && size >= 0) knownSize = size;
+  } catch {
+    // Some content:// URIs do not expose size before reading; the readers below still run.
+  }
+
+  if (knownSize === 0) throw new ApiError('unreadable', 'empty file');
+  if (typeof knownSize === 'number' && knownSize > maxBytes) {
+    throw new ApiError('too_large', 'file exceeds max bytes');
+  }
+
+  let data: string;
+  try {
+    data = await new File(uri).base64();
   } catch (first) {
+    if (isLikelyMemoryError(first)) {
+      throw new ApiError('too_large', 'out of memory');
+    }
     const firstReason = (first as Error)?.message ?? String(first);
-    if (__DEV__) console.warn('[api] File.base64 failed, trying legacy reader', firstReason);
+    if (__DEV__) console.warn('[api] File.base64 failed, trying legacy reader');
     try {
-      return await readAsStringAsync(uri, { encoding: 'base64' });
+      data = await readAsStringAsync(uri, { encoding: 'base64' });
     } catch (second) {
+      if (isLikelyMemoryError(second)) {
+        throw new ApiError('too_large', 'out of memory');
+      }
       const reason = (second as Error)?.message ?? String(second);
-      if (__DEV__) console.warn('[api] could not read picked file', reason);
+      if (__DEV__) console.warn('[api] could not read picked file');
       throw new ApiError('unreadable', `${firstReason} | ${reason}`);
     }
   }
+
+  if (!data || data.length === 0) throw new ApiError('unreadable', 'empty base64');
+  const maxBase64 = Math.ceil((maxBytes * 4) / 3) + 64;
+  if (data.length > maxBase64 || estimateBase64Bytes(data) > maxBytes) {
+    throw new ApiError('too_large', 'base64 exceeds max bytes');
+  }
+  return data;
 }
 
-export async function extractFile(file: PickedFile): Promise<ExtractionResult> {
-  const dataBase64 = file.base64 || (await readFileAsBase64(file.uri));
+export async function extractFile(file: PickedFile, signal?: AbortSignal): Promise<ExtractionResult> {
+  const mimeType = normalizeMimeType(file.mimeType);
+  if (!ALLOWED_MIME_TYPES.has(mimeType)) {
+    throw new ApiError('unsupported_type');
+  }
+
+  let dataBase64: string;
+  if (typeof file.base64 === 'string' && file.base64.trim().length > 0) {
+    const trimmed = file.base64.trim();
+    if (trimmed.length > MAX_BASE64_LENGTH || estimateBase64Bytes(trimmed) > MAX_FILE_BYTES) {
+      throw new ApiError('too_large');
+    }
+    dataBase64 = trimmed;
+  } else {
+    dataBase64 = await readFileAsBase64(file.uri, MAX_FILE_BYTES);
+  }
+
+  if (signal?.aborted) throw new ApiError('offline', 'aborted');
+
   return apiRequest<ExtractionResult>('/extract', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ fileName: file.name, mimeType: file.mimeType, dataBase64 }),
+    signal,
+    body: JSON.stringify({ fileName: file.name, mimeType, dataBase64 }),
   });
 }
 

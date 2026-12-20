@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,8 +10,8 @@ import { PrimaryButton } from '@/components/primary-button';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { ApiError, extractFile, type ApiErrorCode } from '@/lib/api';
 import type { TKey } from '@/i18n/translations';
-import { peekPendingFile } from '@/lib/pending-file';
-import { setPendingExtraction } from '@/lib/pending-extraction';
+import { clearPendingFile, peekPendingFile } from '@/lib/pending-file';
+import { clearPendingExtraction, setPendingExtraction } from '@/lib/pending-extraction';
 import { useSettings } from '@/lib/settings-context';
 
 const ERROR_KEYS: Record<ApiErrorCode, Parameters<ReturnType<typeof useSettings>['t']>[0]> = {
@@ -41,6 +41,7 @@ const STEP_DELAY_MS = 2500;
 /** Uploads one notice, then hands the result to the confirm screen. Never stores the file. */
 export default function ReadingScreen() {
   const { t } = useSettings();
+  const fallbackNameRef = useRef(t('documentType.notice'));
 
   const [state, setState] = useState<State>({ status: 'reading' });
   const [step, setStep] = useState(0);
@@ -54,8 +55,12 @@ export default function ReadingScreen() {
     return () => clearInterval(timer);
   }, [isReading]);
 
+  const controllerRef = useRef<AbortController | null>(null);
+
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    controllerRef.current = controller;
 
     const run = async () => {
       try {
@@ -65,14 +70,23 @@ export default function ReadingScreen() {
           return;
         }
 
-        const fileName = file.name || 'notice';
-        const result = await extractFile(file);
-        if (!active) return;
+        const fileName = file.name || fallbackNameRef.current;
+        const result = await extractFile(file, controller.signal);
+        if (!active || controller.signal.aborted) return;
+        clearPendingFile();
         setPendingExtraction({ fileName, result });
 
-        if (active) router.replace('/confirm');
+        if (active) {
+          try {
+            router.replace('/confirm');
+          } catch {
+            clearPendingExtraction();
+            setState({ status: 'failed', code: 'invalid_response' });
+          }
+        }
       } catch (error) {
-        if (!active) return;
+        if (!active || controller.signal.aborted) return;
+        clearPendingFile();
         setState({
           status: 'failed',
           code: error instanceof ApiError ? error.code : 'offline',
@@ -84,8 +98,16 @@ export default function ReadingScreen() {
     void run();
     return () => {
       active = false;
+      controller.abort();
+      if (controllerRef.current === controller) controllerRef.current = null;
     };
   }, []);
+
+  const goHome = () => {
+    controllerRef.current?.abort();
+    clearPendingFile();
+    router.replace('/home');
+  };
 
   if (state.status === 'reading') {
     return (
@@ -98,6 +120,14 @@ export default function ReadingScreen() {
             currentStep={step}
           />
           <Text style={styles.body}>{t('reading.readingHint')}</Text>
+          <View style={styles.actions}>
+            <PrimaryButton
+              label={t('common.back')}
+              icon="arrow-back"
+              variant="secondary"
+              onPress={goHome}
+            />
+          </View>
         </View>
         <Text style={styles.disclaimer}>{t('disclaimer')}</Text>
       </SafeAreaView>
@@ -116,7 +146,7 @@ export default function ReadingScreen() {
         {__DEV__ && state.detail ? <Text style={styles.detail}>dev: {state.detail}</Text> : null}
 
         <View style={styles.actions}>
-          <PrimaryButton label={t('common.back')} icon="arrow-back" onPress={() => router.replace('/home')} />
+          <PrimaryButton label={t('common.back')} icon="arrow-back" onPress={goHome} />
         </View>
       </View>
       <Text style={styles.disclaimer}>{t('disclaimer')}</Text>

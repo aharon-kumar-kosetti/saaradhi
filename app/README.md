@@ -10,4 +10,3 @@ npx expo start        # scan the QR code with Expo Go
 
 Routes live in `src/app` (expo-router). Design tokens: `src/constants/tokens.ts`
 (values come from `/docs/DESIGN_TOKENS.md`). Environment: copy the root `.env.example` to `app/.env`.
-Project rules: see the root [CLAUDE.md](../CLAUDE.md).

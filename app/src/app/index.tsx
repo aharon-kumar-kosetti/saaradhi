@@ -21,6 +21,7 @@ export default function Index() {
   }
 
   if (!settings.language) return <Redirect href="/language" />;
+  if (!settings.onboardingDone) return <Redirect href="/onboarding" />;
   if (settings.consentVersion < CURRENT_CONSENT_VERSION) return <Redirect href="/consent" />;
   if (session || settings.guestMode) return <Redirect href="/home" />;
   return <Redirect href="/sign-in" />;

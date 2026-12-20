@@ -117,6 +117,20 @@ export default function SettingsScreen() {
           <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
         </Pressable>
 
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('onboarding.replay')}
+          onPress={() => router.push({ pathname: '/onboarding', params: { next: 'back' } })}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <Ionicons name="book-outline" size={24} color={Colors.primary} />
+          <View style={styles.rowText}>
+            <Text style={styles.rowLabel}>{t('onboarding.replay')}</Text>
+            <Text style={styles.rowValue}>{t('onboarding.replaySub')}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={22} color={Colors.muted} />
+        </Pressable>
+
         {session ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t('settings.account')}</Text>

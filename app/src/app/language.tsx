@@ -30,6 +30,10 @@ export default function LanguageScreen() {
       router.back();
       return;
     }
+    if (!settings.onboardingDone) {
+      router.replace('/onboarding');
+      return;
+    }
     router.replace(settings.consentVersion >= CURRENT_CONSENT_VERSION ? entryRoute : '/consent');
   };
 

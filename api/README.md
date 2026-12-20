@@ -10,7 +10,6 @@ npm run test:e2e
 ```
 
 Environment comes from `api/.env` (copy the root `.env.example`). Never commit real keys.
-Project rules: see the root [CLAUDE.md](../CLAUDE.md).
 
 ## R3 voice forms and family share
 

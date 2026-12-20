@@ -3,12 +3,23 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { ErrorBoundary } from '@/components/error-boundary';
-import FloatingVoiceAssistant from '@/components/floating-voice-assistant';
 import { Colors } from '@/constants/tokens';
 import { AuthProvider } from '@/lib/auth-context';
 import { AuthProvider as ApiAuthProvider } from '@/lib/api-auth-context';
+import { clearPendingExtraction } from '@/lib/pending-extraction';
+import { clearPendingFile } from '@/lib/pending-file';
 import { subscribeNotificationResponses } from '@/lib/reminders';
 import { SettingsProvider } from '@/lib/settings-context';
+
+function recoverFromCrash() {
+  clearPendingFile();
+  clearPendingExtraction();
+  try {
+    router.replace('/home');
+  } catch {
+    // Stack may not be mounted yet; clearing in-memory buffers still breaks crash loops.
+  }
+}
 
 function ReminderNavigation() {
   useEffect(() => {
@@ -36,7 +47,7 @@ export default function RootLayout() {
         <ApiAuthProvider>
           <ReminderNavigation />
           <StatusBar style="dark" />
-          <ErrorBoundary>
+          <ErrorBoundary onReset={recoverFromCrash}>
             <Stack
               screenOptions={{
                 headerShown: false,
@@ -83,7 +94,6 @@ export default function RootLayout() {
               />
             </Stack>
           </ErrorBoundary>
-          <FloatingVoiceAssistant />
         </ApiAuthProvider>
       </AuthProvider>
     </SettingsProvider>

@@ -213,7 +213,7 @@ export default function SignInScreen() {
                 />
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Toggle password visibility"
+                  accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
                   onPress={() => setShowPassword(!showPassword)}
                   style={styles.eyeButton}
                 >
@@ -250,7 +250,9 @@ export default function SignInScreen() {
                   />
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="Toggle confirm password visibility"
+                    accessibilityLabel={
+                      showConfirmPassword ? t('auth.hideConfirmPassword') : t('auth.showConfirmPassword')
+                    }
                     onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                     style={styles.eyeButton}
                   >

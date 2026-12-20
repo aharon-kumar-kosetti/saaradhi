@@ -12,6 +12,8 @@ export const AUDIT_ACTIONS = [
   'admin.review_viewed',
   'share.created',
   'share.viewed',
+  'share.edit_suggested',
+  'share.edit_resolved',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

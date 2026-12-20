@@ -26,7 +26,7 @@ import { formatDate } from '@/lib/format';
 import { newNoticeId, saveLocalNotice } from '@/lib/local-notices';
 import { checkOnline, toStoredOnline } from '@/lib/online';
 import { takePendingExtraction } from '@/lib/pending-extraction';
-import { autoScheduleReminders, cancelReminders } from '@/lib/reminders';
+import { autoScheduleReminders, cancelReminders, upcomingReminderOffsets } from '@/lib/reminders';
 import { checkScam, toStoredScam } from '@/lib/scam';
 import { useSettings } from '@/lib/settings-context';
 import type { ExtractionFields, FormField } from '@/types/extraction';
@@ -102,6 +102,8 @@ export default function ConfirmScreen() {
   const addFormField = () => {
     setFormFields((list) => [...list, { label: '', hint: '', hint_te: '', hint_hi: '' }]);
   };
+  const previewDate = dueDate.trim() ? parseDateInput(dueDate) : null;
+  const previewOffsets = previewDate ? upcomingReminderOffsets(previewDate) : [];
   const warnings = Array.from(new Set(result.warnings))
     .map((code) => WARNING_KEYS[code])
     .filter((key): key is TKey => Boolean(key));
@@ -331,6 +333,15 @@ export default function ConfirmScreen() {
               />
               {!dateError && !dueDate.trim() ? (
                 <Text style={styles.hint}>{t('confirm.dueDateHint')}</Text>
+              ) : null}
+              {!dateError && previewDate ? (
+                <Text style={styles.hint}>
+                  {previewOffsets.length > 0
+                    ? `${t('confirm.remindersPreview')} ${previewOffsets
+                        .map((days) => (days === 0 ? t('guide.onDueDay') : `${days} ${t('guide.daysBefore')}`))
+                        .join(', ')}`
+                    : t('confirm.remindersPast')}
+                </Text>
               ) : null}
             </View>
 

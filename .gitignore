@@ -24,7 +24,6 @@ coverage/
 
 # local tooling state (never commit)
 tools/
-.freebuff/
 .cloud-attachments/
 supabase/.temp/
 

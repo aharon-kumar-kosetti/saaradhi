@@ -1,7 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { config } from 'dotenv';
-import { json, type NextFunction, type Request, type Response } from 'express';
+import { json, urlencoded, type NextFunction, type Request, type Response } from 'express';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +16,7 @@ async function bootstrap() {
   // Notices arrive inline as base64, so the default 100 kB parser limit is too small.
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   app.use(json({ limit: '12mb' }));
+  app.use(urlencoded({ extended: false, limit: '64kb' }));
   // Bad JSON or an oversized body must come back as JSON, never as an HTML error page.
   app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
     if (res.headersSent) {
@@ -71,7 +72,8 @@ async function bootstrap() {
     },
     {
       name: 'share',
-      match: (req) => req.method === 'POST' && req.path === '/share',
+      match: (req) =>
+        req.method === 'POST' && (req.path === '/share' || /^\/share\/[^/]+\/edits$/.test(req.path)),
       windowMs,
       max: positiveInt(process.env.RATE_LIMIT_SHARE_MAX, 20),
     },

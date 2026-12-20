@@ -24,3 +24,7 @@ export function takePendingExtraction(): PendingExtraction | null {
   pending = null;
   return value;
 }
+
+export function clearPendingExtraction(): void {
+  pending = null;
+}

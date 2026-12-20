@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ExplanationCard } from '@/components/explanation-card';
@@ -11,6 +11,7 @@ import { ScamBadge } from '@/components/scam-badge';
 import { SkeletonCard } from '@/components/skeleton-card';
 import { Colors, Radius, Spacing, Type } from '@/constants/tokens';
 import { SCAM_LABEL_KEY, type TKey } from '@/i18n/translations';
+import { parseDateInput, toDateInput } from '@/lib/date-input';
 import { formatAmount, formatDate } from '@/lib/format';
 import {
   deleteLocalNotice,
@@ -20,7 +21,8 @@ import {
 } from '@/lib/local-notices';
 import { checkOnline, toStoredOnline } from '@/lib/online';
 import { checkScam, toStoredScam } from '@/lib/scam';
-import { cancelReminders } from '@/lib/reminders';
+import { openAppSettings } from '@/lib/pick-file';
+import { autoScheduleReminders, cancelReminders } from '@/lib/reminders';
 import { useSettings } from '@/lib/settings-context';
 import { isScamReason, type ScamReasonCode } from '@/types/scam';
 
@@ -57,6 +59,10 @@ export default function MyNoticeScreen() {
   const [notice, setNotice] = useState<LocalNotice | null>(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
+  const [editingDate, setEditingDate] = useState(false);
+  const [dueDateInput, setDueDateInput] = useState('');
+  const [dateError, setDateError] = useState(false);
+  const [savingDate, setSavingDate] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -94,6 +100,61 @@ export default function MyNoticeScreen() {
     setNotice(updated);
     await saveLocalNotice(updated);
     setChecking(false);
+  };
+
+  const startEditDueDate = () => {
+    if (!notice) return;
+    setDueDateInput(toDateInput(notice.fields.due_date));
+    setDateError(false);
+    setEditingDate(true);
+  };
+
+  const saveDueDate = async () => {
+    if (!notice || savingDate) return;
+    const trimmed = dueDateInput.trim();
+    const parsedDate = trimmed ? parseDateInput(trimmed) : null;
+    if (trimmed && !parsedDate) {
+      setDateError(true);
+      return;
+    }
+    setDateError(false);
+    setSavingDate(true);
+
+    const schedule = await autoScheduleReminders({
+      noticeId: notice.id,
+      dueDate: parsedDate,
+      previousIds: notice.reminderIds,
+      content: (days, dueDate) => ({
+        title: t('reminder.title'),
+        body:
+          days === 0
+            ? `${t('reminder.today')} ${formatDate(dueDate)}`
+            : `${t('reminder.soon')} ${days} ${t('guide.daysBefore')} — ${formatDate(dueDate)}`,
+      }),
+    });
+
+    if (parsedDate && schedule === null) {
+      Alert.alert(t('guide.reminderPermission'), undefined, [
+        { text: t('common.close'), style: 'cancel' },
+        { text: t('notice.openSettings'), onPress: () => void openAppSettings() },
+      ]);
+    }
+
+    const updated: LocalNotice = {
+      ...notice,
+      fields: { ...notice.fields, due_date: parsedDate },
+      reminderOffsets: schedule ? schedule.offsets : notice.reminderOffsets,
+      reminderIds: schedule ? schedule.ids : notice.reminderIds,
+    };
+    try {
+      await saveLocalNotice(updated);
+      setNotice(updated);
+      setEditingDate(false);
+    } catch {
+      Alert.alert(t('confirm.saveFailed'));
+    } finally {
+      setSavingDate(false);
+    }
   };
 
   const confirmDelete = () => {
@@ -216,6 +277,55 @@ export default function MyNoticeScreen() {
               </View>
             ))
           )}
+          {!isForm ? (
+            editingDate ? (
+              <View style={styles.dateEditor}>
+                <Text style={styles.rowLabel}>{t('confirm.dueDate')}</Text>
+                <TextInput
+                  value={dueDateInput}
+                  onChangeText={(text) => {
+                    setDueDateInput(text);
+                    setDateError(false);
+                  }}
+                  placeholder={t('confirm.dueDateHint')}
+                  placeholderTextColor={Colors.muted}
+                  keyboardType="numbers-and-punctuation"
+                  accessibilityLabel={t('confirm.dueDate')}
+                  style={[styles.dateInput, dateError && styles.dateInputError]}
+                />
+                {dateError ? <Text style={styles.errorText}>{t('confirm.dueDateInvalid')}</Text> : null}
+                <View style={styles.dateActions}>
+                  <View style={styles.dateActionItem}>
+                    <PrimaryButton
+                      label={t('settings.cancel')}
+                      variant="secondary"
+                      onPress={() => setEditingDate(false)}
+                      disabled={savingDate}
+                    />
+                  </View>
+                  <View style={styles.dateActionItem}>
+                    <PrimaryButton
+                      label={t('myNotice.saveDueDate')}
+                      icon="checkmark-outline"
+                      onPress={() => void saveDueDate()}
+                      busy={savingDate}
+                      disabled={savingDate}
+                    />
+                  </View>
+                </View>
+              </View>
+            ) : (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('myNotice.editDueDate')}
+                onPress={startEditDueDate}
+                style={styles.editDateButton}
+              >
+                <Ionicons name="create-outline" size={18} color={Colors.primary} />
+                <Text style={styles.editDateLabel}>{t('myNotice.editDueDate')}</Text>
+              </Pressable>
+            )
+          ) : null}
         </View>
 
         <View style={styles.section}>
@@ -414,6 +524,48 @@ const styles = StyleSheet.create({
   hint: {
     fontSize: Type.small,
     color: Colors.muted,
+  },
+  dateEditor: {
+    gap: Spacing.sm,
+    paddingTop: Spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: '#E3E6EE',
+  },
+  dateInput: {
+    minHeight: Type.touchTarget,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    paddingHorizontal: Spacing.md,
+    fontSize: Type.body,
+    color: Colors.text,
+    backgroundColor: Colors.background,
+  },
+  dateInputError: {
+    borderColor: '#D32F2F',
+  },
+  errorText: {
+    fontSize: Type.small,
+    color: '#D32F2F',
+  },
+  dateActions: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  dateActionItem: {
+    flex: 1,
+  },
+  editDateButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: Type.touchTarget,
+    alignSelf: 'flex-start',
+  },
+  editDateLabel: {
+    fontSize: Type.small,
+    fontWeight: '700',
+    color: Colors.primary,
   },
   disclaimer: {
     fontSize: Type.small,

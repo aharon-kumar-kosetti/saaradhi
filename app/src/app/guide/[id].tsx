@@ -30,6 +30,7 @@ import { FIELD_GUIDES } from '@/lib/form-guide';
 import { formFieldHint } from '@/lib/form-hints';
 import { formatAmount, formatDate } from '@/lib/format';
 import { findLocalNotice, saveLocalNotice, type LocalNotice } from '@/lib/local-notices';
+import { openAppSettings } from '@/lib/pick-file';
 import { cancelReminders, REMINDER_OFFSETS, syncReminders } from '@/lib/reminders';
 import { speakAloud, stopSpeaking } from '@/lib/read-aloud';
 import { useSettings } from '@/lib/settings-context';
@@ -72,6 +73,7 @@ export default function GuideScreen() {
   const [newItem, setNewItem] = useState('');
   const [speaking, setSpeaking] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [permissionDenied, setPermissionDenied] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -149,9 +151,14 @@ export default function GuideScreen() {
     setBusy(false);
 
     if (!result) {
-      Alert.alert(t('guide.reminderPermission'));
+      setPermissionDenied(true);
+      Alert.alert(t('guide.reminderPermission'), undefined, [
+        { text: t('common.close'), style: 'cancel' },
+        { text: t('notice.openSettings'), onPress: () => void openAppSettings() },
+      ]);
       return;
     }
+    setPermissionDenied(false);
     await persist({ ...notice, reminderOffsets: result.offsets, reminderIds: result.ids });
   };
 
@@ -348,6 +355,17 @@ export default function GuideScreen() {
         {dueDate ? (
           <>
             <Text style={styles.hint}>{t('guide.alarmTime')}</Text>
+            {permissionDenied ? (
+              <View style={styles.card}>
+                <Text style={styles.hint}>{t('guide.reminderPermission')}</Text>
+                <PrimaryButton
+                  label={t('notice.openSettings')}
+                  icon="settings-outline"
+                  variant="secondary"
+                  onPress={() => void openAppSettings()}
+                />
+              </View>
+            ) : null}
             <View style={styles.card}>
               {REMINDER_OFFSETS.map((days) => {
                 const enabled = notice.reminderOffsets.includes(days);

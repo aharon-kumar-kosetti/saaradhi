@@ -9,6 +9,7 @@ import {
   Param,
   PayloadTooLargeException,
   Post,
+  Query,
   Req,
   Res,
   UseGuards,
@@ -19,7 +20,14 @@ import { AuditService } from '../audit/audit.service.js';
 import { OptionalAuthGuard, actorOf, type AuthedRequest } from '../auth/auth.guard.js';
 import { isLanguage, type Language } from '../extraction/extraction.types.js';
 import { renderSharePage } from './share.html.js';
-import { createShare, readShare, readSharePdf } from './share.store.js';
+import {
+  createShare,
+  listShareEdits,
+  readShare,
+  readSharePdf,
+  resolveShareEdit,
+  saveShareEdit,
+} from './share.store.js';
 import { isShareFormCode, type ShareField, type ShareInput } from './share.types.js';
 
 const MAX_FIELDS = 30;
@@ -30,6 +38,8 @@ const MAX_LABEL = 120;
 const MAX_VALUE = 500;
 const MAX_LINE = 600;
 const MAX_TITLE = 140;
+const MAX_EDITOR_NAME = 60;
+const MAX_NOTE = 400;
 
 @Controller('share')
 export class ShareController {
@@ -72,13 +82,102 @@ export class ShareController {
     res.end(pdf);
   }
 
-  @Get(':id')
+  @Get(':id/edits')
   @Header('cache-control', 'no-store')
-  page(@Param('id') id: string, @Res() res: Response): void {
+  getEdits(@Param('id') id: string) {
     const meta = readShare(id);
     if (!meta) {
       throw new NotFoundException({ code: 'not_found', message: 'This share link is not available.' });
     }
+    return { edits: listShareEdits(id) };
+  }
+
+  @Post(':id/edits')
+  @Header('cache-control', 'no-store')
+  suggestEdit(
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Req() req: AuthedRequest,
+    @Res() res: Response,
+  ): void {
+    const meta = readShare(id);
+    if (!meta) {
+      throw new NotFoundException({ code: 'not_found', message: 'This share link is not available.' });
+    }
+    if (!body || typeof body !== 'object') {
+      throw new BadRequestException({ code: 'invalid_body', message: 'Expected a body.' });
+    }
+    const record = body as Record<string, unknown>;
+    const consented = record.consent === true || record.consent === 'true' || record.consent === 'on';
+    if (!consented) {
+      throw new BadRequestException({ code: 'consent_required', message: 'consent must be true.' });
+    }
+
+    const editor_name = cleanText(record.editor_name, MAX_EDITOR_NAME) ?? '';
+    const note = cleanText(record.note, MAX_NOTE) ?? '';
+    const fields = parseSuggestedFields(meta.fields, record);
+    const saved = saveShareEdit(id, { editor_name, note, fields });
+    if (!saved) {
+      throw new NotFoundException({ code: 'not_found', message: 'This share link is not available.' });
+    }
+
+    // Audit only the share id and count; editor names and field values stay out of logs.
+    this.audit.record({
+      action: 'share.edit_suggested',
+      actor: actorOf(req),
+      targetType: 'share',
+      targetId: meta.id,
+      meta: { fields: fields.length },
+    });
+
+    const acceptsJson = (req.get('accept') ?? '').includes('application/json');
+    if (acceptsJson) {
+      res.status(201).json(saved);
+      return;
+    }
+    res.redirect(303, `/share/${encodeURIComponent(meta.id)}?edited=1`);
+  }
+
+  @Post(':id/edits/:editId/resolve')
+  @HttpCode(200)
+  @UseGuards(OptionalAuthGuard)
+  @Header('cache-control', 'no-store')
+  resolveEdit(
+    @Param('id') id: string,
+    @Param('editId') editId: string,
+    @Body() body: unknown,
+    @Req() req: AuthedRequest,
+  ) {
+    const status =
+      body && typeof body === 'object' ? (body as { status?: unknown }).status : undefined;
+    if (status !== 'accepted' && status !== 'dismissed') {
+      throw new BadRequestException({
+        code: 'invalid_body',
+        message: 'status must be accepted or dismissed.',
+      });
+    }
+    const resolved = resolveShareEdit(id, editId, status);
+    if (!resolved) {
+      throw new NotFoundException({ code: 'not_found', message: 'Edit suggestion not found.' });
+    }
+    this.audit.record({
+      action: 'share.edit_resolved',
+      actor: actorOf(req),
+      targetType: 'share',
+      targetId: id,
+      meta: { status },
+    });
+    return resolved;
+  }
+
+  @Get(':id')
+  @Header('cache-control', 'no-store')
+  page(@Param('id') id: string, @Query('edited') edited: string | undefined, @Res() res: Response): void {
+    const meta = readShare(id);
+    if (!meta) {
+      throw new NotFoundException({ code: 'not_found', message: 'This share link is not available.' });
+    }
+    const pendingEdits = listShareEdits(id).filter((item) => item.status === 'pending').length;
     this.audit.record({
       action: 'share.viewed',
       targetType: 'share',
@@ -90,9 +189,9 @@ export class ShareController {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'",
+      "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'self'",
     );
-    res.send(renderSharePage(meta));
+    res.send(renderSharePage(meta, { edited: edited === '1', pendingEdits }));
   }
 }
 
@@ -138,6 +237,17 @@ function parseShareBody(body: unknown): ShareInput {
     explanation,
     pdf,
   };
+}
+
+function parseSuggestedFields(existing: ShareField[], record: Record<string, unknown>): ShareField[] {
+  if (Array.isArray(record.fields)) {
+    return parseFields(record.fields);
+  }
+  return existing.map((field, index) => {
+    const raw = record[`field_${index}`];
+    const value = typeof raw === 'string' ? raw.trim().slice(0, MAX_VALUE) : field.value;
+    return { label: field.label, value };
+  });
 }
 
 function parseFields(raw: unknown): ShareField[] {
